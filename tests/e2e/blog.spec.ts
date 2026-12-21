@@ -105,3 +105,16 @@ test("microformat-only properties are hidden, not focusable or read twice", asyn
 	await page.goto(`${DRAFTS}${POST}`);
 	await expect(page.getByRole("link", { name: "Permalink" })).toHaveCount(0);
 });
+
+test("every Contents entry has the same size and padding", async ({ page }) => {
+	await page.goto(`${DRAFTS}${POST}`);
+	await page.getByRole("button", { name: /Contents/ }).click();
+	const styles = await page.locator("#toc .well").evaluateAll((links) =>
+		links.map((link) => {
+			const { fontSize, padding } = getComputedStyle(link);
+			return `${fontSize} / ${padding}`;
+		}),
+	);
+	expect(styles.length).toBeGreaterThan(1);
+	expect(new Set(styles).size).toBe(1);
+});

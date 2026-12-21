@@ -26,7 +26,7 @@ const items = headings.filter((heading) => heading.depth <= 3);
 				{
 					items.map((heading) => (
 						<li>
-							<a class:list={["well", heading.depth > 2 && "sub"]} href={`#${heading.slug}`}>
+							<a class="well" href={`#${heading.slug}`}>
 								{heading.text}
 							</a>
 						</li>
@@ -84,11 +84,6 @@ const items = headings.filter((heading) => heading.depth <= 3);
 
 		.toc .well {
 			font-size: var(--text-sm);
-
-			&.sub {
-				padding-inline-start: 24px;
-				font-size: var(--text-xs);
-			}
 		}
 
 		.toc .head {
