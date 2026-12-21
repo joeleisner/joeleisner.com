@@ -31,7 +31,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 		{headings.length > 0 ? <Toc minutes={minutes} headings={headings} /> : `${minutes} min read`}
 	</Bar>
 
-	<Window title="Blog" id="post" as="article" class="post h-entry">
+	<Window title="Article" id="post" as="article" class="post h-entry">
 		<data class="u-url" value={url} hidden></data>
 		<data class="p-summary" value={description} hidden></data>
 		<span class="p-author h-card" hidden

@@ -128,16 +128,20 @@ As in the retro repo: **Instrument Serif** for titles, **Atkinson Hyperlegible N
 ### 5.6 Motion
 
 - **Welcome window (above the fold):** a one-time, time-based fade and slide-up on load (`@starting-style` or keyframes). A scroll-driven view timeline would never run for an element already in view on load.
-- **Windows below the fold** (résumé, etc.): a scroll-driven fade and slide-up (`animation-timeline: view()`) inside `@supports`. Unsupported browsers show them in place.
+- **Windows below the fold** (résumé, etc.): a scroll-driven fade and slide-up (`animation-timeline: view()`) inside `@supports`. On a tall screen they may already be in view, so they also get the load entrance, slightly after the welcome window. Unsupported browsers get only the load entrance.
 - **Titles don't animate** ("keep it simple and predictable").
 - **Menu / ToC pop-ups:** they slide from behind the bar (down on desktop, up on phones) using `transform` and `opacity`.
 - Everything is gated as in section 3. With reduced motion, slides become plain fades or show instantly.
 
 ## 6. Layout and chrome
 
+**Vertical alignment:** windows are centered in the space between the bar and the footer. When the content is taller than that space, it starts at the top.
+
 ### 6.1 Shell
 
 Keep the retro pattern of **named custom-element tags as layout regions**. These are undefined elements styled in the `layout` layer, so it's obvious where things go. Start minimal: a shell, the bar and main. Keep the retro cascade layer order: `reset, tokens, typography, utilities, layout, ui, content`. Custom elements use the `j-` prefix. The builder picks the exact names.
+
+**Footer** (every page): quiet text straight on the paper, `© Joel Eisner · Last updated <date> · <profile links>`. It sits at the bottom of the screen, and below the content when that is taller. On phones it sits above the bar. The date is the last commit's day, or the build day without git history.
 
 ### 6.2 Header bar
 
@@ -187,7 +191,8 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
 ### 7.1 Home
 
 - **Welcome window:** "Hey, I'm Joel!" in the title font, followed by a body blurb along these lines (from Joel; final copy is his): *"I'm a developer/designer based out of RVA (Richmond, VA) and the Principal Web Engineer @ VCU for Technology Services. I've always been obsessed with the convergence of creativity and technology, love/play music, etc."*
-- **This window is the site's representative h-card:** `p-name`, `u-url`, a `u-photo` pointing at the **WebP** avatar, `p-job-title`, `p-org` (VCU), `p-locality` (Richmond), `p-region` (VA), `p-note`. Profile links use `rel="me"`.
+- **This window is the site's representative h-card:** `p-name`, `u-url`, a `u-photo` pointing at the **WebP** avatar, `p-job-title`, `p-org` (VCU), `p-locality` (Richmond), `p-region` (VA), `p-note`. Profile links use `rel="me"` and come from the `links` collection (`src/content/links.json`), shared with the footer.
+- **RVA** is an `<abbr title="Richmond, VA">`. The expansion, with `p-locality` and `p-region`, is visually hidden text beside it.
 - **Résumé window below:** a short work history (role · org · years).
 
 ### 7.2 Playground
@@ -203,11 +208,12 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
   - Colors come from front matter, or Playground's pair as the fallback. Overrides get a **build-time contrast check** that warns or fails on AA violations.
 - **External project:** a content entry with `title`, `description`, `date` and `url`.
 - Model both kinds with Astro content collections and schemas.
+- **Empty state** (Playground and Blog): with nothing published there is no window, only "Nothing here yet / Check back soon." in `--ink-3` on the paper. An empty résumé is left out of Home.
 
 ### 7.3 Blog
 
 - **Long-form only.** Markdown posts in a content collection, with syntax highlighting.
-- **Index:** marked up as an `h-feed`. Each item shows title, date, reading time and a summary. Middle slot: `N articles`.
+- **Index:** marked up as an `h-feed`. Each item shows title, date, reading time and a summary. Middle slot: `N articles`. The window's title bar has a round gel RSS button linking to `/rss.xml`.
 - **Post:** an `h-entry` with `p-name`, `dt-published`, `u-url`, `e-content`, `p-summary` and `p-author`, linking back to the homepage h-card. Generate a table of contents from the headings for the ToC pop-up. Compute reading time at build time.
 
 ## 8. IndieWeb and discovery
@@ -218,7 +224,7 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
   <link rel="webmention" href="https://backporch.joeleisner.com/webmention">
   ```
 - **Avatar:** the SVG is at **`src/assets/avatar.svg`**, copied from Joel's design file with the background `<rect>` removed so it's transparent. It's displayed in the bar's gel ring. A static **WebP** generated from it goes in `u-photo`; Porch's avatar code accepts PNG/JPEG/GIF/static WebP and rejects SVG. The builder chooses between generating it at build time (sharp) and committing it, at roughly 400–512px. The SVG still carries its C2PA provenance `<metadata>`, which was left untouched.
-- **Sitemap** via `@astrojs/sitemap`, and an **RSS feed** for the blog via `@astrojs/rss`, with `<link rel="alternate">`.
+- **Sitemap** at exactly `/sitemap.xml` (`src/pages/sitemap.xml.ts`), the address Backporch polls, and an **RSS feed** for the blog via `@astrojs/rss`, with `<link rel="alternate">`.
 - Carry over the retro `SEO.astro` (canonical, OG, Twitter, license meta), plus a `<slot name="head">`.
 - **Verification** *(builder's call, Claude):*
   - **Definition of done for the build:** a local check. Parse the built `dist/` pages with a microformats2 parser, or point a local dev Porch at a local preview (devnet allows `*.localhost`). Confirm the h-card (name, url, WebP photo), the h-feed and h-entry, and the two discovery links.

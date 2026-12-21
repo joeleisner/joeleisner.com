@@ -11,11 +11,17 @@ const targets = [
 			"j-bar .mid",
 			".menu-button",
 			".links .gel",
+			".site-footer li",
 		],
 	},
 	{
 		page: `${DRAFTS}/playground/`,
-		selectors: [".window-title h2", "j-bar .mid", ".menu-button"],
+		selectors: [
+			".window-title h2",
+			"j-bar .mid",
+			".menu-button",
+			".site-footer li",
+		],
 	},
 	{
 		page: `${DRAFTS}/playground/sample-orbit/`,
@@ -24,11 +30,17 @@ const targets = [
 			"j-bar .mid",
 			".menu-button",
 			".gel-info",
+			".site-footer li",
 		],
 	},
 	{
 		page: `${DRAFTS}/blog/`,
-		selectors: [".window-title h2", "j-bar .mid", ".menu-button"],
+		selectors: [
+			".window-title h2",
+			"j-bar .mid",
+			".menu-button",
+			".site-footer li",
+		],
 	},
 	{
 		page: `${DRAFTS}/blog/sample-starting-over/`,
@@ -36,7 +48,12 @@ const targets = [
 	},
 	{
 		page: "http://localhost:4322/404.html",
-		selectors: [".window-title h2", "j-bar .mid", ".ways .gel"],
+		selectors: [
+			".window-title h2",
+			"j-bar .mid",
+			".ways .gel",
+			".site-footer li",
+		],
 	},
 ];
 
@@ -104,3 +121,32 @@ test("bar text stays readable with page content scrolled under the bar", async (
 	const { ratio } = await surfaceContrast(page.locator("j-bar .mid").first());
 	expect(ratio).toBeGreaterThanOrEqual(4.5);
 });
+
+for (const scheme of ["light", "dark"] as const) {
+	for (const path of [
+		"/",
+		"/playground/",
+		"/playground/sample-orbit/",
+		"/blog/sample-starting-over/",
+	]) {
+		test(`bar label survives the worst backdrop (${scheme}): ${path}`, async ({
+			page,
+		}) => {
+			await page.emulateMedia({ colorScheme: scheme });
+			await prep(page, `${DRAFTS}${path}`);
+			// Black under dark text, white under light text, just below the bar.
+			await page.evaluate(
+				(color) => {
+					const slab = document.createElement("div");
+					slab.style.cssText = `position: fixed; inset: 0; z-index: 9; background: ${color}`;
+					document.querySelector("j-shell")!.append(slab);
+				},
+				scheme === "light" ? "#000" : "#fff",
+			);
+			const { ratio } = await surfaceContrast(
+				page.locator("j-bar .mid").first(),
+			);
+			expect(ratio).toBeGreaterThanOrEqual(4.5);
+		});
+	}
+}

@@ -2,6 +2,7 @@
 import "../styles/global.css";
 
 import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
 import SEO from "../components/SEO.astro";
 import Settings from "../components/Settings.astro";
 import { accentStyle, sectionPairs } from "../lib/contrast";
@@ -45,7 +46,7 @@ const prepaint = `(() => {
 		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="alternate" type="application/rss+xml" title="Joel Eisner's blog" href="/rss.xml" />
-		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="sitemap" href="/sitemap.xml" />
 
 		<!-- Backporch discovery (do not change) -->
 		<link rel="indieauth-metadata" href="https://backporch.joeleisner.com/.well-known/oauth-authorization-server">
@@ -62,6 +63,7 @@ const prepaint = `(() => {
 			<main id="main" tabindex="-1">
 				<slot />
 			</main>
+			<Footer />
 		</j-shell>
 		<Settings />
 	</body>
@@ -76,7 +78,7 @@ const prepaint = `(() => {
 		j-shell {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
+			grid-template-rows: auto 1fr auto;
 			/* viewport-fit=cover: keep chrome and text out of landscape notches. */
 			padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 			gap: var(--dimension-gap);
@@ -86,10 +88,10 @@ const prepaint = `(() => {
 		main {
 			inline-size: var(--dimension-container);
 			margin-inline: auto;
-			padding-block-end: calc(var(--dimension-gap) * 2);
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
-			align-content: start;
+			/* Short pages sit mid-screen; taller content grows the row and starts at the top. */
+			align-content: center;
 			gap: calc(var(--dimension-gap) * 1.5);
 		}
 

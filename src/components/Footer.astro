@@ -1,0 +1,65 @@
+---
+/* The site footer: sits at the bottom of the screen, or below taller content. */
+import { formatDate } from "../lib/dates";
+import { profileLinks } from "../lib/links";
+import { profile } from "../lib/profile";
+import { lastUpdated } from "../lib/updated";
+
+const updated = lastUpdated();
+const links = await profileLinks();
+---
+
+<footer class="site-footer">
+	<ul role="list">
+		<li>© {profile.name}</li>
+		<li>Last updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time></li>
+		{
+			links.map((link) => (
+				<li>
+					<a href={link.href} rel="me">
+						{link.label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</footer>
+
+<style>
+	@layer ui {
+		.site-footer {
+			padding: 0 var(--dimension-gap) var(--dimension-gap);
+			font-size: var(--text-sm);
+			color: var(--ink-3);
+		}
+
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		li:not(:last-child)::after {
+			content: "·";
+			content: "·" / "";
+			margin-inline: 0.5em;
+		}
+
+		a {
+			color: inherit;
+			text-underline-offset: 0.15em;
+
+			&:hover {
+				color: var(--ink);
+			}
+
+			&:focus-visible {
+				outline: 3px solid var(--ink);
+				outline-offset: 2px;
+			}
+		}
+	}
+</style>

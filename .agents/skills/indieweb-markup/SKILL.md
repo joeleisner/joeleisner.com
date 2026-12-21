@@ -17,6 +17,7 @@ joeleisner.com is Backporch's production test bed. Backporch (`backporch.joeleis
 Also include:
 
 - `<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="…">`
+- `<link rel="sitemap" href="/sitemap.xml">`. Backporch polls exactly `/sitemap.xml`, so keep it at that path (`src/pages/sitemap.xml.ts`)
 - a canonical URL
 - `SEO.astro` meta
 

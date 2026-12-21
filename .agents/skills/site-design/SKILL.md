@@ -84,6 +84,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
   - fill: the well color
   - shadows: `inset 0 1px 2px` dark, plus an `inset 0 -1px 0` highlight
   - the active well is tinted with `--a2`
+- **Quiet text on paper** (footer, empty states): `--ink-3`, no surface behind it. `--ink-3` is for paper only.
 - **Split chip:** a 14px circle, `linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%)`.
 
 ## Chrome
@@ -105,7 +106,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
 ## Motion
 
 - The welcome window does a one-time load entrance.
-- Windows below the fold use a scroll-driven `animation-timeline: view()` entrance, wrapped in `@supports`.
+- Windows below the fold use a scroll-driven `animation-timeline: view()` entrance, wrapped in `@supports`, plus the load entrance in case they start in view.
 - Titles never animate.
 - Pop-ups slide out from behind the bar.
 
@@ -123,5 +124,5 @@ axe can't measure text on gradients, so the chrome follows fixed rules, and `tes
 - **Cream glass** carries dark ink (`--a1-ink`) on `--a1-lift`. **Cocoa glass** carries white on `--a1-sink`, under a softer gloss.
 - **Gels carry dark ink** (`--a2-ink`) on `--a2-face`, as Aqua's buttons did. Never put white text on a gel: the gloss sits behind the letters.
 - The shades are computed at build time by `src/lib/contrast.ts` (`accentStyle`) and set inline on `<body>`. Don't hand-pick replacements; change the planner if a surface changes.
-- Glass that content scrolls under (the bar) sets `--glass-backing: var(--paper-2)`, so nothing shows through behind its text.
+- Glass that content scrolls under (the bar) sets `--glass-backing` to a horizontal gradient: `--paper-2` behind the centered label (±9rem), transparent toward the ends. Keep bar labels inside that band.
 - After touching any glass or gel recipe, run `pnpm test:e2e tests/e2e/surface-contrast.spec.ts`.

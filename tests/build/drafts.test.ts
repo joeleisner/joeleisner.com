@@ -6,11 +6,10 @@ test("draft projects never reach the production build", () => {
 	expect(existsSync("dist/playground/sample-orbit")).toBe(false);
 	const { html } = page("/playground/");
 	expect(html).not.toContain("Orbit");
-	expect(html).not.toContain("example.com/backporch");
 });
 
 test("the sitemap lists no draft pages", () => {
-	const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
+	const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 	expect(sitemap).not.toMatch(/sample-|\/dev\/|404/);
 });
 

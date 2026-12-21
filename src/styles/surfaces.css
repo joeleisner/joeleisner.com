@@ -26,7 +26,7 @@
 			rgb(255 255 255 / 0.1)
 		),
 		linear-gradient(var(--glass-fill), var(--glass-fill)),
-		/* Bars over scrolling content set a paper backing so nothing shows through text. */
+		/* Bars over scrolling content set a paper backing behind their text. */
 		var(--glass-backing, transparent);
 	--glass-fill: color-mix(
 		in oklab,

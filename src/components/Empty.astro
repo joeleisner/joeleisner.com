@@ -1,0 +1,35 @@
+---
+/* Shown in place of a window when a collection has nothing published yet. */
+interface Props {
+	/** Names the region for assistive tech, as the window's title would. */
+	title: string;
+	id: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section class="empty" id={id} aria-labelledby={`${id}-title`}>
+	<h2 class="visually-hidden" id={`${id}-title`}>{title}</h2>
+	<p class="empty-lead">Nothing here yet</p>
+	<p>Check back soon.</p>
+</section>
+
+<style>
+	@layer ui {
+		.empty {
+			text-align: center;
+			color: var(--ink-3);
+		}
+
+		p {
+			margin: 0 auto;
+		}
+
+		.empty-lead {
+			font-family: var(--font-serif);
+			font-size: var(--text-3xl);
+			line-height: var(--leading-snug);
+		}
+	}
+</style>

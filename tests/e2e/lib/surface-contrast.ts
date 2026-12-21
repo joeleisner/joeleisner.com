@@ -25,24 +25,25 @@ export async function surfaceContrast(
 		const range = document.createRange();
 		range.selectNodeContents(node);
 		const glyphs = range.getBoundingClientRect();
-		// Keep the sample inside the element's padding box, off its border.
+		// Keep the sample inside the element's padding box, off its border
+		// (a full pixel, as fractional positions smear the border into the next one).
 		const box = node.getBoundingClientRect();
 		const cs = getComputedStyle(node);
 		const top = Math.max(
 			glyphs.top,
-			box.top + Number.parseFloat(cs.borderTopWidth) + 0.5,
+			box.top + Number.parseFloat(cs.borderTopWidth) + 1,
 		);
 		const bottom = Math.min(
 			glyphs.bottom,
-			box.bottom - Number.parseFloat(cs.borderBottomWidth) - 0.5,
+			box.bottom - Number.parseFloat(cs.borderBottomWidth) - 1,
 		);
 		const left = Math.max(
 			glyphs.left,
-			box.left + Number.parseFloat(cs.borderLeftWidth) + 0.5,
+			box.left + Number.parseFloat(cs.borderLeftWidth) + 1,
 		);
 		const right = Math.min(
 			glyphs.right,
-			box.right - Number.parseFloat(cs.borderRightWidth) - 0.5,
+			box.right - Number.parseFloat(cs.borderRightWidth) - 1,
 		);
 		const r = {
 			x: left,

@@ -71,7 +71,13 @@ const pathname = Astro.url.pathname;
 			margin: var(--bar-inset) auto 0;
 			padding: 6px 8px;
 			border-radius: var(--bar-radius);
-			--glass-backing: var(--paper-2);
+			/* Opaque behind the centered label, clear toward the ends: the avatar and Menu are opaque gels. */
+			--glass-backing: linear-gradient(
+				90deg,
+				transparent,
+				var(--paper-2) calc(50% - 9rem) calc(50% + 9rem),
+				transparent
+			);
 		}
 
 		j-bar .mid {
@@ -203,7 +209,7 @@ const pathname = Astro.url.pathname;
 			}
 
 			j-shell {
-				grid-template-rows: 1fr;
+				grid-template-rows: 1fr auto;
 				padding-block: var(--bar-inset)
 					calc(var(--bar-height) + var(--bar-inset) * 3 + env(safe-area-inset-bottom));
 			}

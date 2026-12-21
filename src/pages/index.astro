@@ -6,12 +6,14 @@ import Window from "../components/Window.astro";
 import Base from "../layouts/Base.astro";
 import { published } from "../lib/content";
 import { siteCounts } from "../lib/counts";
+import { profileLinks } from "../lib/links";
 import { profile } from "../lib/profile";
 
 const resume = published(await getCollection("resume")).sort((a, b) =>
 	b.data.start.localeCompare(a.data.start),
 );
 const counts = await siteCounts();
+const links = await profileLinks();
 ---
 
 <Base title="Joel Eisner" description="Joel Eisner: developer and designer in Richmond, VA." section="home">
@@ -26,15 +28,15 @@ const counts = await siteCounts();
 			<div>
 				<h1>Hey, I'm <span class="p-given-name">{profile.givenName}</span>!</h1>
 				<p class="p-note">
-					I'm a developer/designer based out of RVA (<span class="p-locality">{profile.locality}</span>, <span
-						class="p-region">{profile.region}</span
-					>) and the <span class="p-job-title">{profile.jobTitle}</span> @ <span class="p-org">VCU</span> for Technology
-					Services. I've always been obsessed with the convergence of creativity and technology, and I love to play music.
+					I'm a developer/designer based out of <abbr title={`${profile.locality}, ${profile.region}`}>RVA</abbr><span class="visually-hidden"
+						>{" "}(<span class="p-locality">{profile.locality}</span>, <span class="p-region">{profile.region}</span>)</span
+					> and the <span class="p-job-title">{profile.jobTitle}</span> @ <span class="p-org">VCU</span> for Technology
+					Services. I've always been obsessed with the convergence of creativity and technology.
 				</p>
 				{
-					profile.links.length > 0 && (
+					links.length > 0 && (
 						<ul class="links" role="list">
-							{profile.links.map((link) => (
+							{links.map((link) => (
 								<li>
 									<a class="gel u-url" href={link.href} rel="me">
 										{link.label}
@@ -100,6 +102,12 @@ const counts = await siteCounts();
 		.p-note {
 			font-size: var(--text-base);
 			line-height: var(--leading-relaxed);
+		}
+
+		abbr {
+			text-decoration: underline dotted;
+			text-underline-offset: 0.15em;
+			cursor: help;
 		}
 
 		.links {
