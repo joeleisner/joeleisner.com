@@ -64,6 +64,56 @@
 	font: inherit;
 }
 
+/*
+	Modal: a window over a scrim (a <dialog> or a popover). Closed modals stay
+	laid out but hidden, so they can animate out; transitioning `display` instead
+	does nothing in Firefox. Opening must not transition visibility: showModal()
+	moves focus at once, and hidden controls can't take it.
+*/
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	margin: auto;
+	overflow: auto;
+	transition:
+		transform calc(var(--motion) * 240ms) cubic-bezier(0.2, 0.9, 0.3, 1.1),
+		opacity 160ms ease-out;
+}
+
+.modal:not([open], :popover-open) {
+	display: block;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(calc(var(--motion) * 24px))
+		scale(calc(1 - var(--motion) * 0.03));
+	opacity: 0;
+	/* `overlay` keeps the scrim up while it fades, where supported. */
+	transition-property: transform, opacity, visibility, overlay;
+	transition-duration: calc(var(--motion) * 180ms), 180ms, 180ms, 180ms;
+	transition-timing-function: ease-in;
+	transition-behavior: allow-discrete;
+}
+
+.modal::backdrop {
+	background: rgb(30 20 12 / 0.4);
+	opacity: 0;
+	transition-property: opacity, overlay;
+	transition-duration: 180ms;
+	transition-timing-function: ease-in;
+	transition-behavior: allow-discrete;
+}
+
+.modal:is([open], :popover-open)::backdrop {
+	opacity: 1;
+}
+
+@starting-style {
+	.modal:is([open], :popover-open)::backdrop {
+		opacity: 0;
+	}
+}
+
 .pane {
 	background: var(--pane);
 	color: var(--ink);

@@ -64,7 +64,7 @@ const aboutId = `about-${entry.id}`;
 		<Demo />
 	</Window>
 
-	<div class="about window glass" id={aboutId} popover role="dialog" aria-labelledby={`${aboutId}-title`}>
+	<div class="about modal window glass" id={aboutId} popover role="dialog" aria-labelledby={`${aboutId}-title`}>
 		<div class="window-title">
 			<h2 id={`${aboutId}-title`}>About {title}</h2>
 			<button
@@ -107,24 +107,7 @@ const aboutId = `about-${entry.id}`;
 		.about {
 			inline-size: min(100% - 2rem, 28rem);
 			max-block-size: min(100% - 2rem, 36rem);
-			margin: auto;
-			overflow: auto;
 			color: var(--ink);
-
-			&::backdrop {
-				background: rgb(30 20 12 / 0.4);
-			}
-		}
-
-		@keyframes about-in {
-			from {
-				opacity: 0;
-				transform: translateY(calc(var(--motion) * 12px)) scale(calc(1 - var(--motion) * 0.03));
-			}
-		}
-
-		.about:popover-open {
-			animation: about-in calc(var(--motion) * 220ms + 80ms) ease-out;
 		}
 
 		.title {

@@ -130,7 +130,8 @@ As in the retro repo: **Instrument Serif** for titles, **Atkinson Hyperlegible N
 - **Welcome window (above the fold):** a one-time, time-based fade and slide-up on load (`@starting-style` or keyframes). A scroll-driven view timeline would never run for an element already in view on load.
 - **Windows below the fold** (résumé, etc.): a scroll-driven fade and slide-up (`animation-timeline: view()`) inside `@supports`. On a tall screen they may already be in view, so they also get the load entrance, slightly after the welcome window. Unsupported browsers get only the load entrance.
 - **Titles don't animate** ("keep it simple and predictable").
-- **Menu / ToC pop-ups:** they slide from behind the bar (down on desktop, up on phones) using `transform` and `opacity`.
+- **Menu / ToC pop-ups:** they slide from behind the bar (down on desktop, up on phones) using `transform` and `opacity`, and slide back behind it on close.
+- **Modal windows** (Settings, a project's write-up): they rise and fade in over the scrim, and sink and fade out on close.
 - Everything is gated as in section 3. With reduced motion, slides become plain fades or show instantly.
 
 ## 6. Layout and chrome

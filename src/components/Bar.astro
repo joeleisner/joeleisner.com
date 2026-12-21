@@ -115,6 +115,20 @@ const pathname = Astro.url.pathname;
 			border: 0;
 			background: none;
 			color: var(--ink);
+			--pop-from: -110%;
+		}
+
+		/*
+			Closed pop-ups stay laid out but hidden, so they can slide back behind
+			the bar. (Transitioning `display` instead does nothing in Firefox.)
+			Opening must not transition visibility: focus needs it at once.
+		*/
+		.bar-pop:not(:popover-open) {
+			display: block;
+			z-index: 9;
+			visibility: hidden;
+			pointer-events: none;
+			transition: visibility 200ms;
 		}
 
 		.bar-pop-card {
@@ -127,11 +141,12 @@ const pathname = Astro.url.pathname;
 				opacity 160ms ease-out;
 		}
 
-		@starting-style {
-			.bar-pop:popover-open .bar-pop-card {
-				transform: translateY(calc(var(--motion) * -110%));
-				opacity: 0;
-			}
+		.bar-pop:not(:popover-open) .bar-pop-card {
+			transform: translateY(calc(var(--motion) * var(--pop-from)));
+			opacity: 0;
+			transition:
+				transform calc(var(--motion) * 200ms) ease-in,
+				opacity 200ms ease-in;
 		}
 
 		.bar-pop .well {
@@ -219,16 +234,10 @@ const pathname = Astro.url.pathname;
 				inset-block: auto calc(var(--bar-inset) + var(--bar-height) + env(safe-area-inset-bottom));
 				inset-inline: 0;
 				inline-size: auto;
+				--pop-from: 110%;
 				padding: 24px var(--bar-inset) 6px;
 				padding-inline: max(var(--bar-inset), env(safe-area-inset-left, 0px))
 					max(var(--bar-inset), env(safe-area-inset-right, 0px));
-			}
-
-			@starting-style {
-				.bar-pop:popover-open .bar-pop-card {
-					transform: translateY(calc(var(--motion) * 110%));
-					opacity: 0;
-				}
 			}
 		}
 	}
