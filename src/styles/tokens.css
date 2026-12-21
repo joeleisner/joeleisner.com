@@ -92,11 +92,19 @@
 	--ledge: color-mix(in oklab, var(--base-ledge), var(--a1) var(--mix));
 	--well: color-mix(in oklab, var(--base-well), var(--a1) var(--mix));
 
-	/* Glass is darkened 20% in Cocoa so it doesn't glare. */
+	/*
+		Glass and gel text (spec §12). Shades come from the build
+		(lib/contrast.ts), set inline on <body>; the fallbacks are plain.
+		Cream glass carries dark ink; Cocoa glass is sunk (at least the
+		spec's 20%) and carries white; gels carry dark ink, as in Aqua.
+	*/
 	--glass-tint: light-dark(
-		var(--a1),
-		color-mix(in oklab, var(--a1), black 20%)
+		var(--a1-lift, var(--a1)),
+		var(--a1-sink, color-mix(in oklab, var(--a1), black 20%))
 	);
+	--on-glass: light-dark(var(--a1-ink, #1b120b), #fff);
+	--glass-gloss: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12));
+	--glass-text-shadow: light-dark(rgb(255 255 255 / 0.35), var(--a1-deep));
 	--a1-deep: color-mix(in oklab, var(--a1), black 50%);
 	--a2-deep: color-mix(in oklab, var(--a2), black 45%);
 }

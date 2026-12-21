@@ -4,6 +4,7 @@ import "../styles/global.css";
 import { Font } from "astro:assets";
 import SEO from "../components/SEO.astro";
 import Settings from "../components/Settings.astro";
+import { accentStyle, sectionPairs } from "../lib/contrast";
 import { applySettings, resolveSettings, SETTINGS_KEY } from "../lib/settings";
 
 export type Section = "home" | "playground" | "blog";
@@ -15,12 +16,13 @@ interface Props {
 	/** Per-page accent override (internal playground projects). */
 	colors?: { a1: string; a2: string };
 	type?: string;
+	/** Keep the page out of search indexes (e.g. 404). */
+	noindex?: boolean;
 }
 
-const { title, description, section, colors, type } = Astro.props;
-const accentStyle = colors
-	? `--a1: ${colors.a1}; --a2: ${colors.a2};`
-	: undefined;
+const { title, description, section, colors, type, noindex } = Astro.props;
+// Accents plus the build-computed shades their text needs (see lib/contrast.ts).
+const bodyStyle = accentStyle(colors ?? sectionPairs[section]);
 
 // Applies stored overrides before first paint. Same source as the Settings component.
 const prepaint = `(() => {
@@ -40,6 +42,7 @@ const prepaint = `(() => {
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<script is:inline set:html={prepaint} />
 		<SEO title={title} description={description} type={type} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="alternate" type="application/rss+xml" title="Joel Eisner's blog" href="/rss.xml" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
@@ -52,7 +55,7 @@ const prepaint = `(() => {
 		<Font cssVariable="--font-instrument-serif" preload />
 		<slot name="head" />
 	</head>
-	<body class="paper" data-section={section} style={accentStyle}>
+	<body class="paper" data-section={section} style={bodyStyle}>
 		<a class="skip-link gel" href="#main">Skip to content</a>
 		<j-shell>
 			<slot name="bar" />

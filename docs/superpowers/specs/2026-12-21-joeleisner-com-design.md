@@ -271,6 +271,7 @@ src/
 
 - **Contrast:** the secondary text (the subtitle under "Welcome!", post dates and meta) fails AA in the mockups. Fix it, for example by not lowering opacity on ink and using a dedicated secondary ink color.
 - **White on light glass and gel** (e.g. white text on Lime, or on Tangerine buttons) must pass AA. Adjust the text treatment or the shade until it does.
+  - *Resolved 2026-12-21:* Cream glass carries dark ink, Cocoa glass carries white (glass sunk, gloss softened), and gels carry dark ink, as in Aqua. Per-accent shades come from `src/lib/contrast.ts`, and a browser test measures the rendered contrast. Secondary ink already passes AA on panes and cards (axe).
 
 ## 13. Left to the builder
 

@@ -1,0 +1,80 @@
+---
+import Bar from "../components/Bar.astro";
+import Window from "../components/Window.astro";
+import Base from "../layouts/Base.astro";
+import { siteCounts } from "../lib/counts";
+
+const counts = await siteCounts();
+---
+
+<Base title="Page not found · Joel Eisner" description="This page doesn't exist." section="home" noindex>
+	<Bar slot="bar" section="home" counts={counts}>404</Bar>
+
+	<Window title="Error" id="not-found" enter="load">
+		<div class="lost">
+			<p class="code" aria-hidden="true">404</p>
+			<div>
+				<h1>Page not found</h1>
+				<p>
+					Whatever was here has wandered off, or it never existed. Try the menu, or head back to the porch.
+				</p>
+				<ul class="ways" role="list">
+					<li><a class="gel" href="/">Home</a></li>
+					<li><a class="gel" href="/playground/">Playground</a></li>
+					<li><a class="gel" href="/blog/">Blog</a></li>
+				</ul>
+			</div>
+		</div>
+	</Window>
+</Base>
+
+<style>
+	@layer content {
+		:global(main) {
+			inline-size: min(100% - var(--dimension-gap) * 2, 40rem);
+		}
+
+		.lost {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			gap: 1.25rem;
+			align-items: center;
+		}
+
+		@media (width < 40rem) {
+			.lost {
+				grid-template-columns: 1fr;
+				gap: 0.25rem;
+			}
+		}
+
+		.code {
+			margin: 0;
+			font-family: var(--font-serif);
+			font-size: clamp(4.5rem, 3rem + 6vw, 7rem);
+			line-height: 0.9;
+			color: color-mix(in oklab, var(--a1), var(--ink) 35%);
+		}
+
+		h1 {
+			margin: 0 0 0.5rem;
+			font-family: var(--font-serif);
+			font-size: var(--text-2xl);
+			font-weight: 400;
+			line-height: 1.1;
+		}
+
+		p {
+			margin: 0 0 1rem;
+		}
+
+		.ways {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+	}
+</style>

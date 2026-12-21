@@ -105,7 +105,7 @@ const label = (value: string) => value[0].toUpperCase() + value.slice(1);
 		dialog.settings {
 			inline-size: min(100% - 2rem, 22rem);
 			margin: auto;
-			color: #fff;
+			color: var(--on-glass);
 
 			&::backdrop {
 				background: rgb(30 20 12 / 0.4);
@@ -177,13 +177,13 @@ const label = (value: string) => value[0].toUpperCase() + value.slice(1);
 			}
 
 			& input:checked + span {
-				color: #fff;
-				text-shadow: 0 -1px 0 rgb(0 0 0 / 0.35);
+				color: var(--a2-ink);
+				text-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
 				background: linear-gradient(
-					color-mix(in oklab, var(--a2), white 55%),
-					var(--a2) 50%,
-					color-mix(in oklab, var(--a2), black 12%) 51%,
-					color-mix(in oklab, var(--a2), white 30%)
+					color-mix(in oklab, var(--a2-face), white 55%),
+					var(--a2-face) 50%,
+					color-mix(in oklab, var(--a2-face), black 6%) 51%,
+					color-mix(in oklab, var(--a2-face), white 30%)
 				);
 				box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
 			}

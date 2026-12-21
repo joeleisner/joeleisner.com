@@ -11,5 +11,13 @@ test("draft projects never reach the production build", () => {
 
 test("the sitemap lists no draft pages", () => {
 	const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
-	expect(sitemap).not.toMatch(/sample-|\/dev\//);
+	expect(sitemap).not.toMatch(/sample-|\/dev\/|404/);
+});
+
+test("the 404 page is built in the site's style and points home", () => {
+	const { html } = page("/404.html");
+	expect(html).toContain('class="window glass');
+	expect(html).toMatch(/<h1[^>]*>[^<]*not found/i);
+	expect(html).toContain('href="/"');
+	expect(html).toContain('<meta name="robots" content="noindex"');
 });

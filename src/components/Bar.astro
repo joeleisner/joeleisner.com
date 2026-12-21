@@ -71,6 +71,7 @@ const pathname = Astro.url.pathname;
 			margin: var(--bar-inset) auto 0;
 			padding: 6px 8px;
 			border-radius: var(--bar-radius);
+			--glass-backing: var(--paper-2);
 		}
 
 		j-bar .mid {
@@ -92,7 +93,7 @@ const pathname = Astro.url.pathname;
 			border-radius: 50%;
 
 			&:focus-visible {
-				outline: 3px solid #fff;
+				outline: 3px solid currentColor;
 				outline-offset: 2px;
 			}
 		}

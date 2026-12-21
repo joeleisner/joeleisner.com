@@ -5,7 +5,7 @@ import Bar from "../../components/Bar.astro";
 import Window from "../../components/Window.astro";
 import Base from "../../layouts/Base.astro";
 import { published } from "../../lib/content";
-import { checkPair, resolveColor } from "../../lib/contrast";
+import { checkPair } from "../../lib/contrast";
 import { siteCounts } from "../../lib/counts";
 import { formatDate, formatMonthYear } from "../../lib/dates";
 
@@ -47,7 +47,7 @@ const aboutId = `about-${entry.id}`;
 	title={`${title} · Playground · Joel Eisner`}
 	description={description}
 	section="playground"
-	colors={colors && { a1: resolveColor(colors.a1), a2: resolveColor(colors.a2) }}
+	colors={colors}
 >
 	<Bar slot="bar" section="playground" counts={counts}>
 		<a href="/playground/">← Playground</a> · <time datetime={date.toISOString().slice(0, 10)}>{formatMonthYear(date)}</time>
@@ -99,7 +99,6 @@ const aboutId = `about-${entry.id}`;
 		}
 
 		.gel-info {
-			--gel: var(--a2);
 			font-family: var(--font-serif);
 			font-size: 0.875rem;
 			font-style: italic;
