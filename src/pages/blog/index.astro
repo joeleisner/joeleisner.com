@@ -1,0 +1,103 @@
+---
+import { getCollection } from "astro:content";
+import Bar from "../../components/Bar.astro";
+import Window from "../../components/Window.astro";
+import Base from "../../layouts/Base.astro";
+import { newestFirst, published } from "../../lib/content";
+import { siteCounts } from "../../lib/counts";
+import { formatDate } from "../../lib/dates";
+import { readingTime } from "../../lib/reading-time";
+
+const posts = newestFirst(published(await getCollection("blog")));
+const counts = await siteCounts();
+const label = `${posts.length} ${posts.length === 1 ? "article" : "articles"}`;
+---
+
+<Base title="Blog · Joel Eisner" description="Long-form writing from Joel Eisner." section="blog">
+	<Bar slot="bar" section="blog" counts={counts}>{label}</Bar>
+
+	<Window title="Blog" id="blog" enter="load" class="h-feed">
+		<data class="p-name" value="Blog" hidden></data>
+		<span class="p-author h-card" hidden
+			><data class="p-name" value="Joel Eisner"></data><data class="u-url" value="https://joeleisner.com/"></data></span
+		>
+		{
+			posts.length > 0 ? (
+				<ol class="posts" role="list">
+					{posts.map((post) => (
+						<li class="h-entry">
+							<h3>
+								<a class="p-name u-url" href={`/blog/${post.id}/`}>
+									{post.data.title}
+								</a>
+							</h3>
+							<p class="meta">
+								<time class="dt-published" datetime={post.data.date.toISOString().slice(0, 10)}>
+									{formatDate(post.data.date)}
+								</time>{" "}
+								· {readingTime(post.body ?? "")} min read
+							</p>
+							<p class="p-summary">{post.data.description}</p>
+						</li>
+					))}
+				</ol>
+			) : (
+				<p>Nothing here yet. Check back soon.</p>
+			)
+		}
+	</Window>
+</Base>
+
+<style>
+	@layer content {
+		:global(main) {
+			inline-size: min(100% - var(--dimension-gap) * 2, 46rem);
+		}
+
+		.posts {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+
+			& li {
+				padding-block: 1rem;
+				border-block-start: 1px dashed var(--line);
+				max-inline-size: none;
+			}
+
+			& li:first-child {
+				padding-block-start: 0;
+				border-block-start: 0;
+			}
+		}
+
+		h3 {
+			margin: 0 0 0.25rem;
+			font-family: var(--font-serif);
+			font-size: var(--text-2xl);
+			font-weight: 400;
+			line-height: 1.1;
+
+			& a {
+				color: inherit;
+				text-decoration-color: color-mix(in oklab, var(--a1), transparent 40%);
+				text-underline-offset: 0.15em;
+			}
+
+			& a:hover {
+				text-decoration-color: var(--a1);
+			}
+		}
+
+		.meta {
+			margin: 0 0 0.375rem;
+			font-size: var(--text-sm);
+			font-weight: 800;
+			color: var(--ink-2);
+		}
+
+		.p-summary {
+			margin: 0;
+		}
+	}
+</style>

@@ -1,0 +1,197 @@
+---
+/*
+	Site-level preferences: Theme, Motion, Transparency. Each is "System"
+	(follow the OS) or an override persisted in localStorage. Needs JS to
+	persist, so its menu entry stays hidden until this component connects.
+*/
+const groups = [
+	{ name: "theme", legend: "Theme", options: ["system", "light", "dark"] },
+	{ name: "motion", legend: "Motion", options: ["system", "reduce", "full"] },
+	{
+		name: "transparency",
+		legend: "Transparency",
+		options: ["system", "reduce", "full"],
+	},
+] as const;
+
+const label = (value: string) => value[0].toUpperCase() + value.slice(1);
+---
+
+<j-settings>
+	<dialog class="settings window glass" aria-labelledby="settings-title">
+		<div class="window-title">
+			<h2 id="settings-title">Settings</h2>
+			<form method="dialog">
+				<button class="gel gel-round gel-close" type="submit" aria-label="Close">
+					<span aria-hidden="true">✕</span>
+				</button>
+			</form>
+		</div>
+		<div class="pane">
+			{
+				groups.map((group) => (
+					<fieldset>
+						<legend>{group.legend}</legend>
+						<div class="segments well">
+							{group.options.map((option) => (
+								<label>
+									<input type="radio" name={group.name} value={option} checked={option === "system"} />
+									<span>{label(option)}</span>
+								</label>
+							))}
+						</div>
+					</fieldset>
+				))
+			}
+			<p class="hint">"Reduce" transparency swaps the glass for solid color.</p>
+		</div>
+	</dialog>
+</j-settings>
+
+<script>
+	import { Familiar } from "@joeleisner/coven";
+	import { $define, $on } from "@joeleisner/coven/charms";
+	import { applySettings, resolveSettings, SETTINGS_KEY, type Settings } from "../lib/settings";
+
+	$define(
+		"j-settings",
+		class extends Familiar {
+			connected(signal: AbortSignal) {
+				const dialog = this.querySelector("dialog");
+				const opener = document.querySelector<HTMLButtonElement>("[data-settings-open]");
+				const menuButton = document.querySelector<HTMLButtonElement>("[popovertarget='site-menu']");
+				if (!dialog || !opener) return;
+
+				const read = (): Settings => resolveSettings(localStorage.getItem(SETTINGS_KEY));
+
+				const sync = () => {
+					for (const [name, value] of Object.entries(read())) {
+						const input = dialog.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+						if (input) input.checked = true;
+					}
+				};
+
+				$on(opener, {
+					type: "click",
+					signal,
+					callback: () => {
+						document.querySelector<HTMLElement>("#site-menu")?.hidePopover();
+						sync();
+						dialog.showModal();
+					},
+				});
+
+				$on(dialog, {
+					type: "change",
+					signal,
+					callback: (event) => {
+						const input = event.target as HTMLInputElement;
+						const settings = { ...read(), [input.name]: input.value } as Settings;
+						localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+						applySettings(document.documentElement, settings);
+					},
+				});
+
+				$on(dialog, { type: "close", signal, callback: () => menuButton?.focus() });
+
+				opener.hidden = false;
+			}
+		},
+	);
+</script>
+
+<style is:global>
+	@layer ui {
+		dialog.settings {
+			inline-size: min(100% - 2rem, 22rem);
+			margin: auto;
+			color: var(--on-glass);
+
+			&::backdrop {
+				background: rgb(30 20 12 / 0.4);
+			}
+
+			&[open] {
+				transition:
+					transform calc(var(--motion) * 240ms) cubic-bezier(0.2, 0.9, 0.3, 1.1),
+					opacity 160ms ease-out;
+			}
+
+			@starting-style {
+				&[open] {
+					transform: translateY(calc(var(--motion) * 24px)) scale(calc(1 - var(--motion) * 0.03));
+					opacity: 0;
+				}
+			}
+
+			& form {
+				margin-inline-start: auto;
+			}
+
+			& fieldset {
+				margin: 0 0 0.75rem;
+				padding: 0;
+				border: 0;
+			}
+
+			& legend {
+				margin-block-end: 0.25rem;
+				font-family: var(--font-serif);
+				font-size: var(--text-lg);
+				line-height: 1;
+			}
+
+			& .hint {
+				margin: 0;
+				font-size: var(--text-xs);
+				color: var(--ink-2);
+			}
+		}
+
+		.segments {
+			display: flex;
+			padding: 2px;
+			border-radius: 999px;
+
+			& label {
+				position: relative;
+				flex: 1;
+				text-align: center;
+				cursor: pointer;
+			}
+
+			& input {
+				position: absolute;
+				inset: 0;
+				opacity: 0;
+				margin: 0;
+				cursor: pointer;
+			}
+
+			& span {
+				display: block;
+				padding: 0.2rem 0;
+				border-radius: 999px;
+				font-size: var(--text-xs);
+				font-weight: 800;
+			}
+
+			& input:checked + span {
+				color: var(--a2-ink);
+				text-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
+				background: linear-gradient(
+					color-mix(in oklab, var(--a2-face), white 55%),
+					var(--a2-face) 50%,
+					color-mix(in oklab, var(--a2-face), black 6%) 51%,
+					color-mix(in oklab, var(--a2-face), white 30%)
+				);
+				box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+			}
+
+			& input:focus-visible + span {
+				outline: 3px solid var(--ink);
+				outline-offset: 1px;
+			}
+		}
+	}
+</style>

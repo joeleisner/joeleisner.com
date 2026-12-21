@@ -1,0 +1,132 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;800&family=Instrument+Serif&display=swap">
+<style>
+	.mini {
+		--tangerine: #f0822a; --bondi: #129aa6; --lime: #6cb33a;
+		--grape: #7a4aa6;     --blueberry: #2a6fc4; --strawberry: #d93a55;
+		--serif: "Instrument Serif", serif;
+		--sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+		/* base (untinted) surfaces: light = cream */
+		--b-paper-1: #fbf3e6; --b-paper-2: #f3e4cc; --b-pane: #fffaf2; --b-card: #fffaf2;
+		--b-line: #e3cfae; --b-ledge: #ead8b8; --b-well: #f5ead8;
+		--ink: #3b2a1e; --well-hi: #fff; --tint-dark: 0%;
+
+		/* the idea: every surface gets var(--mix) of the page's first accent; reading panes get half */
+		--paper-1: color-mix(in oklab, var(--b-paper-1), var(--a1) var(--mix));
+		--paper-2: color-mix(in oklab, var(--b-paper-2), var(--a1) var(--mix));
+		--pane:    color-mix(in oklab, var(--b-pane),    var(--a1) calc(var(--mix) / 2));
+		--card:    color-mix(in oklab, var(--b-card),    var(--a1) calc(var(--mix) / 2));
+		--line:    color-mix(in oklab, var(--b-line),    var(--a1) var(--mix));
+		--ledge:   color-mix(in oklab, var(--b-ledge),   var(--a1) var(--mix));
+		--well:    color-mix(in oklab, var(--b-well),    var(--a1) var(--mix));
+
+		position: relative; display: grid; grid-template-rows: auto 1fr;
+		height: 270px; overflow: hidden; border-radius: 10px;
+		font: 13px/1.5 var(--sans); color: var(--ink); text-align: left;
+		background:
+			repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 6px),
+			linear-gradient(var(--paper-1), var(--paper-2));
+	}
+	.cocoa {
+		--b-paper-1: #2e231b; --b-paper-2: #1d1610; --b-pane: #382b21; --b-card: #3d2f24;
+		--b-line: #54412f; --b-ledge: #150f0a; --b-well: #2a2018;
+		--ink: #f4e8d7; --well-hi: rgba(255,235,210,.06); --tint-dark: 20%;
+	}
+	.subtle { --mix: 7%; }
+	.strong { --mix: 14%; }
+	.none   { --mix: 0%; }
+
+	.home       { --a1: var(--bondi);      --a2: var(--tangerine); }
+	.playground { --a1: var(--grape);      --a2: var(--lime); }
+	.blog       { --a1: var(--strawberry); --a2: var(--blueberry); }
+
+	.glass {
+		--tint: color-mix(in oklab, var(--a1), black var(--tint-dark));
+		background:
+			linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.15)),
+			color-mix(in oklab, var(--tint) 82%, transparent);
+		border: 1px solid color-mix(in oklab, var(--a1), black 55%);
+		box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 4px 14px color-mix(in oklab, var(--a1), transparent 65%);
+	}
+	.bar { display: flex; align-items: center; gap: 8px; margin: 8px; padding: 5px 8px; border-radius: 10px; position: relative; z-index: 5; }
+	.mid { flex: 1; text-align: center; font-weight: 800; font-size: 11px; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.av { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 15px var(--serif); color: #fff; position: relative; overflow: hidden;
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 30%), color-mix(in oklab, var(--a2), black 15%)); border: 2px solid rgba(255,255,255,.8); }
+	.av::after { content: ""; position: absolute; inset: 2px 5px 50% 5px; border-radius: 50%; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,0)); }
+	.gel { position: relative; overflow: hidden; border-radius: 999px; padding: 4px 12px; font: 800 11px var(--sans); color: #fff;
+		border: 1px solid color-mix(in oklab, var(--a2), black 45%);
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 70%) 0%, var(--a2) 50%, color-mix(in oklab, var(--a2), black 12%) 51%, color-mix(in oklab, var(--a2), white 35%) 100%);
+		box-shadow: inset 0 1px 2px rgba(255,255,255,.6), 0 2px 4px rgba(0,0,0,.25); text-shadow: 0 -1px 0 rgba(0,0,0,.3); }
+	.gel::before { content: ""; position: absolute; inset: 1px 8px 52% 8px; border-radius: 999px; background: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,.15)); }
+	.gel span { position: relative; }
+
+	.body { display: grid; align-content: center; padding: 4px 12px 12px; }
+	.frame { border-radius: 9px; padding: 20px 5px 5px; position: relative; }
+	.frame > .title { position: absolute; top: 3px; left: 10px; font-size: 10px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.pane { background: var(--pane); border-radius: 4px; padding: 10px 12px; border: 1px solid color-mix(in oklab, var(--a1), black 45%); }
+	h1 { font: 400 30px/1 var(--serif); margin: 0 0 4px; }
+	h2.s { font: 400 17px/1.1 var(--serif); margin: 0; }
+	.meta { font-size: 10px; opacity: .7; margin: 0 0 6px; }
+	.mini p { margin: 0 0 6px; }
+	.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+	.tile { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font-size: 11px; box-shadow: 0 3px 0 var(--ledge); }
+	.tile b { display: block; font: 400 15px/1.1 var(--serif); }
+
+	.grid { display: grid; grid-template-columns: 90px repeat(3, 1fr); gap: 10px; align-items: center; }
+	.rl { font-size: 12px; font-weight: 700; opacity: .75; }
+	.opt-wrap { display: block !important; }
+	@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<h2>Cream / Cocoa, tinted with each page's first accent</h2>
+<p class="subtitle">The page color is mixed into the paper, cards and edges. Reading panes get only half as much, so long text stays on a near-neutral surface. The text color doesn't change. Compare no tint, a subtle 7% and a stronger 14%. Click the one that wins.</p>
+
+<div class="options">
+
+<div class="option opt-wrap" data-choice="none" onclick="toggleSelect(this)">
+	<div class="letter">0</div>
+	<div class="content" style="width:100%"><h3>No tint (what you saw before)</h3>
+	<div class="grid">
+		<span class="rl">Light</span>
+		<div class="mini none home"><header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane"><h1>Welcome!</h1><p>I'm Joel. I make things for the web.</p></div></div></main></div>
+		<div class="mini none playground"><header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles"><div class="tile"><b>Pod</b>iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb</div></div></div></div></main></div>
+		<div class="mini none blog"><header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane"><h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min</p><h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min</p></div></div></main></div>
+		<span class="rl">Dark</span>
+		<div class="mini none cocoa home"><header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane"><h1>Welcome!</h1><p>I'm Joel. I make things for the web.</p></div></div></main></div>
+		<div class="mini none cocoa playground"><header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles"><div class="tile"><b>Pod</b>iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb</div></div></div></div></main></div>
+		<div class="mini none cocoa blog"><header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane"><h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min</p><h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min</p></div></div></main></div>
+	</div></div>
+</div>
+
+<div class="option opt-wrap" data-choice="subtle" onclick="toggleSelect(this)">
+	<div class="letter">1</div>
+	<div class="content" style="width:100%"><h3>Subtle tint (7%)</h3>
+	<div class="grid">
+		<span class="rl">Light</span>
+		<div class="mini subtle home"><header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane"><h1>Welcome!</h1><p>I'm Joel. I make things for the web.</p></div></div></main></div>
+		<div class="mini subtle playground"><header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles"><div class="tile"><b>Pod</b>iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb</div></div></div></div></main></div>
+		<div class="mini subtle blog"><header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane"><h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min</p><h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min</p></div></div></main></div>
+		<span class="rl">Dark</span>
+		<div class="mini subtle cocoa home"><header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane"><h1>Welcome!</h1><p>I'm Joel. I make things for the web.</p></div></div></main></div>
+		<div class="mini subtle cocoa playground"><header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles"><div class="tile"><b>Pod</b>iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb</div></div></div></div></main></div>
+		<div class="mini subtle cocoa blog"><header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane"><h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min</p><h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min</p></div></div></main></div>
+	</div></div>
+</div>
+
+<div class="option opt-wrap" data-choice="strong" onclick="toggleSelect(this)">
+	<div class="letter">2</div>
+	<div class="content" style="width:100%"><h3>Stronger tint (14%)</h3>
+	<div class="grid">
+		<span class="rl">Light</span>
+		<div class="mini strong home"><header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane"><h1>Welcome!</h1><p>I'm Joel. I make things for the web.</p></div></div></main></div>
+		<div class="mini strong playground"><header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles"><div class="tile"><b>Pod</b>iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb</div></div></div></div></main></div>
+		<div class="mini strong blog"><header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane"><h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min</p><h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min</p></div></div></main></div>
+		<span class="rl">Dark</span>
+		<div class="mini strong cocoa home"><header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane"><h1>Welcome!</h1><p>I'm Joel. I make things for the web.</p></div></div></main></div>
+		<div class="mini strong cocoa playground"><header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles"><div class="tile"><b>Pod</b>iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb</div></div></div></div></main></div>
+		<div class="mini strong cocoa blog"><header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><span class="gel"><span>Menu</span></span></header><main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane"><h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min</p><h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min</p></div></div></main></div>
+	</div></div>
+</div>
+
+</div>

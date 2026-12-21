@@ -1,0 +1,50 @@
+---
+/* Joel's avatar inside an Aqua gel ring. The hat strap takes the page's --a1. */
+import AvatarSvg from "../assets/avatar.svg";
+
+interface Props {
+	/** Rendered size in px. */
+	size: number;
+	class?: string;
+}
+
+const { size, class: className } = Astro.props;
+---
+
+<span class:list={["avatar-ring gel", className]} style={`--avatar-size: ${size}px`}>
+	<AvatarSvg aria-hidden="true" role="presentation" />
+</span>
+
+<style is:global>
+	@layer ui {
+		.avatar-ring {
+			flex: none;
+			inline-size: var(--avatar-size);
+			block-size: var(--avatar-size);
+			padding: 0;
+			border: max(2px, calc(var(--avatar-size) * 0.03)) solid rgb(255 255 255 / 0.85);
+			border-radius: 50%;
+
+			display: grid;
+			place-items: center;
+
+			& svg {
+				flex: none;
+				inline-size: calc(var(--avatar-size) * 0.82);
+				block-size: calc(var(--avatar-size) * 0.82);
+				max-inline-size: none;
+			}
+
+			& svg .strap path {
+				fill: var(--a1);
+			}
+
+			&::before {
+				inset: 4% 12% 52% 12%;
+				z-index: 1;
+				border-radius: 50%;
+				opacity: 0.5;
+			}
+		}
+	}
+</style>

@@ -1,0 +1,193 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;800&family=Instrument+Serif&display=swap">
+<style>
+	/* iMac G3 flavors */
+	.mini {
+		--tangerine: #f0822a; --bondi: #129aa6; --lime: #6cb33a;
+		--grape: #7a4aa6;     --blueberry: #2a6fc4; --strawberry: #d93a55;
+		--serif: "Instrument Serif", serif;
+		--sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+		/* everything below derives from two variables: --a1 (chrome) and --a2 (actions) */
+		position: relative; display: grid; grid-template-rows: auto 1fr;
+		height: 420px; overflow: hidden; border-radius: 10px;
+		font: 14px/1.55 var(--sans); color: #3b2a1e; text-align: left;
+		background:
+			repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 1px, transparent 1px 6px),
+			linear-gradient(#fbf3e6, #f3e4cc);
+	}
+	.mini.phone { width: 230px; height: 460px; grid-template-rows: 1fr auto; border-radius: 26px; border: 6px solid #2b2b2b; margin: 0 auto; }
+
+	/* B's glass, tinted by the page's first accent. Gradients + borders only. */
+	.glass {
+		background:
+			linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.12) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.18)),
+			color-mix(in oklab, var(--a1) 82%, transparent);
+		border: 1px solid color-mix(in oklab, var(--a1), black 45%);
+		box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), 0 4px 14px color-mix(in oklab, var(--a1), transparent 60%);
+	}
+	.bar { display: flex; align-items: center; gap: 8px; margin: 8px; padding: 6px 8px; border-radius: 10px; position: relative; z-index: 3; }
+	.mid { flex: 1; text-align: center; font-weight: 800; font-size: 12px; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.av {
+		display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+		font: 17px var(--serif); color: #fff; position: relative; overflow: hidden;
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 30%), color-mix(in oklab, var(--a2), black 15%));
+		border: 2px solid rgba(255,255,255,.8);
+	}
+	.av::after { content: ""; position: absolute; inset: 2px 5px 50% 5px; border-radius: 50%; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,0)); }
+
+	.gel {
+		position: relative; overflow: hidden; border-radius: 999px; padding: 5px 14px;
+		font: 800 12px var(--sans); color: #fff; cursor: pointer;
+		border: 1px solid color-mix(in oklab, var(--a2), black 45%);
+		background: linear-gradient(
+			color-mix(in oklab, var(--a2), white 70%) 0%, var(--a2) 50%,
+			color-mix(in oklab, var(--a2), black 12%) 51%, color-mix(in oklab, var(--a2), white 35%) 100%);
+		box-shadow: inset 0 1px 2px rgba(255,255,255,.6), 0 2px 4px rgba(0,0,0,.25);
+		text-shadow: 0 -1px 0 rgba(0,0,0,.3);
+	}
+	.gel::before { content: ""; position: absolute; inset: 1px 8px 52% 8px; border-radius: 999px; background: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,.15)); }
+	.gel span { position: relative; }
+
+	.body { display: grid; align-content: center; padding: 6px 14px 14px; gap: 10px; }
+	.frame { border-radius: 9px; padding: 22px 5px 5px; position: relative; }
+	.frame > .title { position: absolute; top: 3px; left: 10px; font-size: 11px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.pane { background: #fffaf2; border-radius: 4px; padding: 14px 16px; border: 1px solid color-mix(in oklab, var(--a1), black 35%); }
+	h1 { font: 400 40px/1 var(--serif); margin: 0 0 6px; }
+	h2.s { font: 400 20px/1.1 var(--serif); margin: 0 0 2px; }
+	.mini p { margin: 0 0 10px; }
+	.meta { font-size: 11px; opacity: .7; }
+	.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+	.tile { background: #fffaf2; border: 1px solid #e3cfae; border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 3px 0 #ead8b8; }
+	.tile b { display: block; font: 400 17px var(--serif); }
+	.tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 0 6px; border-radius: 999px; color: #fff; background: var(--a2); }
+
+	/* pop-up menu */
+	.menu { position: absolute; right: 8px; width: 160px; border-radius: 10px; padding: 5px; z-index: 4; }
+	.menu.down { top: 54px; }
+	.menu.up { bottom: 54px; }
+	.menu a { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; color: #3b2a1e; text-decoration: none; font-weight: 800; font-size: 12px; background: #fffaf2; margin: 2px 0; }
+	.menu a[aria-current] { color: #fff; background: linear-gradient(color-mix(in oklab, var(--a2), white 25%), var(--a2)); }
+	.chip { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%); border: 1px solid rgba(0,0,0,.3); }
+
+	/* palette sets */
+	.set1.home       { --a1: var(--tangerine);  --a2: var(--bondi); }
+	.set1.playground { --a1: var(--lime);       --a2: var(--grape); }
+	.set1.blog       { --a1: var(--blueberry);  --a2: var(--strawberry); }
+	.set2.home       { --a1: var(--bondi);      --a2: var(--tangerine); }
+	.set2.playground { --a1: var(--grape);      --a2: var(--lime); }
+	.set2.blog       { --a1: var(--strawberry); --a2: var(--blueberry); }
+
+	.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+	.lbl { font-size: 12px; font-weight: 700; margin: 0 0 6px; opacity: .75; }
+	.wrap { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+	@media (max-width: 1100px) { .row, .wrap { grid-template-columns: 1fr; } }
+</style>
+
+<h2>D's warmth + B's glass chrome, with a color pair per page</h2>
+<p class="subtitle">The glass header and window frame take the page's <b>first</b> accent; the avatar, buttons and active menu item take the <b>second</b>. Each page uses two iMac G3 flavors. Both sets use the same flavors; they only differ in which color is glass and which is gel. Click the set you prefer.</p>
+
+<div class="options">
+<div class="option" data-choice="set1" onclick="toggleSelect(this)" style="display:block">
+	<div class="letter">1</div>
+	<div class="content" style="width:100%">
+		<h3>Set 1: Tangerine/Bondi · Lime/Grape · Blueberry/Strawberry</h3>
+		<div class="wrap">
+			<div class="row">
+				<div><p class="lbl">Home</p>
+					<div class="mini set1 home">
+						<header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><button class="gel"><span>Menu</span></button></header>
+						<main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane">
+							<h1>Welcome!</h1><p>I'm Joel. I make things for the web, and this is where I keep them.</p>
+							<button class="gel"><span>Read the blog</span></button>
+						</div></div></main>
+					</div>
+				</div>
+				<div><p class="lbl">Playground</p>
+					<div class="mini set1 playground">
+						<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+						<main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane">
+							<div class="tiles">
+								<div class="tile"><b>Pod</b>An iPod in CSS <span class="tag">here</span></div>
+								<div class="tile"><b>Backporch</b>IndieWeb social <span class="tag">↗ ext</span></div>
+								<div class="tile"><b>Coven</b>Web components <span class="tag">↗ ext</span></div>
+								<div class="tile"><b>Toy</b>A one-off idea <span class="tag">here</span></div>
+							</div>
+						</div></div></main>
+					</div>
+				</div>
+				<div><p class="lbl">Blog (menu open)</p>
+					<div class="mini set1 blog">
+						<header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><button class="gel"><span>Menu</span></button></header>
+						<nav class="menu down glass">
+							<a href="#"><span class="chip" style="--c1:var(--tangerine);--c2:var(--bondi)"></span>Home</a>
+							<a href="#"><span class="chip" style="--c1:var(--lime);--c2:var(--grape)"></span>Playground</a>
+							<a href="#" aria-current="page"><span class="chip" style="--c1:var(--blueberry);--c2:var(--strawberry)"></span>Blog</a>
+						</nav>
+						<main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane">
+							<h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min read</p>
+							<h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min read</p>
+							<h2 class="s">Backporch, part one</h2><p class="meta">Nov 2 · 5 min read</p>
+						</div></div></main>
+					</div>
+				</div>
+			</div>
+			<div><p class="lbl">Phone: bar at the bottom, menu opens upward</p>
+				<div class="mini phone set1 blog">
+					<main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane">
+						<h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min</p>
+						<h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min</p>
+					</div></div></main>
+					<nav class="menu up glass">
+						<a href="#"><span class="chip" style="--c1:var(--tangerine);--c2:var(--bondi)"></span>Home</a>
+						<a href="#"><span class="chip" style="--c1:var(--lime);--c2:var(--grape)"></span>Playground</a>
+						<a href="#" aria-current="page"><span class="chip" style="--c1:var(--blueberry);--c2:var(--strawberry)"></span>Blog</a>
+					</nav>
+					<header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><button class="gel"><span>Menu</span></button></header>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="option" data-choice="set2" onclick="toggleSelect(this)" style="display:block">
+	<div class="letter">2</div>
+	<div class="content" style="width:100%">
+		<h3>Set 2: the same pairs, swapped (Bondi/Tangerine · Grape/Lime · Strawberry/Blueberry)</h3>
+		<div class="row">
+			<div><p class="lbl">Home</p>
+				<div class="mini set2 home">
+					<header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Welcome</span><div class="pane">
+						<h1>Welcome!</h1><p>I'm Joel. I make things for the web, and this is where I keep them.</p>
+						<button class="gel"><span>Read the blog</span></button>
+					</div></div></main>
+				</div>
+			</div>
+			<div><p class="lbl">Playground</p>
+				<div class="mini set2 playground">
+					<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane">
+						<div class="tiles">
+							<div class="tile"><b>Pod</b>An iPod in CSS <span class="tag">here</span></div>
+							<div class="tile"><b>Backporch</b>IndieWeb social <span class="tag">↗ ext</span></div>
+							<div class="tile"><b>Coven</b>Web components <span class="tag">↗ ext</span></div>
+							<div class="tile"><b>Toy</b>A one-off idea <span class="tag">here</span></div>
+						</div>
+					</div></div></main>
+				</div>
+			</div>
+			<div><p class="lbl">Blog</p>
+				<div class="mini set2 blog">
+					<header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane">
+						<h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min read</p>
+						<h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min read</p>
+						<h2 class="s">Backporch, part one</h2><p class="meta">Nov 2 · 5 min read</p>
+					</div></div></main>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>

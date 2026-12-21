@@ -1,0 +1,18 @@
+[
+	{
+		"id": "sample-backporch",
+		"title": "Backporch",
+		"description": "Sample external project: IndieWeb social features for your site.",
+		"date": "2026-11-01",
+		"url": "https://example.com/backporch",
+		"draft": true
+	},
+	{
+		"id": "sample-coven",
+		"title": "Coven",
+		"description": "Sample external project: a tiny set of conveniences for web components.",
+		"date": "2026-06-12",
+		"url": "https://example.com/coven",
+		"draft": true
+	}
+]

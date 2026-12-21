@@ -1,0 +1,110 @@
+---
+import { getCollection } from "astro:content";
+import Bar from "../../components/Bar.astro";
+import Window from "../../components/Window.astro";
+import Base from "../../layouts/Base.astro";
+import { newestFirst, published } from "../../lib/content";
+import { siteCounts } from "../../lib/counts";
+import { formatMonthYear } from "../../lib/dates";
+
+const internal = published(await getCollection("playground")).map((entry) => ({
+	...entry.data,
+	href: `/playground/${entry.id}/`,
+	external: false,
+}));
+const external = published(await getCollection("external")).map((entry) => ({
+	...entry.data,
+	href: entry.data.url,
+	external: true,
+}));
+const projects = newestFirst(
+	[...internal, ...external].map((data) => ({ data })),
+).map(({ data }) => data);
+const counts = await siteCounts();
+const label = `${projects.length} ${projects.length === 1 ? "project" : "projects"}`;
+---
+
+<Base title="Playground · Joel Eisner" description="Things Joel has made: demos here, and projects elsewhere." section="playground">
+	<Bar slot="bar" section="playground" counts={counts}>{label}</Bar>
+
+	<Window title="Playground" id="playground" enter="load">
+		{
+			projects.length > 0 ? (
+				<ul class="projects" role="list">
+					{projects.map((project) => (
+						<li>
+							<a class="card project" href={project.href}>
+								<h3>{project.title}</h3>
+								<p>{project.description}</p>
+								<span class="meta">
+									{project.external ? (
+										<>
+											<span aria-hidden="true">↗</span> {new URL(project.href).hostname}
+											<span class="visually-hidden">(external site)</span>
+										</>
+									) : (
+										"Here"
+									)}{" "}
+									· {formatMonthYear(project.date)}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="empty">Nothing here yet. Check back soon.</p>
+			)
+		}
+	</Window>
+</Base>
+
+<style>
+	@layer content {
+		.projects {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+			gap: 0.875rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.project {
+			display: grid;
+			gap: 0.25rem;
+			block-size: 100%;
+			padding: 0.875rem 1rem;
+			color: inherit;
+			text-decoration: none;
+			transition: transform calc(var(--motion) * 150ms) ease-out;
+
+			&:hover {
+				transform: translateY(calc(var(--motion) * -2px));
+			}
+
+			&:focus-visible {
+				outline: 3px solid var(--a1);
+				outline-offset: 3px;
+			}
+		}
+
+		h3 {
+			margin: 0;
+			font-family: var(--font-serif);
+			font-size: var(--text-2xl);
+			font-weight: 400;
+			line-height: 1.1;
+		}
+
+		p {
+			margin: 0;
+		}
+
+		.meta {
+			align-self: end;
+			font-size: var(--text-sm);
+			font-weight: 800;
+			color: var(--ink-2);
+		}
+	}
+</style>

@@ -1,0 +1,142 @@
+---
+/*
+	"N min · Contents ▾" for the bar's middle slot, and the Contents pop-up.
+	A native popover, so it opens without JS. With JS, choosing a heading
+	closes it and the current section is highlighted as you read.
+*/
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+	minutes: number;
+	headings: MarkdownHeading[];
+}
+
+const { minutes, headings } = Astro.props;
+const items = headings.filter((heading) => heading.depth <= 3);
+---
+
+<button class="toc-button" type="button" popovertarget="toc">
+	{minutes} min · Contents <span aria-hidden="true">▾</span>
+</button>
+<j-toc>
+	<nav id="toc" class="bar-pop toc" popover aria-label="Contents">
+		<div class="bar-pop-card card">
+			<span class="head" aria-hidden="true">On this page</span>
+			<ul role="list">
+				{
+					items.map((heading) => (
+						<li>
+							<a class:list={["well", heading.depth > 2 && "sub"]} href={`#${heading.slug}`}>
+								{heading.text}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</nav>
+</j-toc>
+
+<style is:global>
+	@layer ui {
+		.toc-button {
+			padding: 2px 6px;
+			border: 0;
+			border-radius: 6px;
+			background: none;
+			color: inherit;
+			font: inherit;
+			cursor: pointer;
+
+			&:hover {
+				background: rgb(255 255 255 / 0.18);
+			}
+
+			&:focus-visible {
+				outline: 3px solid currentColor;
+				outline-offset: 1px;
+			}
+		}
+
+		@media (width >= 40rem) {
+			.toc {
+				inset-inline: 0;
+				inline-size: 300px;
+				margin-inline: auto;
+			}
+		}
+
+		/* The pop-up sits inside the bar's middle slot: don't inherit its text styles. */
+		.toc {
+			font-size: var(--text-base);
+			font-weight: 400;
+			text-align: start;
+			white-space: normal;
+		}
+
+		.toc ul {
+			display: grid;
+			gap: 4px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.toc .well {
+			font-size: var(--text-sm);
+
+			&.sub {
+				padding-inline-start: 24px;
+				font-size: var(--text-xs);
+			}
+		}
+
+		.toc .head {
+			padding: 4px 8px 2px;
+			font-size: var(--text-xs);
+			font-weight: 800;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--ink-2);
+		}
+	}
+</style>
+
+<script>
+	import { Familiar } from "@joeleisner/coven";
+	import { $define, $on } from "@joeleisner/coven/charms";
+
+	$define(
+		"j-toc",
+		class extends Familiar {
+			connected(signal: AbortSignal) {
+				const toc = this.querySelector<HTMLElement>("#toc");
+				if (!toc) return;
+				const links = [...toc.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
+
+				$on(toc, {
+					type: "click",
+					signal,
+					callback: (event) => {
+						if ((event.target as Element).closest("a")) toc.hidePopover();
+					},
+				});
+
+				const headings = links
+					.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+					.filter((heading): heading is HTMLElement => heading !== null);
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							for (const link of links) link.classList.toggle("is-active", link.hash === `#${entry.target.id}`);
+						}
+					},
+					{ rootMargin: "0px 0px -70% 0px" },
+				);
+				for (const heading of headings) observer.observe(heading);
+				signal.addEventListener("abort", () => observer.disconnect());
+			}
+		},
+	);
+</script>
