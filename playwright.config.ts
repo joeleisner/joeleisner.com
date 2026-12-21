@@ -15,6 +15,7 @@ export default defineConfig({
 		{
 			// Dev server: renders the draft sample content the production build excludes.
 			command: "pnpm astro dev --port 4324 --ignore-lock",
+			env: { E2E_DEV: "1" },
 			url: "http://localhost:4324",
 			reuseExistingServer: !process.env.CI,
 			timeout: 120_000,

@@ -1,0 +1,142 @@
+---
+import { getCollection, render } from "astro:content";
+import Bar from "../../components/Bar.astro";
+import Toc from "../../components/Toc.astro";
+import Window from "../../components/Window.astro";
+import Base from "../../layouts/Base.astro";
+import { published } from "../../lib/content";
+import { siteCounts } from "../../lib/counts";
+import { formatDate } from "../../lib/dates";
+import { profile } from "../../lib/profile";
+import { readingTime } from "../../lib/reading-time";
+
+export async function getStaticPaths() {
+	return published(await getCollection("blog")).map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { title, description, date, updated } = post.data;
+const { Content, headings } = await render(post);
+const minutes = readingTime(post.body ?? "");
+const counts = await siteCounts();
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title={`${title} · Joel Eisner`} description={description} section="blog" type="article">
+	<Bar slot="bar" section="blog" counts={counts}>
+		{headings.length > 0 ? <Toc minutes={minutes} headings={headings} /> : `${minutes} min read`}
+	</Bar>
+
+	<Window title="Blog" id="post" as="article" class="post h-entry">
+		<a class="u-url visually-hidden" href={url}>Permalink</a>
+		<a class="p-author h-card visually-hidden" href={profile.url}>{profile.name}</a>
+		<p class="p-summary visually-hidden">{description}</p>
+		<h1 class="p-name">{title}</h1>
+		<p class="byline">
+			<time class="dt-published" datetime={iso(date)}>{formatDate(date)}</time>
+			{
+				updated && (
+					<>
+						{" "}
+						· updated <time class="dt-updated" datetime={iso(updated)}>{formatDate(updated)}</time>
+					</>
+				)
+			}
+			{" · "}{minutes} min read
+		</p>
+		<div class="e-content prose"><Content /></div>
+	</Window>
+</Base>
+
+<style>
+	@layer content {
+		:global(main) {
+			inline-size: min(100% - var(--dimension-gap) * 2, 48rem);
+		}
+
+		h1 {
+			margin: 0 0 0.5rem;
+			font-family: var(--font-serif);
+			font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3rem);
+			font-weight: 400;
+			line-height: 1.05;
+		}
+
+		.byline {
+			margin: 0 0 1.375rem;
+			font-size: var(--text-sm);
+			font-weight: 800;
+			color: var(--ink-2);
+		}
+
+		.prose {
+			font-size: 1.0625rem;
+			line-height: 1.7;
+
+			& :global(:is(h2, h3)) {
+				margin-block: 1.625rem 0.5rem;
+				font-family: var(--font-serif);
+				font-weight: 400;
+				line-height: 1.1;
+				scroll-margin-block: calc(var(--bar-height) + var(--bar-inset) * 3);
+			}
+
+			& :global(h2) {
+				font-size: var(--text-2xl);
+			}
+
+			& :global(h3) {
+				font-size: var(--text-xl);
+			}
+
+			& :global(:is(p, ul, ol)) {
+				max-inline-size: 64ch;
+				margin-block: 0 0.875rem;
+			}
+
+			& :global(a) {
+				color: color-mix(in oklab, var(--a1), var(--ink) 35%);
+				text-underline-offset: 0.15em;
+			}
+
+			& :global(:not(pre) > code) {
+				padding: 1px 5px;
+				border-radius: 4px;
+				background: var(--well);
+				font-size: 0.9em;
+			}
+
+			& :global(pre) {
+				margin-block: 0 1rem;
+				padding: 0.875rem 1rem;
+				overflow: auto;
+				border-radius: 6px;
+				font-size: 0.875rem;
+				line-height: 1.6;
+				tab-size: 4;
+				box-shadow:
+					inset 0 1px 3px rgb(0 0 0 / 0.5),
+					0 1px 0 var(--well-highlight, rgb(255 255 255 / 0.5));
+			}
+
+			& :global(pre.astro-code) {
+				background-color: light-dark(#2a211b, #17110d) !important;
+			}
+
+			& :global(pre:focus-visible) {
+				outline: 3px solid var(--a1);
+				outline-offset: 2px;
+			}
+		}
+
+		@media (width < 40rem) {
+			.prose :global(:is(h2, h3)) {
+				scroll-margin-block: var(--bar-inset);
+			}
+		}
+	}
+</style>

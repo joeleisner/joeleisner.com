@@ -25,8 +25,8 @@ const pathname = Astro.url.pathname;
 	<button class="gel menu-button" type="button" popovertarget="site-menu">Menu</button>
 </j-bar>
 
-<nav id="site-menu" popover aria-label="Site">
-	<div class="menu-card card">
+<nav id="site-menu" class="bar-pop" popover aria-label="Site">
+	<div class="menu-card bar-pop-card card">
 		<ul role="list">
 			{
 				nav.map((item) => {
@@ -97,13 +97,11 @@ const pathname = Astro.url.pathname;
 			}
 		}
 
-		/* ---- the menu ---- */
-		#site-menu {
+		/* ---- pop-ups that slide out from behind the bar (menu, Contents) ---- */
+		.bar-pop {
 			position: fixed;
 			inset: auto;
 			inset-block-start: calc(var(--bar-inset) + var(--bar-height));
-			inset-inline-end: max(0px, (100% - var(--bar-max)) / 2 - 12px);
-			inline-size: 240px;
 			margin: 0;
 			padding: 6px 12px 24px;
 			overflow: hidden;
@@ -112,7 +110,7 @@ const pathname = Astro.url.pathname;
 			color: var(--ink);
 		}
 
-		#site-menu .menu-card {
+		.bar-pop-card {
 			display: grid;
 			gap: 4px;
 			padding: 6px;
@@ -123,21 +121,13 @@ const pathname = Astro.url.pathname;
 		}
 
 		@starting-style {
-			#site-menu:popover-open .menu-card {
+			.bar-pop:popover-open .bar-pop-card {
 				transform: translateY(calc(var(--motion) * -110%));
 				opacity: 0;
 			}
 		}
 
-		#site-menu ul {
-			display: grid;
-			gap: 4px;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-		}
-
-		#site-menu .well {
+		.bar-pop .well {
 			display: flex;
 			align-items: center;
 			gap: 8px;
@@ -152,6 +142,20 @@ const pathname = Astro.url.pathname;
 				outline: 3px solid var(--ink);
 				outline-offset: 1px;
 			}
+		}
+
+		/* ---- the menu ---- */
+		#site-menu {
+			inset-inline-end: max(0px, (100% - var(--bar-max)) / 2 - 12px);
+			inline-size: 240px;
+		}
+
+		#site-menu ul {
+			display: grid;
+			gap: 4px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
 		}
 
 		#site-menu .label {
@@ -202,6 +206,7 @@ const pathname = Astro.url.pathname;
 					calc(var(--bar-height) + var(--bar-inset) * 3 + env(safe-area-inset-bottom));
 			}
 
+			.bar-pop,
 			#site-menu {
 				inset-block: auto calc(var(--bar-inset) + var(--bar-height) + env(safe-area-inset-bottom));
 				inset-inline: 0;
@@ -210,7 +215,7 @@ const pathname = Astro.url.pathname;
 			}
 
 			@starting-style {
-				#site-menu:popover-open .menu-card {
+				.bar-pop:popover-open .bar-pop-card {
 					transform: translateY(calc(var(--motion) * 110%));
 					opacity: 0;
 				}
