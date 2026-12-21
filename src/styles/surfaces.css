@@ -13,7 +13,6 @@
 			transparent 1px 6px
 		),
 		linear-gradient(var(--paper-1), var(--paper-2));
-	background-attachment: fixed;
 	color: var(--ink);
 }
 

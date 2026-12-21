@@ -1,0 +1,101 @@
+---
+import "../styles/global.css";
+
+import { Font } from "astro:assets";
+import SEO from "../components/SEO.astro";
+import { applySettings, resolveSettings, SETTINGS_KEY } from "../lib/settings";
+
+export type Section = "home" | "playground" | "blog";
+
+interface Props {
+	title: string;
+	description?: string;
+	section: Section;
+	/** Per-page accent override (internal playground projects). */
+	colors?: { a1: string; a2: string };
+	type?: string;
+}
+
+const { title, description, section, colors, type } = Astro.props;
+const accentStyle = colors
+	? `--a1: ${colors.a1}; --a2: ${colors.a2};`
+	: undefined;
+
+// Applies stored overrides before first paint. Same source as the Settings component.
+const prepaint = `(() => {
+	const resolve = (${resolveSettings.toString()});
+	const apply = (${applySettings.toString()});
+	try { apply(document.documentElement, resolve(localStorage.getItem(${JSON.stringify(SETTINGS_KEY)}))); } catch {}
+	document.documentElement.classList.add("js");
+})();`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<script is:inline set:html={prepaint} />
+		<SEO title={title} description={description} type={type} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="alternate" type="application/rss+xml" title="Joel Eisner's blog" href="/rss.xml" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<!-- Backporch discovery (do not change) -->
+		<link rel="indieauth-metadata" href="https://backporch.joeleisner.com/.well-known/oauth-authorization-server">
+		<link rel="webmention" href="https://backporch.joeleisner.com/webmention">
+
+		<Font cssVariable="--font-atkinson-hyperlegible" preload />
+		<Font cssVariable="--font-instrument-serif" preload />
+		<slot name="head" />
+	</head>
+	<body class="paper" data-section={section} style={accentStyle}>
+		<a class="skip-link gel" href="#main">Skip to content</a>
+		<j-shell>
+			<slot name="bar" />
+			<main id="main" tabindex="-1">
+				<slot />
+			</main>
+		</j-shell>
+	</body>
+</html>
+
+<style is:global>
+	@layer layout {
+		body {
+			min-block-size: 100dvh;
+		}
+
+		j-shell {
+			display: grid;
+			grid-template-rows: auto 1fr;
+			gap: var(--dimension-gap);
+			min-block-size: 100dvh;
+		}
+
+		main {
+			inline-size: var(--dimension-container);
+			margin-inline: auto;
+			padding-block-end: calc(var(--dimension-gap) * 2);
+			display: grid;
+			align-content: start;
+			gap: calc(var(--dimension-gap) * 1.5);
+		}
+
+		main:focus {
+			outline: none;
+		}
+
+		.skip-link {
+			position: absolute;
+			inset-block-start: var(--bar-inset);
+			inset-inline-start: var(--bar-inset);
+			z-index: 100;
+			transform: translateY(-200%);
+		}
+
+		.skip-link:focus-visible {
+			transform: none;
+		}
+	}
+</style>

@@ -1,0 +1,55 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+	canonicalUrl?: string;
+	type?: string;
+	siteName?: string;
+	author?: string;
+	copyright?: string;
+	astroGenerator?: boolean;
+	license?: string;
+	licenseUrl?: string;
+}
+
+const {
+	title,
+	description,
+	canonicalUrl = Astro.url.toString(),
+	type = "website",
+	siteName = "Joel Eisner's website",
+	author = "Joel Eisner",
+	copyright = `© ${new Date().getFullYear()} ${author}`,
+	astroGenerator = true,
+	license = "GPL-3.0-or-later",
+	licenseUrl = license === "GPL-3.0-or-later"
+		? "https://www.gnu.org/licenses/gpl-3.0.en.html"
+		: undefined,
+} = Astro.props;
+---
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{author && <meta name="author" content={author} />}
+{copyright && <meta name="copyright" content={copyright} />}
+{astroGenerator && <meta name="generator" content={Astro.generator} />}
+{license && <meta name="license" content={license} />}
+{licenseUrl && <link rel="license" href={licenseUrl} />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+{siteName && <meta property="og:site_name" content={siteName} />}
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={canonicalUrl} />
+<meta property="twitter:title" content={title} />
+{description && <meta property="twitter:description" content={description} />}
+
