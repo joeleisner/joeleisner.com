@@ -1,22 +1,108 @@
-## Development
+# joeleisner.com: agent instructions
 
-When starting the dev server, use background mode:
+Joel Eisner's personal site: a cozy, late-90s/early-00s Apple + Aero look (iMac G3 plastic, Aqua gel buttons, Vista glass) built with modern, standards-first web techniques. It is also the production test bed for Backporch (Joel's IndieWeb project), so its microformats and discovery links must stay correct.
 
-```
-astro dev --background
-```
+`CLAUDE.md` is a symlink to this file. Edit `AGENTS.md` only.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Source of truth
 
-## Documentation
+- Design spec: `docs/superpowers/specs/2026-12-21-joeleisner-com-design.md`
+- Approved mockups: `docs/superpowers/specs/mockups/`
+- Plan: `docs/superpowers/plans/2026-12-21-site-restart.md`
 
-Full documentation: https://docs.astro.build
+When the code and the spec disagree, the spec wins. When a mockup and the spec disagree, the spec wins. When building visuals, **match the mockups**: compare screenshots in a browser before calling the work done, and say so plainly if you couldn't.
 
-Consult these guides before working on related tasks:
+## Stack
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Astro 7.5, TypeScript (strict), **pnpm** (never npm), Node ≥ 22.
+- **Fully static output.** No adapter and no deploy config until Joel picks a host.
+- Web components via **Coven** (`@joeleisner/coven`, from JSR).
+- Biome for linting and formatting (tabs).
+
+## Commands
+
+When starting the dev server, use background mode: `pnpm astro dev --background`. Manage it with `astro dev stop`, `astro dev status` and `astro dev logs`.
+
+| Task | Command |
+|---|---|
+| Build | `pnpm build` |
+| Preview build | `pnpm preview` |
+| Lint and format check | `pnpm lint` (`pnpm format` to fix) |
+| Type check | `pnpm check` |
+| Unit tests | `pnpm test` |
+| Browser tests (a11y, no-JS, motion, screenshots) | `pnpm test:e2e` |
+
+## Rules
+
+### Browser support
+
+This project's Baseline target is **Baseline Widely available**. Newer features (for example `@starting-style`, scroll-driven animations, `popover`/`commandfor` where they aren't yet Widely available) are allowed **only as progressive enhancement**. The page must work and read correctly without them.
+
+### Progressive enhancement
+
+- Every page works with JavaScript off.
+- JS-only UI (for example Settings) stays hidden until its script runs.
+- Prefer platform features over scripts: `popover` for menus, `<dialog>` for modals.
+
+### Performance
+
+- Animate only `transform` and `opacity`.
+- **No `backdrop-filter`, and no SVG filters** on large or repeated surfaces.
+- Never stack several heavy effects on one element. That's what sank the previous version of this site on phones.
+- Texture and depth come from gradients, borders, box-shadows and small tiled images.
+
+### Motion
+
+- Every animation is gated on `prefers-reduced-motion: no-preference` **and** on the site-level Motion setting (`html[data-motion]`).
+- Under reduced motion, slides become fades or nothing.
+
+### Accessibility
+
+- Target **WCAG 2.1 AA**: contrast, focus visibility, keyboard paths, landmarks and accessible names.
+- Check accent colors used as text or under white text.
+
+### CSS
+
+- Use cascade layers in this order: `reset, tokens, typography, utilities, layout, ui, content`.
+- Tokens use `light-dark()`.
+- Per-page color comes from two variables (`--a1`, `--a2`). Every shade derives from them via `color-mix(in oklab, …)`.
+
+### Custom elements
+
+- Custom elements use the `j-` prefix.
+- Layout regions are undefined `j-*` tags styled in the `layout` layer.
+
+### IndieWeb
+
+- Never remove or change the Backporch `<link>`s in the shared `<head>`.
+- Keep the h-card, h-entry and h-feed markup valid (see the `indieweb-markup` skill).
+
+### Content
+
+- Entries marked `draft: true` render in dev only. They must never reach the production build, RSS or the sitemap.
+
+## Git
+
+- **Conventional Commits:** `feat:`, `fix:`, `refactor:`, `style:`, `perf:`, `test:`, `docs:`, `chore:`, `build:`. An optional scope is fine, e.g. `feat(menu): …`.
+- Commits are signed. Never bypass signing.
+- Never credit an AI tool in commits or PRs. Joel is the sole author.
+- Don't commit to `main` directly. Use a branch.
+
+## Skills
+
+Project skills live in `.agents/skills/` (`.claude/skills` is a symlink to it). Load the relevant one before working in its area:
+
+- `site-design`: the visual system (palette, accent pairs, Cream/Cocoa, glass, gel, card and well recipes), the header/menu/settings chrome, and the motion rules.
+- `coven-components`: how to write Coven components that are progressively enhanced.
+- `indieweb-markup`: the h-card, h-entry, h-feed and discovery links, plus how to verify them for Backporch.
+
+Google's Modern Web Guidance skills are also installed for this project. Consult them for current platform APIs before reaching for a library or a legacy pattern.
+
+## Astro documentation
+
+Full docs: https://docs.astro.build. Consult these before related work:
+
+- [Routing, dynamic routes, middleware](https://docs.astro.build/en/guides/routing/)
+- [Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Content collections](https://docs.astro.build/en/guides/content-collections/)
+- [Styling](https://docs.astro.build/en/guides/styling/)
