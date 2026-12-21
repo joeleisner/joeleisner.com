@@ -60,6 +60,7 @@
 			"**",
 			"!docs/superpowers/specs/mockups",
 			"!.superpowers",
+			"!skills-lock.json",
 			"!**/*.md"
 		]
 	}
