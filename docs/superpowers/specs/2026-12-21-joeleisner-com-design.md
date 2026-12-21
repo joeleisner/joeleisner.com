@@ -66,6 +66,7 @@ Reference mockups are committed in `docs/superpowers/specs/mockups/`. They were 
 | `dark-mode.html` | The round Aqua close button |
 | `dark-playground.html` | Cocoa with cards, menu and dialog together |
 | `direction-bondi-aero.html` | Playground tiles, glass header/frame anatomy |
+| `pages.html` (v5, approved 2026-12-21) | Home (welcome + résumé), internal project page, blog post page with the Contents pop-up; avatar ring (artwork at 82% scale, no offset; hat strap tinted `--a1`) |
 
 ### 5.1 Palette: iMac G3 flavors
 
@@ -198,7 +199,7 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
     - the **demo** (an Astro component with scoped styles and script, Coven if it's interactive).
 
     This mirrors the `illustrative-code` project structure.
-  - The demo runs inside a **window** whose title bar shows the project name and a round Aqua **ⓘ** button. The button opens a glass `<dialog>` with the rendered readme. Without JS, the readme content should still be reachable, for example inline below the demo or via a no-JS fallback. The builder chooses.
+  - The demo runs inside a **window** whose title bar shows the project name and a round Aqua **ⓘ** button. The button opens the rendered readme in a glass window built on **`popover`**, so it works without JS. There is **no** inline fallback card (Joel, 2026-12-21: "the modal should be the way to check it out").
   - Colors come from front matter, or Playground's pair as the fallback. Overrides get a **build-time contrast check** that warns or fails on AA violations.
 - **External project:** a content entry with `title`, `description`, `date` and `url`.
 - Model both kinds with Astro content collections and schemas.
