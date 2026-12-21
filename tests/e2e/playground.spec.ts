@@ -1,23 +1,34 @@
 import { expect, test } from "@playwright/test";
+import external from "../../src/content/external.json" with { type: "json" };
 import { DRAFTS } from "./helpers";
+
+/** Every project on the dev server (drafts included), newest first. */
+const projects = [
+	...external,
+	{ title: "Orbit", date: "2026-12-01" }, // src/playground/sample-orbit
+].sort((a, b) => b.date.localeCompare(a.date));
 
 test("the index lists every project newest first, with the count in the bar", async ({
 	page,
 }) => {
 	await page.goto(`${DRAFTS}/playground/`);
-	await expect(page.locator("j-bar .mid")).toHaveText("3 projects");
-	await expect(page.locator(".projects h3")).toHaveText([
-		"Orbit",
-		"Backporch",
-		"Coven",
-	]);
+	await expect(page.locator("j-bar .mid")).toHaveText(
+		`${projects.length} projects`,
+	);
+	await expect(page.locator(".projects h3")).toHaveText(
+		projects.map(({ title }) => title),
+	);
 });
 
 test("external projects link straight out and say so", async ({ page }) => {
 	await page.goto(`${DRAFTS}/playground/`);
-	const coven = page.getByRole("link", { name: /Coven/ });
-	await expect(coven).toHaveAttribute("href", "https://example.com/coven");
-	await expect(coven).toContainText("↗");
+	for (const { title, url } of external) {
+		const link = page.locator(".project", {
+			has: page.getByRole("heading", { name: title, exact: true }),
+		});
+		await expect(link).toHaveAttribute("href", url);
+		await expect(link).toContainText("↗");
+	}
 	await expect(page.getByRole("link", { name: /Orbit/ })).toHaveAttribute(
 		"href",
 		"/playground/sample-orbit/",

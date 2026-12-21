@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Every `draft: true` entry in the source content, as the slug/id it would be published under. */
+/** Every `draft: true` entry in the source content, as the slug, or title and URL, it would be published under. */
 export function draftIds(): string[] {
 	const ids: string[] = [];
 	const isDraft = (markdown: string) =>
@@ -29,8 +29,9 @@ export function draftIds(): string[] {
 		} catch {}
 	}
 	for (const file of ["src/content/external.json"]) {
+		// Not the id: it is never rendered, and a short one can match other text.
 		for (const entry of JSON.parse(readFileSync(file, "utf8")))
-			if (entry.draft) ids.push(entry.id, entry.url);
+			if (entry.draft) ids.push(entry.title, entry.url);
 	}
 	return ids;
 }

@@ -1,18 +1,38 @@
 [
 	{
-		"id": "sample-backporch",
-		"title": "Backporch",
-		"description": "Sample external project: IndieWeb social features for your site.",
-		"date": "2026-11-01",
-		"url": "https://example.com/backporch",
+		"id": "porch",
+		"title": "Backporch / Frontporch",
+		"description": "Self-hostable IndieWeb social features for static sites: IndieAuth, Webmention, Micropub, Microsub, and webrings, as progressive enhancement.",
+		"date": "2026-12-10",
+		"url": "https://github.com/joeleisner/porch",
 		"draft": true
 	},
 	{
-		"id": "sample-coven",
+		"id": "lyricvid",
+		"title": "lyricvid",
+		"description": "Convert an audio track, album artwork, and synced .lrc lyrics into a 1080p MP4 lyric video",
+		"date": "2026-12-06",
+		"url": "https://github.com/joeleisner/lyricvid"
+	},
+	{
+		"id": "barsdig",
+		"title": "barsdig",
+		"description": "Search, play and export BARS/BWAV game audio from an extracted RomFS. Single static Go binary with a local web UI.",
+		"date": "2026-11-15",
+		"url": "https://github.com/joeleisner/barsdig"
+	},
+	{
+		"id": "dot-files",
+		"title": "My Dot Files",
+		"description": "My minimal, XDG-compliant, shell-impartial dot files + setup.",
+		"date": "2026-07-11",
+		"url": "https://github.com/joeleisner/dot-files"
+	},
+	{
+		"id": "coven",
 		"title": "Coven",
-		"description": "Sample external project: a tiny set of conveniences for web components.",
-		"date": "2026-06-12",
-		"url": "https://example.com/coven",
-		"draft": true
+		"description": "A tiny set of runtime conveniences for building (or upgrading) web components.",
+		"date": "2026-06-11",
+		"url": "https://jsr.io/@joeleisner/coven"
 	}
 ]

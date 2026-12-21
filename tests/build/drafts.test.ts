@@ -6,7 +6,6 @@ test("draft projects never reach the production build", () => {
 	expect(existsSync("dist/playground/sample-orbit")).toBe(false);
 	const { html } = page("/playground/");
 	expect(html).not.toContain("Orbit");
-	expect(html).not.toContain("example.com/backporch");
 });
 
 test("the sitemap lists no draft pages", () => {
