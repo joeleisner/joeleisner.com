@@ -1,5 +1,4 @@
 // @ts-check
-import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
@@ -24,5 +23,4 @@ export default defineConfig({
 			fallbacks: ["serif"],
 		},
 	],
-	integrations: [sitemap({ filter: (page) => !page.includes("/dev/") })],
 });

@@ -224,7 +224,7 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
   <link rel="webmention" href="https://backporch.joeleisner.com/webmention">
   ```
 - **Avatar:** the SVG is at **`src/assets/avatar.svg`**, copied from Joel's design file with the background `<rect>` removed so it's transparent. It's displayed in the bar's gel ring. A static **WebP** generated from it goes in `u-photo`; Porch's avatar code accepts PNG/JPEG/GIF/static WebP and rejects SVG. The builder chooses between generating it at build time (sharp) and committing it, at roughly 400–512px. The SVG still carries its C2PA provenance `<metadata>`, which was left untouched.
-- **Sitemap** via `@astrojs/sitemap`, and an **RSS feed** for the blog via `@astrojs/rss`, with `<link rel="alternate">`.
+- **Sitemap** at exactly `/sitemap.xml` (`src/pages/sitemap.xml.ts`), the address Backporch polls, and an **RSS feed** for the blog via `@astrojs/rss`, with `<link rel="alternate">`.
 - Carry over the retro `SEO.astro` (canonical, OG, Twitter, license meta), plus a `<slot name="head">`.
 - **Verification** *(builder's call, Claude):*
   - **Definition of done for the build:** a local check. Parse the built `dist/` pages with a microformats2 parser, or point a local dev Porch at a local preview (devnet allows `*.localhost`). Confirm the h-card (name, url, WebP photo), the h-feed and h-entry, and the two discovery links.
