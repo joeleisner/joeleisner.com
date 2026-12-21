@@ -25,6 +25,12 @@ const label = `${posts.length} ${posts.length === 1 ? "article" : "articles"}`;
 		{
 			posts.length > 0 ? (
 				<Window title="Articles" id="blog" enter="load">
+					<a slot="actions" class="gel gel-round" href="/rss.xml" type="application/rss+xml" aria-label="RSS feed" title="RSS feed">
+						<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+							<circle cx="2.5" cy="9.5" r="1.5" fill="currentColor" />
+							<path d="M1 5a6 6 0 0 1 6 6M1 1.5A9.5 9.5 0 0 1 10.5 11" fill="none" stroke="currentColor" stroke-width="1.75" />
+						</svg>
+					</a>
 					<ol class="posts" role="list">
 						{posts.map((post) => (
 							<li class="h-entry">

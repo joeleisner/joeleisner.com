@@ -213,7 +213,7 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
 ### 7.3 Blog
 
 - **Long-form only.** Markdown posts in a content collection, with syntax highlighting.
-- **Index:** marked up as an `h-feed`. Each item shows title, date, reading time and a summary. Middle slot: `N articles`.
+- **Index:** marked up as an `h-feed`. Each item shows title, date, reading time and a summary. Middle slot: `N articles`. The window's title bar has a round gel RSS button linking to `/rss.xml`.
 - **Post:** an `h-entry` with `p-name`, `dt-published`, `u-url`, `e-content`, `p-summary` and `p-author`, linking back to the homepage h-card. Generate a table of contents from the headings for the ToC pop-up. Compute reading time at build time.
 
 ## 8. IndieWeb and discovery

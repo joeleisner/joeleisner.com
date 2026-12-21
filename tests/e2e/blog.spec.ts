@@ -118,3 +118,14 @@ test("every Contents entry has the same size and padding", async ({ page }) => {
 	expect(styles.length).toBeGreaterThan(1);
 	expect(new Set(styles).size).toBe(1);
 });
+
+test("the Articles window links to the RSS feed", async ({ page, request }) => {
+	await page.goto(`${DRAFTS}/blog/`);
+	const link = page.locator("#blog").getByRole("link", { name: "RSS feed" });
+	await expect(link).toBeVisible();
+	const href = await link.getAttribute("href");
+	expect(href).toBe("/rss.xml");
+	expect(await (await request.get(`${DRAFTS}${href}`)).text()).toContain(
+		"<rss",
+	);
+});
