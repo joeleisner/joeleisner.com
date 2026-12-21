@@ -1,5 +1,4 @@
 ---
-import Avatar from "../assets/avatar.svg";
 /*
 	The site header: avatar · page-specific middle slot · Menu.
 	Top on wide screens, bottom on phones. The menu is a native popover, so it
@@ -8,6 +7,7 @@ import Avatar from "../assets/avatar.svg";
 import type { Section } from "../layouts/Base.astro";
 import { nav } from "../lib/nav";
 import { isCurrent, normalizePath } from "../lib/paths";
+import Avatar from "./Avatar.astro";
 
 interface Props {
 	section: Section;
@@ -20,9 +20,7 @@ const pathname = Astro.url.pathname;
 ---
 
 <j-bar class="glass">
-	<a class="avatar gel" href="/" aria-label="Joel Eisner, home">
-		<Avatar aria-hidden="true" role="presentation" width="36" height="36" />
-	</a>
+	<a class="avatar" href="/" aria-label="Joel Eisner, home"><Avatar size={36} /></a>
 	<div class="mid"><slot>joeleisner.com</slot></div>
 	<button class="gel menu-button" type="button" popovertarget="site-menu">Menu</button>
 </j-bar>
@@ -91,24 +89,11 @@ const pathname = Astro.url.pathname;
 		}
 
 		j-bar .avatar {
-			flex: none;
-			inline-size: 36px;
-			block-size: 36px;
-			padding: 0;
-			border: 2px solid rgb(255 255 255 / 0.8);
 			border-radius: 50%;
 
-			& svg {
-				inline-size: 100%;
-				block-size: 100%;
-				transform: translateY(2px) scale(1.1);
-			}
-
-			&::before {
-				inset: 2px 5px 50% 5px;
-				z-index: 1;
-				border-radius: 50%;
-				opacity: 0.55;
+			&:focus-visible {
+				outline: 3px solid #fff;
+				outline-offset: 2px;
 			}
 		}
 

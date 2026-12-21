@@ -14,7 +14,9 @@
 		"lint": "biome check .",
 		"format": "biome check --write .",
 		"test": "vitest run --passWithNoTests",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"test:build": "astro build && vitest run --config vitest.build.config.ts",
+		"avatar": "node scripts/avatar.mjs"
 	},
 	"dependencies": {
 		"@astrojs/rss": "^4.0.20",
@@ -28,6 +30,7 @@
 		"@biomejs/biome": "^2.6.11",
 		"@playwright/test": "^1.66.1",
 		"microformats-parser": "^2.0.6",
+		"sharp": "^0.35.6",
 		"typescript": "^6.0.3",
 		"vitest": "^5.1.2"
 	}

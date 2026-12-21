@@ -35,6 +35,8 @@ const prepaint = `(() => {
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<!-- Layer order must be declared before any component CSS Astro inlines. -->
+		<style is:inline>@layer reset, tokens, typography, utilities, layout, ui, content;</style>
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<script is:inline set:html={prepaint} />
 		<SEO title={title} description={description} type={type} />

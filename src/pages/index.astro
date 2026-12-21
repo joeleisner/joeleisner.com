@@ -1,9 +1,153 @@
 ---
+import { getCollection } from "astro:content";
+import Avatar from "../components/Avatar.astro";
 import Bar from "../components/Bar.astro";
+import Window from "../components/Window.astro";
 import Base from "../layouts/Base.astro";
+import { published } from "../lib/content";
+import { siteCounts } from "../lib/counts";
+import { profile } from "../lib/profile";
+
+const resume = published(await getCollection("resume")).sort((a, b) =>
+	b.data.start.localeCompare(a.data.start),
+);
+const counts = await siteCounts();
 ---
 
-<Base title="Joel Eisner" description="Joel Eisner's personal website." section="home">
-	<Bar slot="bar" section="home" />
-	<p>Coming soon.</p>
+<Base title="Joel Eisner" description="Joel Eisner: developer and designer in Richmond, VA." section="home">
+	<Bar slot="bar" section="home" counts={counts} />
+
+	<Window title="Welcome" id="welcome" enter="load">
+		<div class="h-card">
+			<data class="u-photo" value={profile.photo} hidden></data>
+			<data class="u-url u-uid" value={profile.url} hidden></data>
+			<data class="p-name" value={profile.name} hidden></data>
+			<Avatar size={112} class="hello-photo" />
+			<div>
+				<h1>Hey, I'm <span class="p-given-name">{profile.givenName}</span>!</h1>
+				<p class="p-note">
+					I'm a developer/designer based out of RVA (<span class="p-locality">{profile.locality}</span>, <span
+						class="p-region">{profile.region}</span
+					>) and the <span class="p-job-title">{profile.jobTitle}</span> @ <span class="p-org">VCU</span> for Technology
+					Services. I've always been obsessed with the convergence of creativity and technology, and I love to play music.
+				</p>
+				{
+					profile.links.length > 0 && (
+						<ul class="links" role="list">
+							{profile.links.map((link) => (
+								<li>
+									<a class="gel u-url" href={link.href} rel="me">
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</div>
+		</div>
+	</Window>
+
+	{
+		resume.length > 0 && (
+			<Window title="Résumé" id="resume" enter="scroll">
+				<ul class="resume" role="list">
+					{resume.map(({ data }) => (
+						<li>
+							<b>{data.role}</b>
+							<span class="years">
+								{data.start} – {data.end ?? "now"}
+							</span>
+							<span class="org">{data.org}</span>
+						</li>
+					))}
+				</ul>
+			</Window>
+		)
+	}
 </Base>
+
+<style>
+	@layer content {
+		:global(main) {
+			inline-size: min(100% - var(--dimension-gap) * 2, 46rem);
+		}
+
+		.h-card {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			gap: 1.25rem;
+			align-items: start;
+		}
+
+		@media (width < 40rem) {
+			.h-card {
+				grid-template-columns: 1fr;
+				gap: 0.75rem;
+			}
+
+			.h-card :global(.hello-photo) {
+				--avatar-size: 88px !important;
+			}
+		}
+
+		h1 {
+			margin-block-end: 0.75rem;
+			font-size: clamp(2.5rem, 1.8rem + 2.5vw, 3.25rem);
+			line-height: 1;
+		}
+
+		.p-note {
+			font-size: var(--text-base);
+			line-height: var(--leading-relaxed);
+		}
+
+		.links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.resume {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+
+			& li {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 0.125rem 1rem;
+				padding-block: 0.75rem;
+				border-block-start: 1px dashed var(--line);
+				max-inline-size: none;
+			}
+
+			& li:first-child {
+				padding-block-start: 0;
+				border-block-start: 0;
+			}
+
+			& b {
+				font-family: var(--font-serif);
+				font-size: var(--text-xl);
+				font-weight: 400;
+				line-height: 1.1;
+			}
+
+			& .years {
+				align-self: center;
+				font-size: var(--text-sm);
+				font-weight: 800;
+				color: var(--ink-2);
+			}
+
+			& .org {
+				grid-column: 1 / -1;
+				color: var(--ink-2);
+			}
+		}
+	}
+</style>
