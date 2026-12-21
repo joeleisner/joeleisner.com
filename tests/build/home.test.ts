@@ -16,6 +16,15 @@ test("the homepage publishes a representative h-card", () => {
 	expect(card?.properties.region).toEqual(["VA"]);
 });
 
+test("RVA is an abbreviation with its expansion in the note", () => {
+	const { html, parsed } = page("/");
+	expect(html).toMatch(/<abbr title="Richmond, VA"[^>]*>RVA<\/abbr>/);
+	const card = parsed.items.find((item) => item.type?.includes("h-card"));
+	expect(card?.properties.note?.[0]).toMatch(
+		/RVA\s+\(Richmond, VA\)\s+and the/,
+	);
+});
+
 test("the WebP avatar exists in the build", async () => {
 	const { existsSync } = await import("node:fs");
 	expect(existsSync("dist/avatar.webp")).toBe(true);

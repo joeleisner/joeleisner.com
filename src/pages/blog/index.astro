@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Bar from "../../components/Bar.astro";
+import Empty from "../../components/Empty.astro";
 import Window from "../../components/Window.astro";
 import Base from "../../layouts/Base.astro";
 import { newestFirst, published } from "../../lib/content";
@@ -16,36 +17,38 @@ const label = `${posts.length} ${posts.length === 1 ? "article" : "articles"}`;
 <Base title="Blog · Joel Eisner" description="Long-form writing from Joel Eisner." section="blog">
 	<Bar slot="bar" section="blog" counts={counts}>{label}</Bar>
 
-	<Window title="Blog" id="blog" enter="load" class="h-feed">
+	<div class="h-feed">
 		<data class="p-name" value="Blog" hidden></data>
 		<span class="p-author h-card" hidden
 			><data class="p-name" value="Joel Eisner"></data><data class="u-url" value="https://joeleisner.com/"></data></span
 		>
 		{
 			posts.length > 0 ? (
-				<ol class="posts" role="list">
-					{posts.map((post) => (
-						<li class="h-entry">
-							<h3>
-								<a class="p-name u-url" href={`/blog/${post.id}/`}>
-									{post.data.title}
-								</a>
-							</h3>
-							<p class="meta">
-								<time class="dt-published" datetime={post.data.date.toISOString().slice(0, 10)}>
-									{formatDate(post.data.date)}
-								</time>{" "}
-								· {readingTime(post.body ?? "")} min read
-							</p>
-							<p class="p-summary">{post.data.description}</p>
-						</li>
-					))}
-				</ol>
+				<Window title="Blog" id="blog" enter="load">
+					<ol class="posts" role="list">
+						{posts.map((post) => (
+							<li class="h-entry">
+								<h3>
+									<a class="p-name u-url" href={`/blog/${post.id}/`}>
+										{post.data.title}
+									</a>
+								</h3>
+								<p class="meta">
+									<time class="dt-published" datetime={post.data.date.toISOString().slice(0, 10)}>
+										{formatDate(post.data.date)}
+									</time>{" "}
+									· {readingTime(post.body ?? "")} min read
+								</p>
+								<p class="p-summary">{post.data.description}</p>
+							</li>
+						))}
+					</ol>
+				</Window>
 			) : (
-				<p>Nothing here yet. Check back soon.</p>
+				<Empty title="Blog" id="blog" />
 			)
 		}
-	</Window>
+	</div>
 </Base>
 
 <style>

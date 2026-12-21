@@ -8,6 +8,4 @@ export const profile = {
 	org: "VCU Technology Services",
 	locality: "Richmond",
 	region: "VA",
-	/** rel="me" profile links. Joel: add Mastodon, Bluesky, email, etc. */
-	links: [{ label: "GitHub", href: "https://github.com/joeleisner" }],
 };

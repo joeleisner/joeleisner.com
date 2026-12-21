@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Bar from "../../components/Bar.astro";
+import Empty from "../../components/Empty.astro";
 import Window from "../../components/Window.astro";
 import Base from "../../layouts/Base.astro";
 import { newestFirst, published } from "../../lib/content";
@@ -27,9 +28,9 @@ const label = `${projects.length} ${projects.length === 1 ? "project" : "project
 <Base title="Playground · Joel Eisner" description="Things Joel has made: demos here, and projects elsewhere." section="playground">
 	<Bar slot="bar" section="playground" counts={counts}>{label}</Bar>
 
-	<Window title="Playground" id="playground" enter="load">
-		{
-			projects.length > 0 ? (
+	{
+		projects.length > 0 ? (
+			<Window title="Playground" id="playground" enter="load">
 				<ul class="projects" role="list">
 					{projects.map((project) => (
 						<li>
@@ -51,11 +52,11 @@ const label = `${projects.length} ${projects.length === 1 ? "project" : "project
 						</li>
 					))}
 				</ul>
-			) : (
-				<p class="empty">Nothing here yet. Check back soon.</p>
-			)
-		}
-	</Window>
+			</Window>
+		) : (
+			<Empty title="Playground" id="playground" />
+		)
+	}
 </Base>
 
 <style>

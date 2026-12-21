@@ -4,7 +4,7 @@ interface Props {
 	title: string;
 	/** HTML element for the window: section, article, aside… */
 	as?: "section" | "article" | "aside" | "div";
-	/** Entrance: "load" for above the fold, "scroll" for below it. */
+	/** Entrance: "load" for above the fold, "scroll" for windows that may start below it. */
 	enter?: "load" | "scroll";
 	class?: string;
 	paneClass?: string;
@@ -39,15 +39,24 @@ const titleId = id ? `${id}-title` : undefined;
 			}
 		}
 
-		.enter-load {
+		.enter-load,
+		.enter-scroll {
 			animation: window-enter calc(var(--motion) * 500ms + 150ms) cubic-bezier(0.2, 0.8, 0.3, 1) both;
 		}
 
+		/*
+			Scroll-driven, plus the load entrance for a window already in view on load.
+			The load animation comes last and has no `to` keyframe, so it eases into
+			whatever value the scroll position gives, with no jump at the end.
+		*/
 		@supports (animation-timeline: view()) {
 			.enter-scroll {
-				animation: window-enter linear both;
-				animation-timeline: view();
-				animation-range: entry 0% entry 70%;
+				animation:
+					window-enter linear both,
+					window-enter calc(var(--motion) * 500ms + 150ms) cubic-bezier(0.2, 0.8, 0.3, 1)
+						calc(var(--motion) * 120ms) backwards;
+				animation-timeline: view(), auto;
+				animation-range: entry 0% entry 70%, normal;
 			}
 		}
 	}

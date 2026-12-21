@@ -11,11 +11,17 @@ const targets = [
 			"j-bar .mid",
 			".menu-button",
 			".links .gel",
+			".site-footer li",
 		],
 	},
 	{
 		page: `${DRAFTS}/playground/`,
-		selectors: [".window-title h2", "j-bar .mid", ".menu-button"],
+		selectors: [
+			".window-title h2",
+			"j-bar .mid",
+			".menu-button",
+			".site-footer li",
+		],
 	},
 	{
 		page: `${DRAFTS}/playground/sample-orbit/`,
@@ -24,11 +30,17 @@ const targets = [
 			"j-bar .mid",
 			".menu-button",
 			".gel-info",
+			".site-footer li",
 		],
 	},
 	{
 		page: `${DRAFTS}/blog/`,
-		selectors: [".window-title h2", "j-bar .mid", ".menu-button"],
+		selectors: [
+			".window-title h2",
+			"j-bar .mid",
+			".menu-button",
+			".site-footer li",
+		],
 	},
 	{
 		page: `${DRAFTS}/blog/sample-starting-over/`,
@@ -36,7 +48,12 @@ const targets = [
 	},
 	{
 		page: "http://localhost:4322/404.html",
-		selectors: [".window-title h2", "j-bar .mid", ".ways .gel"],
+		selectors: [
+			".window-title h2",
+			"j-bar .mid",
+			".ways .gel",
+			".site-footer li",
+		],
 	},
 ];
 

@@ -37,6 +37,8 @@
 	/* --- ink (never tinted) --- */
 	--ink: light-dark(#3b2a1e, #f4e8d7);
 	--ink-2: light-dark(#5e4734, #d6c4ae);
+	/* Quietest text, straight on paper (footer, empty states). Still passes AA. */
+	--ink-3: light-dark(#685140, #b8a48d);
 	--well-highlight: light-dark(#fff, rgb(255 235 210 / 0.06));
 	--shadow-color: light-dark(rgb(120 80 30 / 0.15), rgb(0 0 0 / 0.35));
 

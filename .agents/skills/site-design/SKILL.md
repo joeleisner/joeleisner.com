@@ -84,6 +84,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
   - fill: the well color
   - shadows: `inset 0 1px 2px` dark, plus an `inset 0 -1px 0` highlight
   - the active well is tinted with `--a2`
+- **Quiet text on paper** (footer, empty states): `--ink-3`, no surface behind it. `--ink-3` is for paper only.
 - **Split chip:** a 14px circle, `linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%)`.
 
 ## Chrome
@@ -105,7 +106,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
 ## Motion
 
 - The welcome window does a one-time load entrance.
-- Windows below the fold use a scroll-driven `animation-timeline: view()` entrance, wrapped in `@supports`.
+- Windows below the fold use a scroll-driven `animation-timeline: view()` entrance, wrapped in `@supports`, plus the load entrance in case they start in view.
 - Titles never animate.
 - Pop-ups slide out from behind the bar.
 

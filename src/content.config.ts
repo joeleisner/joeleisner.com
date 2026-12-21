@@ -56,4 +56,14 @@ const resume = defineCollection({
 	}),
 });
 
-export const collections = { blog, playground, external, resume };
+/** Profile links, shown in the welcome window and the footer. */
+const links = defineCollection({
+	loader: file("src/content/links.json"),
+	schema: z.object({
+		label: z.string(),
+		href: z.url(),
+		order: z.number(),
+	}),
+});
+
+export const collections = { blog, playground, external, resume, links };
