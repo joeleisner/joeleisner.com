@@ -96,7 +96,11 @@ Project skills live in `.agents/skills/` (`.claude/skills` is a symlink to it). 
 - `coven-components`: how to write Coven components that are progressively enhanced.
 - `indieweb-markup`: the h-card, h-entry, h-feed and discovery links, plus how to verify them for Backporch.
 
-Google's Modern Web Guidance skills are also installed for this project. Consult them for current platform APIs before reaching for a library or a legacy pattern.
+Google's Modern Web Guidance skill (`modern-web-guidance`) is also installed for this project. Consult it for current platform APIs before reaching for a library or a legacy pattern. Its guidance assumes the same Baseline floor as this project.
+
+- It's **pinned to `modern-web-guidance@1.0.5`**. Its commands call that exact version, never `@latest`. Telemetry is off in `.mwgrc`.
+- Allow only that exact command (`npx -y modern-web-guidance@1.0.5 *`), never bare `npx *`.
+- To upgrade, read the new release's `SKILL.md` and the skills.sh audit first, then re-run `npx -y modern-web-guidance@<version> install --telemetry=false` and re-apply the pin. The installer's audit may need `--bypass-audit`: Snyk flags the skill as "prompt injection" because it runs an unpinned `npx` package. Reviewed and pinned on 2026-12-21.
 
 ## Astro documentation
 
