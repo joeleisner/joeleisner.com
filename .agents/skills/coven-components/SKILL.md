@@ -31,7 +31,7 @@ Coven (`@joeleisner/coven`, published on JSR) is Joel's own small library for we
    j-thing:not(:defined) { display: none; }  /* or start with [hidden] and remove it in connected() */
    ```
 3. **Enhance in `connected(signal)`:**
-   - bind events with the hex `$on` (no manual removal needed)
+   - bind events with the hex `$on` (no manual removal needed). **Careful:** the hex bewitches the element you pass it, so for listeners on elements *outside* the component (`document`, a menu button, a dialog) use the **charm** `$on` with `signal`, so they are cleaned up when the component disconnects (see `src/components/Settings.astro`)
    - bind state with `$attr` so it's reflected as an attribute CSS can style
 4. **Register once** with `$define('j-name', class extends Familiar { … })` in the component's `<script>`.
 5. **Name with the `j-` prefix.** Expose styling hooks through `part` and attributes, not inline styles.
