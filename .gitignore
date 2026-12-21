@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # brainstorming mockups
 .superpowers/
+
+# test output
+test-results/
+playwright-report/
