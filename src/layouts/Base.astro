@@ -51,8 +51,8 @@ const prepaint = `(() => {
 		<link rel="indieauth-metadata" href="https://backporch.joeleisner.com/.well-known/oauth-authorization-server">
 		<link rel="webmention" href="https://backporch.joeleisner.com/webmention">
 
-		<Font cssVariable="--font-atkinson-hyperlegible" preload />
-		<Font cssVariable="--font-instrument-serif" preload />
+		<Font cssVariable="--font-atkinson-hyperlegible" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-instrument-serif" preload={[{ style: "normal" }]} />
 		<slot name="head" />
 	</head>
 	<body class="paper" data-section={section} style={bodyStyle}>
@@ -77,6 +77,8 @@ const prepaint = `(() => {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
+			/* viewport-fit=cover: keep chrome and text out of landscape notches. */
+			padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 			gap: var(--dimension-gap);
 			min-block-size: 100dvh;
 		}

@@ -17,8 +17,10 @@ const label = `${posts.length} ${posts.length === 1 ? "article" : "articles"}`;
 	<Bar slot="bar" section="blog" counts={counts}>{label}</Bar>
 
 	<Window title="Blog" id="blog" enter="load" class="h-feed">
-		<span class="p-name visually-hidden">Blog</span>
-		<a class="p-author h-card visually-hidden" href="/">Joel Eisner</a>
+		<data class="p-name" value="Blog" hidden></data>
+		<span class="p-author h-card" hidden
+			><data class="p-name" value="Joel Eisner"></data><data class="u-url" value="https://joeleisner.com/"></data></span
+		>
 		{
 			posts.length > 0 ? (
 				<ol class="posts" role="list">

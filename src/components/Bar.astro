@@ -147,7 +147,7 @@ const pathname = Astro.url.pathname;
 
 		/* ---- the menu ---- */
 		#site-menu {
-			inset-inline-end: max(0px, (100% - var(--bar-max)) / 2 - 12px);
+			inset-inline-end: max(env(safe-area-inset-right, 0px), (100% - var(--bar-max)) / 2 - 12px);
 			inline-size: 240px;
 		}
 
@@ -196,7 +196,8 @@ const pathname = Astro.url.pathname;
 			j-bar {
 				position: fixed;
 				inset-block: auto calc(var(--bar-inset) + env(safe-area-inset-bottom));
-				inset-inline: var(--bar-inset);
+				inset-inline: max(var(--bar-inset), env(safe-area-inset-left, 0px))
+					max(var(--bar-inset), env(safe-area-inset-right, 0px));
 				inline-size: auto;
 				margin: 0;
 			}
@@ -213,6 +214,8 @@ const pathname = Astro.url.pathname;
 				inset-inline: 0;
 				inline-size: auto;
 				padding: 24px var(--bar-inset) 6px;
+				padding-inline: max(var(--bar-inset), env(safe-area-inset-left, 0px))
+					max(var(--bar-inset), env(safe-area-inset-right, 0px));
 			}
 
 			@starting-style {

@@ -32,9 +32,11 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 	</Bar>
 
 	<Window title="Blog" id="post" as="article" class="post h-entry">
-		<a class="u-url visually-hidden" href={url}>Permalink</a>
-		<a class="p-author h-card visually-hidden" href={profile.url}>{profile.name}</a>
-		<p class="p-summary visually-hidden">{description}</p>
+		<data class="u-url" value={url} hidden></data>
+		<data class="p-summary" value={description} hidden></data>
+		<span class="p-author h-card" hidden
+			><data class="p-name" value={profile.name}></data><data class="u-url" value={profile.url}></data></span
+		>
 		<h1 class="p-name">{title}</h1>
 		<p class="byline">
 			<time class="dt-published" datetime={iso(date)}>{formatDate(date)}</time>

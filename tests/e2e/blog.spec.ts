@@ -91,3 +91,17 @@ test("a long code line scrolls inside its block instead of widening the page", a
 	]);
 	expect(scroll).toBeLessThanOrEqual(client);
 });
+
+test("microformat-only properties are hidden, not focusable or read twice", async ({
+	page,
+}) => {
+	for (const path of ["/blog/", POST]) {
+		await page.goto(`${DRAFTS}${path}`);
+		const stray = page.locator(
+			":is(.u-url, .p-author, .p-summary, .p-name).visually-hidden",
+		);
+		await expect(stray).toHaveCount(0);
+	}
+	await page.goto(`${DRAFTS}${POST}`);
+	await expect(page.getByRole("link", { name: "Permalink" })).toHaveCount(0);
+});
