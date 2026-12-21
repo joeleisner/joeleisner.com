@@ -1,0 +1,176 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;800&family=Instrument+Serif&display=swap">
+<style>
+	.mini {
+		--tangerine: #f0822a; --bondi: #129aa6; --lime: #6cb33a;
+		--grape: #7a4aa6;     --blueberry: #2a6fc4; --strawberry: #d93a55;
+		--serif: "Instrument Serif", serif;
+		--sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+		/* light defaults */
+		--paper-1: #fbf3e6; --paper-2: #f3e4cc; --pane: #fffaf2; --ink: #3b2a1e;
+		--line: #e3cfae; --ledge: #ead8b8; --well: #f5ead8; --well-hi: #fff; --tint-dark: 0%;
+
+		position: relative; display: grid; grid-template-rows: auto 1fr;
+		height: 340px; overflow: hidden; border-radius: 10px;
+		font: 14px/1.55 var(--sans); color: var(--ink); text-align: left;
+		background:
+			repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 6px),
+			linear-gradient(var(--paper-1), var(--paper-2));
+	}
+	.graphite { --paper-1: #2b2b2f; --paper-2: #1c1c1f; --pane: #2f2f34; --ink: #ecebe8; --line: #46464d; --ledge: #141416; --well: #242428; --well-hi: rgba(255,255,255,.06); --tint-dark: 20%; }
+	.cocoa    { --paper-1: #2e231b; --paper-2: #1d1610; --pane: #382b21; --ink: #f4e8d7; --line: #54412f; --ledge: #150f0a; --well: #2a2018; --well-hi: rgba(255,235,210,.06); --tint-dark: 20%; }
+	.midnight { --paper-1: #17213a; --paper-2: #0d1424; --pane: #1d2842; --ink: #e8eef8; --line: #34446a; --ledge: #080c16; --well: #151e33; --well-hi: rgba(200,220,255,.07); --tint-dark: 20%; }
+
+	.home       { --a1: var(--bondi);      --a2: var(--tangerine); }
+	.playground { --a1: var(--grape);      --a2: var(--lime); }
+	.blog       { --a1: var(--strawberry); --a2: var(--blueberry); }
+
+	.glass {
+		--tint: color-mix(in oklab, var(--a1), black var(--tint-dark));
+		background:
+			linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.15)),
+			color-mix(in oklab, var(--tint) 82%, transparent);
+		border: 1px solid color-mix(in oklab, var(--a1), black 55%);
+		box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 4px 14px color-mix(in oklab, var(--a1), transparent 65%);
+	}
+	.bar { display: flex; align-items: center; gap: 8px; margin: 8px; padding: 6px 8px; border-radius: 10px; position: relative; z-index: 5; }
+	.mid { flex: 1; text-align: center; font-weight: 800; font-size: 12px; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font: 17px var(--serif); color: #fff; position: relative; overflow: hidden;
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 30%), color-mix(in oklab, var(--a2), black 15%)); border: 2px solid rgba(255,255,255,.8); }
+	.av::after, .round::after { content: ""; position: absolute; inset: 2px 5px 50% 5px; border-radius: 50%; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,0)); }
+	.gel { position: relative; overflow: hidden; border-radius: 999px; padding: 5px 14px; font: 800 12px var(--sans); color: #fff; cursor: pointer;
+		border: 1px solid color-mix(in oklab, var(--a2), black 45%);
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 70%) 0%, var(--a2) 50%, color-mix(in oklab, var(--a2), black 12%) 51%, color-mix(in oklab, var(--a2), white 35%) 100%);
+		box-shadow: inset 0 1px 2px rgba(255,255,255,.6), 0 2px 4px rgba(0,0,0,.25); text-shadow: 0 -1px 0 rgba(0,0,0,.3); }
+	.gel::before { content: ""; position: absolute; inset: 1px 8px 52% 8px; border-radius: 999px; background: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,.15)); }
+	.gel span { position: relative; }
+
+	.body { display: grid; align-content: center; padding: 6px 14px 14px; }
+	.frame { border-radius: 9px; padding: 22px 5px 5px; position: relative; }
+	.frame > .title { position: absolute; top: 3px; left: 10px; right: 8px; display: flex; align-items: center; font-size: 11px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.pane { background: var(--pane); border-radius: 4px; padding: 12px 14px; border: 1px solid color-mix(in oklab, var(--a1), black 45%); }
+	h2.s { font: 400 20px/1.1 var(--serif); margin: 0 0 2px; }
+	.meta { font-size: 11px; opacity: .7; margin: 0 0 8px; }
+
+	/* Aqua-style round close button */
+	.round { position: relative; overflow: hidden; margin-left: auto; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center;
+		font-size: 8px; color: rgba(80,0,0,.8); text-shadow: none;
+		background: radial-gradient(circle at 50% 90%, #ffb3a6, #e2442f 55%, #a8200e);
+		border: 1px solid #6e140a; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+	.round::after { inset: 1px 3px 50% 3px; }
+
+	fieldset { border: 0; padding: 0; margin: 0 0 8px; }
+	legend { font: 400 16px/1 var(--serif); margin-bottom: 3px; }
+	.seg { display: flex; padding: 2px; border-radius: 999px; background: var(--well); box-shadow: inset 0 1px 2px rgba(0,0,0,.3), inset 0 -1px 0 var(--well-hi); }
+	.seg span { flex: 1; text-align: center; font-size: 11px; font-weight: 800; padding: 2px 0; border-radius: 999px; }
+	.seg .on { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.3);
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 55%), var(--a2) 50%, color-mix(in oklab, var(--a2), black 12%) 51%, color-mix(in oklab, var(--a2), white 30%)); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+	.scrim { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 12px; background: rgba(0,0,0,.35); }
+	.dialog { width: 100%; max-width: 280px; }
+
+	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.lbl { font-size: 12px; font-weight: 700; margin: 0 0 6px; opacity: .75; }
+	.opt-wrap { display: block !important; }
+	@media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+</style>
+
+<h2>Dark mode: which room is it at night?</h2>
+<p class="subtitle">The accents stay the same. The glass gets about 20% darker so it doesn't glare, and the cream paper becomes a dark surface. Each option shows the Blog page and the Settings dialog, with the new round Aqua-style close button. Click the ones you like.</p>
+
+<div class="options">
+	<div class="option opt-wrap" data-choice="light-ref" onclick="toggleSelect(this)">
+		<div class="letter">·</div>
+		<div class="content" style="width:100%">
+			<h3>Reference: light, with the round close button</h3>
+			<div class="pair">
+				<div class="mini blog">
+					<header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane">
+						<h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min read</p>
+						<h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min read</p>
+					</div></div></main>
+				</div>
+				<div class="mini home">
+					<header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><button class="gel"><span>Menu</span></button></header>
+					<div class="scrim"><div class="dialog frame glass"><span class="title">Settings <span class="round">✕</span></span><div class="pane">
+						<fieldset><legend>Theme</legend><div class="seg"><span class="on">System</span><span>Light</span><span>Dark</span></div></fieldset>
+						<fieldset><legend>Motion</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+						<fieldset><legend>Transparency</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+					</div></div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="option opt-wrap" data-choice="cocoa" onclick="toggleSelect(this)">
+		<div class="letter">A</div>
+		<div class="content" style="width:100%">
+			<h3>A · Cocoa: a lamp-lit room, warm dark brown</h3>
+			<div class="pair">
+				<div class="mini cocoa blog">
+					<header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane">
+						<h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min read</p>
+						<h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min read</p>
+					</div></div></main>
+				</div>
+				<div class="mini cocoa home">
+					<header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><button class="gel"><span>Menu</span></button></header>
+					<div class="scrim"><div class="dialog frame glass"><span class="title">Settings <span class="round">✕</span></span><div class="pane">
+						<fieldset><legend>Theme</legend><div class="seg"><span>System</span><span>Light</span><span class="on">Dark</span></div></fieldset>
+						<fieldset><legend>Motion</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+						<fieldset><legend>Transparency</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+					</div></div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="option opt-wrap" data-choice="graphite" onclick="toggleSelect(this)">
+		<div class="letter">B</div>
+		<div class="content" style="width:100%">
+			<h3>B · Graphite: the smoky iMac DV, neutral charcoal</h3>
+			<div class="pair">
+				<div class="mini graphite blog">
+					<header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane">
+						<h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min read</p>
+						<h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min read</p>
+					</div></div></main>
+				</div>
+				<div class="mini graphite home">
+					<header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><button class="gel"><span>Menu</span></button></header>
+					<div class="scrim"><div class="dialog frame glass"><span class="title">Settings <span class="round">✕</span></span><div class="pane">
+						<fieldset><legend>Theme</legend><div class="seg"><span>System</span><span>Light</span><span class="on">Dark</span></div></fieldset>
+						<fieldset><legend>Motion</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+						<fieldset><legend>Transparency</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+					</div></div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="option opt-wrap" data-choice="midnight" onclick="toggleSelect(this)">
+		<div class="letter">C</div>
+		<div class="content" style="width:100%">
+			<h3>C · Midnight: a late-night desk lit by a CRT, deep navy</h3>
+			<div class="pair">
+				<div class="mini midnight blog">
+					<header class="bar glass"><span class="av">J</span><span class="mid">8 articles</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Blog</span><div class="pane">
+						<h2 class="s">Starting over, again</h2><p class="meta">Dec 21 · 4 min read</p>
+						<h2 class="s">Notes on Coven</h2><p class="meta">Nov 30 · 7 min read</p>
+					</div></div></main>
+				</div>
+				<div class="mini midnight home">
+					<header class="bar glass"><span class="av">J</span><span class="mid">joeleisner.com</span><button class="gel"><span>Menu</span></button></header>
+					<div class="scrim"><div class="dialog frame glass"><span class="title">Settings <span class="round">✕</span></span><div class="pane">
+						<fieldset><legend>Theme</legend><div class="seg"><span>System</span><span>Light</span><span class="on">Dark</span></div></fieldset>
+						<fieldset><legend>Motion</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+						<fieldset><legend>Transparency</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+					</div></div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

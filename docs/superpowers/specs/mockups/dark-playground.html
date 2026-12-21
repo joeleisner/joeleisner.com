@@ -1,0 +1,163 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;800&family=Instrument+Serif&display=swap">
+<style>
+	.mini {
+		--tangerine: #f0822a; --bondi: #129aa6; --lime: #6cb33a;
+		--grape: #7a4aa6;     --blueberry: #2a6fc4; --strawberry: #d93a55;
+		--serif: "Instrument Serif", serif;
+		--sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+		--paper-1: #fbf3e6; --paper-2: #f3e4cc; --pane: #fffaf2; --ink: #3b2a1e;
+		--line: #e3cfae; --ledge: #ead8b8; --well: #f5ead8; --well-hi: #fff; --tint-dark: 0%; --card: #fffaf2;
+		position: relative; display: grid; grid-template-rows: auto 1fr;
+		height: 380px; overflow: hidden; border-radius: 10px;
+		font: 14px/1.55 var(--sans); color: var(--ink); text-align: left;
+		background:
+			repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 6px),
+			linear-gradient(var(--paper-1), var(--paper-2));
+	}
+	.cocoa    { --paper-1: #2e231b; --paper-2: #1d1610; --pane: #382b21; --card: #3d2f24; --ink: #f4e8d7; --line: #54412f; --ledge: #150f0a; --well: #2a2018; --well-hi: rgba(255,235,210,.06); --tint-dark: 20%; }
+	.midnight { --paper-1: #17213a; --paper-2: #0d1424; --pane: #1d2842; --card: #222e4a; --ink: #e8eef8; --line: #34446a; --ledge: #080c16; --well: #151e33; --well-hi: rgba(200,220,255,.07); --tint-dark: 20%; }
+	.playground { --a1: var(--grape); --a2: var(--lime); }
+
+	.glass {
+		--tint: color-mix(in oklab, var(--a1), black var(--tint-dark));
+		background:
+			linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 48%, rgba(255,255,255,0) 50%, rgba(255,255,255,.15)),
+			color-mix(in oklab, var(--tint) 82%, transparent);
+		border: 1px solid color-mix(in oklab, var(--a1), black 55%);
+		box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 4px 14px color-mix(in oklab, var(--a1), transparent 65%);
+	}
+	.bar { display: flex; align-items: center; gap: 8px; margin: 8px; padding: 6px 8px; border-radius: 10px; position: relative; z-index: 5; }
+	.mid { flex: 1; text-align: center; font-weight: 800; font-size: 12px; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font: 17px var(--serif); color: #fff; position: relative; overflow: hidden;
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 30%), color-mix(in oklab, var(--a2), black 15%)); border: 2px solid rgba(255,255,255,.8); }
+	.av::after, .round::after { content: ""; position: absolute; inset: 2px 5px 50% 5px; border-radius: 50%; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,0)); }
+	.gel { position: relative; overflow: hidden; border-radius: 999px; padding: 5px 14px; font: 800 12px var(--sans); color: #fff; cursor: pointer;
+		border: 1px solid color-mix(in oklab, var(--a2), black 45%);
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 70%) 0%, var(--a2) 50%, color-mix(in oklab, var(--a2), black 12%) 51%, color-mix(in oklab, var(--a2), white 35%) 100%);
+		box-shadow: inset 0 1px 2px rgba(255,255,255,.6), 0 2px 4px rgba(0,0,0,.25); text-shadow: 0 -1px 0 rgba(0,0,0,.3); }
+	.gel::before { content: ""; position: absolute; inset: 1px 8px 52% 8px; border-radius: 999px; background: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,.15)); }
+	.gel span { position: relative; }
+
+	.body { display: grid; align-content: center; padding: 6px 14px 14px; }
+	.frame { border-radius: 9px; padding: 22px 5px 5px; position: relative; }
+	.frame > .title { position: absolute; top: 3px; left: 10px; right: 8px; display: flex; align-items: center; font-size: 11px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px color-mix(in oklab, var(--a1), black 60%); }
+	.pane { background: var(--pane); border-radius: 4px; padding: 12px 14px; border: 1px solid color-mix(in oklab, var(--a1), black 45%); }
+
+	.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+	.tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 3px 0 var(--ledge); }
+	.tile b { display: block; font: 400 18px/1.1 var(--serif); }
+	.tag { display: inline-block; font-size: 10px; font-weight: 800; padding: 0 6px; border-radius: 999px; color: #1a2a10;
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 40%), var(--a2)); }
+
+	.menu { position: absolute; z-index: 4; top: 58px; right: 8px; width: 200px; display: grid; gap: 4px; padding: 6px; border-radius: 10px;
+		background: var(--card); border: 1px solid var(--line); box-shadow: 0 3px 0 var(--ledge), 0 8px 16px rgba(0,0,0,.3); }
+	.menu a, .menu .opt { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 6px; color: var(--ink); text-decoration: none;
+		background: var(--well); box-shadow: inset 0 1px 2px rgba(0,0,0,.35), inset 0 -1px 0 var(--well-hi); }
+	.menu a b { font: 400 18px/1 var(--serif); }
+	.menu a small { margin-left: auto; font-size: 10px; opacity: .65; }
+	.menu a[aria-current] { background: color-mix(in oklab, var(--a2), var(--well) 70%); box-shadow: inset 0 1px 3px rgba(0,0,0,.45), inset 0 -1px 0 var(--well-hi); }
+	.menu hr { border: 0; border-top: 1px dashed var(--line); margin: 2px 4px; }
+	.menu .opt { font-size: 12px; font-weight: 800; }
+	.chip { width: 14px; height: 14px; flex: none; border-radius: 50%; background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%); border: 1px solid rgba(0,0,0,.4); }
+
+	.round { position: relative; overflow: hidden; margin-left: auto; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center;
+		font-size: 8px; color: rgba(80,0,0,.8); text-shadow: none;
+		background: radial-gradient(circle at 50% 90%, #ffb3a6, #e2442f 55%, #a8200e); border: 1px solid #6e140a; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+	.round::after { inset: 1px 3px 50% 3px; }
+	fieldset { border: 0; padding: 0; margin: 0 0 8px; }
+	legend { font: 400 16px/1 var(--serif); margin-bottom: 3px; }
+	.seg { display: flex; padding: 2px; border-radius: 999px; background: var(--well); box-shadow: inset 0 1px 2px rgba(0,0,0,.3), inset 0 -1px 0 var(--well-hi); }
+	.seg span { flex: 1; text-align: center; font-size: 11px; font-weight: 800; padding: 2px 0; border-radius: 999px; }
+	.seg .on { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.35);
+		background: linear-gradient(color-mix(in oklab, var(--a2), white 55%), var(--a2) 50%, color-mix(in oklab, var(--a2), black 12%) 51%, color-mix(in oklab, var(--a2), white 30%)); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+	.scrim { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 12px; background: rgba(0,0,0,.4); }
+	.dialog { width: 100%; max-width: 280px; }
+
+	.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+	.opt-wrap { display: block !important; }
+	@media (max-width: 1000px) { .trio { grid-template-columns: 1fr; } }
+</style>
+
+<h2>Cocoa vs. Midnight on the Playground (Grape glass, Lime gel)</h2>
+<p class="subtitle">Each row shows the page, the menu open, and Settings. Click the one that wins.</p>
+
+<div class="options">
+	<div class="option opt-wrap" data-choice="cocoa" onclick="toggleSelect(this)">
+		<div class="letter">A</div>
+		<div class="content" style="width:100%">
+			<h3>A · Cocoa</h3>
+			<div class="trio">
+				<div class="mini cocoa playground">
+					<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles">
+						<div class="tile"><b>Pod</b>An iPod in CSS <span class="tag">here</span></div>
+						<div class="tile"><b>Backporch</b>IndieWeb social <span class="tag">↗ ext</span></div>
+						<div class="tile"><b>Coven</b>Web components <span class="tag">↗ ext</span></div>
+						<div class="tile"><b>Toy</b>A one-off idea <span class="tag">here</span></div>
+					</div></div></div></main>
+				</div>
+				<div class="mini cocoa playground">
+					<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+					<nav class="menu">
+						<a href="#"><span class="chip" style="--c1:var(--bondi);--c2:var(--tangerine)"></span><b>Home</b></a>
+						<a href="#" aria-current="page"><span class="chip" style="--c1:var(--grape);--c2:var(--lime)"></span><b>Playground</b><small>12</small></a>
+						<a href="#"><span class="chip" style="--c1:var(--strawberry);--c2:var(--blueberry)"></span><b>Blog</b><small>8</small></a>
+						<hr><span class="opt">⚙&nbsp; Settings</span>
+					</nav>
+					<main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles">
+						<div class="tile"><b>Pod</b>An iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb social</div>
+						<div class="tile"><b>Coven</b>Web components</div><div class="tile"><b>Toy</b>A one-off idea</div>
+					</div></div></div></main>
+				</div>
+				<div class="mini cocoa playground">
+					<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+					<div class="scrim"><div class="dialog frame glass"><span class="title">Settings <span class="round">✕</span></span><div class="pane">
+						<fieldset><legend>Theme</legend><div class="seg"><span>System</span><span>Light</span><span class="on">Dark</span></div></fieldset>
+						<fieldset><legend>Motion</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+						<fieldset><legend>Transparency</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+					</div></div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="option opt-wrap" data-choice="midnight" onclick="toggleSelect(this)">
+		<div class="letter">C</div>
+		<div class="content" style="width:100%">
+			<h3>C · Midnight</h3>
+			<div class="trio">
+				<div class="mini midnight playground">
+					<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+					<main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles">
+						<div class="tile"><b>Pod</b>An iPod in CSS <span class="tag">here</span></div>
+						<div class="tile"><b>Backporch</b>IndieWeb social <span class="tag">↗ ext</span></div>
+						<div class="tile"><b>Coven</b>Web components <span class="tag">↗ ext</span></div>
+						<div class="tile"><b>Toy</b>A one-off idea <span class="tag">here</span></div>
+					</div></div></div></main>
+				</div>
+				<div class="mini midnight playground">
+					<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+					<nav class="menu">
+						<a href="#"><span class="chip" style="--c1:var(--bondi);--c2:var(--tangerine)"></span><b>Home</b></a>
+						<a href="#" aria-current="page"><span class="chip" style="--c1:var(--grape);--c2:var(--lime)"></span><b>Playground</b><small>12</small></a>
+						<a href="#"><span class="chip" style="--c1:var(--strawberry);--c2:var(--blueberry)"></span><b>Blog</b><small>8</small></a>
+						<hr><span class="opt">⚙&nbsp; Settings</span>
+					</nav>
+					<main class="body"><div class="frame glass"><span class="title">Playground</span><div class="pane"><div class="tiles">
+						<div class="tile"><b>Pod</b>An iPod in CSS</div><div class="tile"><b>Backporch</b>IndieWeb social</div>
+						<div class="tile"><b>Coven</b>Web components</div><div class="tile"><b>Toy</b>A one-off idea</div>
+					</div></div></div></main>
+				</div>
+				<div class="mini midnight playground">
+					<header class="bar glass"><span class="av">J</span><span class="mid">12 projects</span><button class="gel"><span>Menu</span></button></header>
+					<div class="scrim"><div class="dialog frame glass"><span class="title">Settings <span class="round">✕</span></span><div class="pane">
+						<fieldset><legend>Theme</legend><div class="seg"><span>System</span><span>Light</span><span class="on">Dark</span></div></fieldset>
+						<fieldset><legend>Motion</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+						<fieldset><legend>Transparency</legend><div class="seg"><span class="on">System</span><span>Reduce</span><span>Full</span></div></fieldset>
+					</div></div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
