@@ -1,0 +1,235 @@
+---
+import Avatar from "../assets/avatar.svg";
+/*
+	The site header: avatar · page-specific middle slot · Menu.
+	Top on wide screens, bottom on phones. The menu is a native popover, so it
+	works without JavaScript (light dismiss and Escape included).
+*/
+import type { Section } from "../layouts/Base.astro";
+import { nav } from "../lib/nav";
+import { isCurrent, normalizePath } from "../lib/paths";
+
+interface Props {
+	section: Section;
+	/** Counts shown beside menu entries, e.g. { playground: 12, blog: 8 }. */
+	counts?: Partial<Record<Section, number>>;
+}
+
+const { counts = {} } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<j-bar class="glass">
+	<a class="avatar gel" href="/" aria-label="Joel Eisner, home">
+		<Avatar aria-hidden="true" role="presentation" width="36" height="36" />
+	</a>
+	<div class="mid"><slot>joeleisner.com</slot></div>
+	<button class="gel menu-button" type="button" popovertarget="site-menu">Menu</button>
+</j-bar>
+
+<nav id="site-menu" popover aria-label="Site">
+	<div class="menu-card card">
+		<ul role="list">
+			{
+				nav.map((item) => {
+					const exact = normalizePath(pathname) === normalizePath(item.href);
+					const current = exact ? "page" : isCurrent(pathname, item.href) ? "true" : undefined;
+					return (
+						<li>
+							<a class="well" href={item.href} aria-current={current}>
+								<span class="chip" style={`--c1: ${item.c1}; --c2: ${item.c2}`} />
+								<span class="label">{item.label}</span>
+								{counts[item.section] !== undefined && <span class="count">{counts[item.section]}</span>}
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+		<hr />
+		<button class="well settings-open" type="button" hidden data-settings-open>
+			<span aria-hidden="true">⚙</span> Settings
+		</button>
+	</div>
+</nav>
+
+<style is:global>
+	@layer ui {
+		:root {
+			--bar-height: 48px;
+			--bar-max: 64rem;
+		}
+
+		j-bar {
+			position: sticky;
+			inset-block-start: var(--bar-inset);
+			z-index: 10;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			box-sizing: border-box;
+			inline-size: min(100% - var(--bar-inset) * 2, var(--bar-max));
+			block-size: var(--bar-height);
+			margin: var(--bar-inset) auto 0;
+			padding: 6px 8px;
+			border-radius: var(--bar-radius);
+		}
+
+		j-bar .mid {
+			flex: 1;
+			min-inline-size: 0;
+			overflow: hidden;
+			text-align: center;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			font-size: var(--text-sm);
+			font-weight: 800;
+
+			& a {
+				color: inherit;
+			}
+		}
+
+		j-bar .avatar {
+			flex: none;
+			inline-size: 36px;
+			block-size: 36px;
+			padding: 0;
+			border: 2px solid rgb(255 255 255 / 0.8);
+			border-radius: 50%;
+
+			& svg {
+				inline-size: 100%;
+				block-size: 100%;
+				transform: translateY(2px) scale(1.1);
+			}
+
+			&::before {
+				inset: 2px 5px 50% 5px;
+				z-index: 1;
+				border-radius: 50%;
+				opacity: 0.55;
+			}
+		}
+
+		/* ---- the menu ---- */
+		#site-menu {
+			position: fixed;
+			inset: auto;
+			inset-block-start: calc(var(--bar-inset) + var(--bar-height));
+			inset-inline-end: max(0px, (100% - var(--bar-max)) / 2 - 12px);
+			inline-size: 240px;
+			margin: 0;
+			padding: 6px 12px 24px;
+			overflow: hidden;
+			border: 0;
+			background: none;
+			color: var(--ink);
+		}
+
+		#site-menu .menu-card {
+			display: grid;
+			gap: 4px;
+			padding: 6px;
+			border-radius: 10px;
+			transition:
+				transform calc(var(--motion) * 280ms) cubic-bezier(0.2, 0.9, 0.3, 1.1),
+				opacity 160ms ease-out;
+		}
+
+		@starting-style {
+			#site-menu:popover-open .menu-card {
+				transform: translateY(calc(var(--motion) * -110%));
+				opacity: 0;
+			}
+		}
+
+		#site-menu ul {
+			display: grid;
+			gap: 4px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		#site-menu .well {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			inline-size: 100%;
+			padding: 7px 10px;
+			border: 0;
+			text-align: start;
+			text-decoration: none;
+			cursor: pointer;
+
+			&:focus-visible {
+				outline: 3px solid var(--ink);
+				outline-offset: 1px;
+			}
+		}
+
+		#site-menu .label {
+			font-family: var(--font-serif);
+			font-size: var(--text-lg);
+			line-height: 1;
+		}
+
+		#site-menu .count {
+			margin-inline-start: auto;
+			font-size: var(--text-xs);
+			font-weight: 800;
+			color: var(--ink-2);
+		}
+
+		#site-menu hr {
+			margin: 2px 4px;
+			border: 0;
+			border-block-start: 1px dashed var(--line);
+		}
+
+		#site-menu .settings-open {
+			font-size: var(--text-sm);
+			font-weight: 800;
+		}
+
+		#site-menu .settings-open[hidden] {
+			display: none;
+		}
+
+		#site-menu:has(.settings-open[hidden]) hr {
+			display: none;
+		}
+
+		/* ---- phones: bar at the bottom, menu full width above it ---- */
+		@media (width < 40rem) {
+			j-bar {
+				position: fixed;
+				inset-block: auto calc(var(--bar-inset) + env(safe-area-inset-bottom));
+				inset-inline: var(--bar-inset);
+				inline-size: auto;
+				margin: 0;
+			}
+
+			j-shell {
+				grid-template-rows: 1fr;
+				padding-block: var(--bar-inset)
+					calc(var(--bar-height) + var(--bar-inset) * 3 + env(safe-area-inset-bottom));
+			}
+
+			#site-menu {
+				inset-block: auto calc(var(--bar-inset) + var(--bar-height) + env(safe-area-inset-bottom));
+				inset-inline: 0;
+				inline-size: auto;
+				padding: 24px var(--bar-inset) 6px;
+			}
+
+			@starting-style {
+				#site-menu:popover-open .menu-card {
+					transform: translateY(calc(var(--motion) * 110%));
+					opacity: 0;
+				}
+			}
+		}
+	}
+</style>
