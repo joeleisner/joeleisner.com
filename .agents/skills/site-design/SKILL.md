@@ -32,7 +32,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
 
 ```
 --tangerine #f0822a  --bondi #129aa6  --lime #6cb33a
---grape #7a4aa6      --blueberry #2a6fc4  --strawberry #d93a55
+--grape #7a4aa6      --blueberry #2a6fc4  --strawberry #d63852
 ```
 
 | Section | `--a1` (glass, tint) | `--a2` (gel) |

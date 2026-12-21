@@ -72,10 +72,10 @@ Reference mockups are committed in `docs/superpowers/specs/mockups/`. They were 
 
 ```
 --tangerine:  #f0822a   --bondi:     #129aa6   --lime:       #6cb33a
---grape:      #7a4aa6   --blueberry: #2a6fc4   --strawberry: #d93a55
+--grape:      #7a4aa6   --blueberry: #2a6fc4   --strawberry: #d63852
 ```
 
-These are mockup values. The builder may nudge them for AA contrast but should keep the hue.
+These are mockup values. The builder may nudge them for AA contrast but should keep the hue. (Applied: Strawberry #d93a55 → #d63852, which takes white text from 4.48:1 to 4.62:1.)
 
 ### 5.2 Per-page accent pairs (inspired by Low-tech Magazine)
 

@@ -2,6 +2,9 @@
 title: Orbit
 description: Sample internal project, a small CSS orbit animation.
 date: 2026-12-01
+colors:
+  a1: tangerine
+  a2: grape
 draft: true
 ---
 
