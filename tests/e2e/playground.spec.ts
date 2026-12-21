@@ -39,6 +39,18 @@ test("a project page uses its own colors and links back in the bar", async ({
 	await expect(page.locator("j-bar .mid")).toContainText("Dec 2026");
 });
 
+test("the write-up dialog shows its glass frame around the pane", async ({
+	page,
+}) => {
+	await page.goto(`${DRAFTS}/playground/sample-orbit/`);
+	await page.getByRole("button", { name: "About Orbit" }).click();
+	const padding = await page.locator(".about").evaluate((el) => {
+		const cs = getComputedStyle(el);
+		return [cs.paddingLeft, cs.paddingRight, cs.paddingBottom];
+	});
+	expect(padding).toEqual(["5px", "5px", "5px"]);
+});
+
 test.describe("without JavaScript", () => {
 	test.use({ javaScriptEnabled: false });
 
