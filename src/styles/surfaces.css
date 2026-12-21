@@ -1,0 +1,181 @@
+/*
+	Surface recipes (spec §5.4). Gradients, borders and box-shadows only;
+	at most one pseudo-element each; no backdrop-filter, no SVG filters.
+*/
+
+/* Paper: the page background. */
+.paper {
+	background-color: var(--paper-2);
+	background-image:
+		repeating-linear-gradient(
+			90deg,
+			rgb(0 0 0 / 0.035) 0 1px,
+			transparent 1px 6px
+		),
+		linear-gradient(var(--paper-1), var(--paper-2));
+	background-attachment: fixed;
+	color: var(--ink);
+}
+
+/* Glass: header bar, window frames, dialogs. Tinted by --a1. */
+.glass {
+	background:
+		linear-gradient(
+			rgb(255 255 255 / 0.4),
+			rgb(255 255 255 / 0.1) 48%,
+			rgb(255 255 255 / 0) 50%,
+			rgb(255 255 255 / 0.15)
+		),
+		color-mix(in oklab, var(--glass-tint) var(--glass-alpha), transparent);
+	border: 1px solid color-mix(in oklab, var(--a1), black 55%);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.35),
+		0 4px 14px color-mix(in oklab, var(--a1), transparent 65%);
+	color: #fff;
+	text-shadow: 0 1px 2px var(--a1-deep);
+}
+
+/* Window: a glass frame with a title bar and an inset reading pane. */
+.window {
+	border-radius: 9px;
+	padding: 5px;
+	padding-block-start: 0;
+}
+
+.window-title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-block-size: 24px;
+	padding-inline: 5px;
+	font-size: var(--text-xs);
+	font-weight: 800;
+	line-height: 1;
+}
+
+.window-title > :first-child {
+	margin: 0;
+	font: inherit;
+}
+
+.pane {
+	background: var(--pane);
+	color: var(--ink);
+	text-shadow: none;
+	border: 1px solid color-mix(in oklab, var(--a1), black 45%);
+	border-radius: 4px;
+	padding: clamp(0.875rem, 0.5rem + 1.5vw, 1.5rem);
+}
+
+/* Gel: every button. Aqua lozenge, tinted by --a2. */
+.gel {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4em;
+	overflow: hidden;
+	padding: 0.4em 1.1em;
+	border: 1px solid var(--a2-deep);
+	border-radius: 999px;
+	background: linear-gradient(
+		color-mix(in oklab, var(--gel, var(--a2)), white 70%) 0%,
+		var(--gel, var(--a2)) 50%,
+		color-mix(in oklab, var(--gel, var(--a2)), black 12%) 51%,
+		color-mix(in oklab, var(--gel, var(--a2)), white 35%) 100%
+	);
+	box-shadow:
+		inset 0 1px 2px rgb(255 255 255 / 0.6),
+		0 2px 4px rgb(0 0 0 / 0.25);
+	color: #fff;
+	font-weight: 800;
+	font-size: var(--text-sm);
+	line-height: 1.2;
+	text-decoration: none;
+	text-shadow: 0 -1px 0 rgb(0 0 0 / 0.35);
+	cursor: pointer;
+	isolation: isolate;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 1px 8px 52% 8px;
+		z-index: -1;
+		border-radius: 999px;
+		background: linear-gradient(
+			rgb(255 255 255 / 0.95),
+			rgb(255 255 255 / 0.15)
+		);
+		pointer-events: none;
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--ink);
+		outline-offset: 2px;
+	}
+}
+
+/* Round gel (close, info). */
+.gel-round {
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	padding: 0;
+	font-size: 0.7rem;
+
+	&::before {
+		inset: 1px 3px 50% 3px;
+		border-radius: 50%;
+	}
+}
+
+.gel-close {
+	--gel: var(--close-red);
+	border-color: #6e140a;
+	color: rgb(80 0 0 / 0.85);
+	text-shadow: none;
+}
+
+/* Card: raised pane with a solid lip. */
+.card {
+	background: var(--card);
+	color: var(--ink);
+	text-shadow: none;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	box-shadow:
+		0 3px 0 var(--ledge),
+		0 8px 16px var(--shadow-color);
+}
+
+/* Well: pressed-in field (menu options, segmented controls). */
+.well {
+	background: var(--well);
+	color: var(--ink);
+	text-shadow: none;
+	border-radius: 6px;
+	box-shadow:
+		inset 0 1px 2px rgb(0 0 0 / 0.22),
+		inset 0 -1px 0 var(--well-highlight);
+}
+
+.well[aria-current],
+.well.is-active {
+	background: color-mix(in oklab, var(--a2), var(--well) 72%);
+	box-shadow:
+		inset 0 1px 3px color-mix(in oklab, var(--a2), black 40%),
+		inset 0 -1px 0 var(--well-highlight);
+}
+
+/* Split chip: previews a section's two accents. */
+.chip {
+	flex: none;
+	inline-size: 14px;
+	block-size: 14px;
+	border-radius: 50%;
+	border: 1px solid rgb(0 0 0 / 0.35);
+	background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%);
+}
+
+.window-title > .gel-round:last-child {
+	margin-inline-start: auto;
+}

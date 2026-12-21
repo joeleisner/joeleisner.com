@@ -1,0 +1,150 @@
+/*
+	Design tokens. See .agents/skills/site-design and spec §5.
+
+	Theme: `color-scheme` drives every `light-dark()` below.
+	  System → follows the OS; html[data-theme] overrides it.
+	Motion: `--motion` is 1 (full) or 0 (reduced). Animations scale
+	  distance and duration by it, so reduced motion becomes a short fade.
+	Transparency: `--glass-alpha` is 82% (glass) or 100% (solid).
+*/
+
+:root {
+	color-scheme: light dark;
+
+	/* --- iMac G3 flavors --- */
+	--tangerine: #f0822a;
+	--bondi: #129aa6;
+	--lime: #6cb33a;
+	--grape: #7a4aa6;
+	--blueberry: #2a6fc4;
+	--strawberry: #d93a55;
+	--close-red: #e2442f;
+
+	/* --- section accents (default: Home) --- */
+	--a1: var(--bondi);
+	--a2: var(--tangerine);
+	--mix: 7%;
+
+	/* --- base surfaces (Cream / Cocoa) --- */
+	--base-paper-1: light-dark(#fbf3e6, #2e231b);
+	--base-paper-2: light-dark(#f3e4cc, #1d1610);
+	--base-pane: light-dark(#fffaf2, #382b21);
+	--base-card: light-dark(#fffaf2, #3d2f24);
+	--base-line: light-dark(#e3cfae, #54412f);
+	--base-ledge: light-dark(#ead8b8, #150f0a);
+	--base-well: light-dark(#f5ead8, #2a2018);
+
+	/* --- ink (never tinted) --- */
+	--ink: light-dark(#3b2a1e, #f4e8d7);
+	--ink-2: light-dark(#5e4734, #d6c4ae);
+	--well-highlight: light-dark(#fff, rgb(255 235 210 / 0.06));
+	--shadow-color: light-dark(rgb(120 80 30 / 0.15), rgb(0 0 0 / 0.35));
+
+	/* --- layout --- */
+	--dimension-gap: 1rem;
+	--dimension-text: 70ch;
+	--dimension-container: min(100% - var(--dimension-gap) * 2, 64rem);
+	--bar-inset: 8px;
+	--bar-radius: 10px;
+
+	/* --- type scale (from the retro build) --- */
+	--text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+	--text-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+	--text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+	--text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.375rem);
+	--text-xl: clamp(1.25rem, 0.9rem + 1.5vw, 1.75rem);
+	--text-2xl: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+	--text-3xl: clamp(1.875rem, 1rem + 3vw, 3rem);
+	--text-4xl: clamp(2.25rem, 1rem + 4vw, 4rem);
+
+	--leading-tight: 1.1;
+	--leading-snug: 1.25;
+	--leading-normal: 1.5;
+	--leading-relaxed: 1.65;
+	--leading-loose: 1.8;
+
+	--font-sans-serif: var(--font-atkinson-hyperlegible), system-ui, sans-serif;
+	--font-serif: var(--font-instrument-serif), serif;
+
+	/* --- motion & transparency defaults --- */
+	--motion: 1;
+	--glass-alpha: 82%;
+}
+
+/* Every surface derived from the section's accents. Re-declared on
+   [data-section] so a section (or a project's inline --a1/--a2 override on
+   the same element) recomputes them. */
+:root,
+[data-section] {
+	--paper-1: color-mix(in oklab, var(--base-paper-1), var(--a1) var(--mix));
+	--paper-2: color-mix(in oklab, var(--base-paper-2), var(--a1) var(--mix));
+	--pane: color-mix(
+		in oklab,
+		var(--base-pane),
+		var(--a1) calc(var(--mix) / 2)
+	);
+	--card: color-mix(
+		in oklab,
+		var(--base-card),
+		var(--a1) calc(var(--mix) / 2)
+	);
+	--line: color-mix(in oklab, var(--base-line), var(--a1) var(--mix));
+	--ledge: color-mix(in oklab, var(--base-ledge), var(--a1) var(--mix));
+	--well: color-mix(in oklab, var(--base-well), var(--a1) var(--mix));
+
+	/* Glass is darkened 20% in Cocoa so it doesn't glare. */
+	--glass-tint: light-dark(
+		var(--a1),
+		color-mix(in oklab, var(--a1), black 20%)
+	);
+	--a1-deep: color-mix(in oklab, var(--a1), black 50%);
+	--a2-deep: color-mix(in oklab, var(--a2), black 45%);
+}
+
+/* --- section pairs --- */
+[data-section="home"] {
+	--a1: var(--bondi);
+	--a2: var(--tangerine);
+}
+[data-section="playground"] {
+	--a1: var(--grape);
+	--a2: var(--lime);
+}
+[data-section="blog"] {
+	--a1: var(--strawberry);
+	--a2: var(--blueberry);
+}
+
+/* --- theme overrides --- */
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+/* --- motion: System follows the OS; overrides win --- */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--motion: 0;
+	}
+}
+:root[data-motion="reduce"] {
+	--motion: 0;
+}
+:root[data-motion="full"] {
+	--motion: 1;
+}
+
+/* --- transparency: System follows the OS; overrides win --- */
+@media (prefers-reduced-transparency: reduce) {
+	:root {
+		--glass-alpha: 100%;
+	}
+}
+:root[data-transparency="reduce"] {
+	--glass-alpha: 100%;
+}
+:root[data-transparency="full"] {
+	--glass-alpha: 82%;
+}

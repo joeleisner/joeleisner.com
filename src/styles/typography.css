@@ -1,0 +1,84 @@
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	--line-height: var(--leading-relaxed);
+
+	font-family: var(--font-sans-serif);
+	font-size: var(--text-base);
+	line-height: var(--line-height);
+	color: var(--ink);
+}
+
+:is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6):not(.p, .small) {
+	--_font-size: var(--font-size);
+	--_margin-block-end: calc(var(--_font-size) * 0.5);
+	margin-block-end: var(--_margin-block-end);
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-size: var(--_font-size);
+	text-wrap: balance;
+
+	&:has(+ p) {
+		--_margin-block-end: calc(var(--_font-size) * 0.25);
+	}
+}
+
+:is(h1, .h1) {
+	--font-size: var(--text-4xl);
+	line-height: var(--leading-tight);
+}
+:is(h2, .h2) {
+	--font-size: var(--text-3xl);
+	line-height: var(--leading-snug);
+}
+:is(h3, .h3) {
+	--font-size: var(--text-2xl);
+	line-height: var(--leading-snug);
+}
+:is(h4, .h4) {
+	--font-size: var(--text-xl);
+	line-height: var(--leading-snug);
+}
+:is(h5, .h5) {
+	--font-size: var(--text-lg);
+	line-height: var(--leading-normal);
+}
+:is(h6, .h6) {
+	--font-size: var(--text-base);
+	line-height: var(--leading-normal);
+}
+
+:is(p, .p) {
+	--font-size: var(--text-base);
+	font-size: var(--font-size);
+	text-wrap: pretty;
+}
+
+.p {
+	font-weight: normal;
+}
+
+:is(p, .p),
+li {
+	max-width: var(--dimension-text);
+}
+
+:is(p, .p),
+ul,
+ol,
+blockquote {
+	margin-block-end: calc(var(--line-height) * 1em);
+}
+
+:is(small, .small) {
+	--font-size: var(--text-sm);
+	font-size: var(--font-size);
+	line-height: var(--leading-loose);
+}
+
+.small {
+	font-weight: normal;
+}
