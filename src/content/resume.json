@@ -1,0 +1,25 @@
+[
+	{
+		"id": "sample-1",
+		"role": "Sample role",
+		"org": "Sample organization",
+		"start": "2022",
+		"draft": true
+	},
+	{
+		"id": "sample-2",
+		"role": "Earlier sample role",
+		"org": "Another organization",
+		"start": "2018",
+		"end": "2022",
+		"draft": true
+	},
+	{
+		"id": "sample-3",
+		"role": "First sample role",
+		"org": "A first organization",
+		"start": "2015",
+		"end": "2018",
+		"draft": true
+	}
+]
