@@ -132,6 +132,7 @@ As in the retro repo: **Instrument Serif** for titles, **Atkinson Hyperlegible N
 - **Titles don't animate** ("keep it simple and predictable").
 - **Menu / ToC pop-ups:** they slide from behind the bar (down on desktop, up on phones) using `transform` and `opacity`, and slide back behind it on close.
 - **Modal windows** (Settings, a project's write-up): they rise and fade in over the scrim, and sink and fade out on close.
+- **Settings toggles:** one gel thumb per group slides to the chosen option (CSS only, `:has(:checked)` and `transform`). With reduced motion it jumps.
 - Everything is gated as in section 3. With reduced motion, slides become plain fades or show instantly.
 
 ## 6. Layout and chrome

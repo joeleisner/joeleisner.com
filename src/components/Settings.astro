@@ -93,6 +93,8 @@ const label = (value: string) => value[0].toUpperCase() + value.slice(1);
 
 				$on(dialog, { type: "close", signal, callback: () => menuButton?.focus() });
 
+				// Place the thumbs now, so they don't slide while the dialog opens.
+				sync();
 				opener.hidden = false;
 			}
 		},
@@ -130,10 +132,40 @@ const label = (value: string) => value[0].toUpperCase() + value.slice(1);
 			}
 		}
 
+		/* One gel thumb slides under the labels to the checked option. */
 		.segments {
+			position: relative;
+			isolation: isolate;
 			display: flex;
 			padding: 2px;
 			border-radius: 999px;
+
+			&::before {
+				content: "";
+				position: absolute;
+				z-index: -1;
+				inset-block: 2px;
+				inset-inline-start: 2px;
+				inline-size: calc((100% - 4px) / 3);
+				border-radius: 999px;
+				background: linear-gradient(
+					color-mix(in oklab, var(--a2-face), white 55%),
+					var(--a2-face) 50%,
+					color-mix(in oklab, var(--a2-face), black 6%) 51%,
+					color-mix(in oklab, var(--a2-face), white 30%)
+				);
+				box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+				/* No overshoot: the thumb must stay inside the well. */
+				transition: transform calc(var(--motion) * 240ms) cubic-bezier(0.2, 0.9, 0.3, 1);
+			}
+
+			&:has(label:nth-child(2) :checked)::before {
+				transform: translateX(100%);
+			}
+
+			&:has(label:nth-child(3) :checked)::before {
+				transform: translateX(200%);
+			}
 
 			& label {
 				position: relative;
@@ -161,13 +193,9 @@ const label = (value: string) => value[0].toUpperCase() + value.slice(1);
 			& input:checked + span {
 				color: var(--a2-ink);
 				text-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
-				background: linear-gradient(
-					color-mix(in oklab, var(--a2-face), white 55%),
-					var(--a2-face) 50%,
-					color-mix(in oklab, var(--a2-face), black 6%) 51%,
-					color-mix(in oklab, var(--a2-face), white 30%)
-				);
-				box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+				/* Swap to gel ink as the thumb arrives, not before. */
+				transition: 0s calc(var(--motion) * 60ms);
+				transition-property: color, text-shadow;
 			}
 
 			& input:focus-visible + span {

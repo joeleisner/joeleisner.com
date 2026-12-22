@@ -110,6 +110,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
 - Windows below the fold use a scroll-driven `animation-timeline: view()` entrance, wrapped in `@supports`, plus the load entrance in case they start in view.
 - Titles never animate.
 - Pop-ups slide out from behind the bar, and back behind it on close.
+- Settings toggles: one gel thumb (`.segments::before`) slides to the checked option; it jumps under reduced motion.
 - Modal windows (`.modal`) fade and sink on close. Closed pop-ups and modals are hidden with `visibility`, not `display`, so the exit runs in every browser.
 
 ## Verifying a visual change
