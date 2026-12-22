@@ -10,17 +10,21 @@ interface Props {
 
 const { thumb = false } = Astro.props;
 const colors = {
-	"atomic-purple": "Atomic Purple",
-	indigo: "Indigo",
-	berry: "Berry",
-	kiwi: "Kiwi",
-	dandelion: "Dandelion",
-	teal: "Teal",
+	"atomic-purple": { name: "Atomic Purple", hex: "#7f00ff" },
+	indigo: { name: "Indigo", hex: "#3738a2" },
+	berry: { name: "Berry", hex: "#ed1568" },
+	kiwi: { name: "Kiwi", hex: "#a8f803" },
+	dandelion: { name: "Dandelion", hex: "#e7a801" },
+	teal: { name: "Teal", hex: "#1391c4" },
 };
 ---
 
 <j-gameboy>
 	<div class="gameboy" role="img" aria-label="A Gameboy Color">
+		{/* One shell per color, stacked, so a change can fade with opacity alone. */}
+		{!thumb && Object.entries(colors).map(([value, { hex }]) => (
+			<div class="shell" data-color={value} style={`background: ${hex}`}></div>
+		))}
 		<div class="bezel">
 			<div class="power"></div>
 			<div class="display"></div>
@@ -45,9 +49,9 @@ const colors = {
 	{!thumb && <fieldset>
 		<legend>Shell color</legend>
 		{
-			Object.entries(colors).map(([value, name], index) => (
+			Object.entries(colors).map(([value, { name, hex }], index) => (
 				<label>
-					<input type="radio" name="gameboy-color" value={value} checked={index === 0} />
+					<input type="radio" name="gameboy-color" value={value} checked={index === 0} style={`--swatch: ${hex}`} />
 					{name}
 				</label>
 			))
@@ -67,9 +71,13 @@ const colors = {
 		class extends Familiar {
 			connected() {
 				const saved = localStorage.getItem(KEY);
+				// Show the saved color at once, without fading to it.
+				this.toggleAttribute("data-restoring", true);
 				for (const input of this.querySelectorAll("input")) {
 					if (input.value === saved) input.checked = true;
 				}
+				this.offsetWidth; // Apply the styles while the fade is still off.
+				this.removeAttribute("data-restoring");
 
 				$on(this, {
 					type: "change",
@@ -120,6 +128,35 @@ const colors = {
 			border-radius: 4px 4px 50% 50% / 4px 4px 12px 12px;
 			background: var(--shell);
 			box-shadow: 0 10px 20px var(--drop);
+			/* Keeps the shells above this background and below the parts. */
+			isolation: isolate;
+		}
+
+		/* The old shell stays solid underneath until the new one has faded in. */
+		.shell {
+			position: absolute;
+			inset: -4px 0;
+			z-index: -2;
+			border-block: 4px solid var(--highlight);
+			border-block-end-color: var(--shade);
+			border-radius: inherit;
+			opacity: 0;
+			transition: opacity 0s linear calc(var(--motion) * 0.3s);
+		}
+
+		j-gameboy:has([value="atomic-purple"]:checked) [data-color="atomic-purple"],
+		j-gameboy:has([value="indigo"]:checked) [data-color="indigo"],
+		j-gameboy:has([value="berry"]:checked) [data-color="berry"],
+		j-gameboy:has([value="kiwi"]:checked) [data-color="kiwi"],
+		j-gameboy:has([value="dandelion"]:checked) [data-color="dandelion"],
+		j-gameboy:has([value="teal"]:checked) [data-color="teal"] {
+			z-index: -1;
+			opacity: 1;
+			transition: opacity calc(var(--motion) * 0.3s) ease;
+		}
+
+		j-gameboy[data-restoring] {
+			--motion: 0;
 		}
 
 		.bezel {
@@ -271,30 +308,6 @@ const colors = {
 			&:focus-visible {
 				outline: 3px solid var(--a1);
 				outline-offset: 2px;
-			}
-
-			&[value="atomic-purple"] {
-				--swatch: #7f00ff;
-			}
-
-			&[value="indigo"] {
-				--swatch: #3738a2;
-			}
-
-			&[value="berry"] {
-				--swatch: #ed1568;
-			}
-
-			&[value="kiwi"] {
-				--swatch: #a8f803;
-			}
-
-			&[value="dandelion"] {
-				--swatch: #e7a801;
-			}
-
-			&[value="teal"] {
-				--swatch: #1391c4;
 			}
 		}
 
