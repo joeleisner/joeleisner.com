@@ -12,7 +12,7 @@ test("the sitemap includes posts, with dates, and project pages", async ({
 		"<loc>https://joeleisner.com/blog/sample-starting-over/</loc><lastmod>2026-12-21</lastmod>",
 	);
 	expect(xml).toContain(
-		"<loc>https://joeleisner.com/playground/sample-orbit/</loc>",
+		"<loc>https://joeleisner.com/playground/gameboy-color/</loc>",
 	);
 	expect(xml).not.toMatch(/\/dev\/|404/);
 });

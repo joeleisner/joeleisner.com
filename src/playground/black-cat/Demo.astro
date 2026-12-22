@@ -1,0 +1,74 @@
+<div class="black-cat" role="img" aria-label="A black cat’s head with blinking green eyes">
+	<div class="ear left"></div>
+	<div class="ear right"></div>
+	<div class="eye left"></div>
+	<div class="eye right"></div>
+</div>
+
+<style>
+	@layer content {
+		@keyframes cat-blink {
+			0%,
+			100% {
+				transform: scaleY(0);
+			}
+			5%,
+			95% {
+				transform: none;
+			}
+		}
+
+		.black-cat {
+			position: relative;
+			width: 300px;
+			height: 300px;
+			/* Room for the ears. */
+			margin-top: 50px;
+			border-radius: 50%;
+			background: #000;
+		}
+
+		.ear {
+			position: absolute;
+			top: -50px;
+			width: 0;
+			height: 0;
+			border-right: 200px solid transparent;
+			border-bottom: 200px solid #000;
+
+			&.right {
+				right: 0;
+				transform: scaleX(-1);
+			}
+		}
+
+		.eye {
+			position: absolute;
+			top: calc(40% - 37.5px);
+			display: grid;
+			place-items: center;
+			width: 75px;
+			height: 75px;
+			border-radius: 50%;
+			background: #b9f20c;
+			animation: cat-blink 5s infinite alternate;
+
+			&.left {
+				left: 13.33%;
+			}
+
+			&.right {
+				right: 13.33%;
+			}
+
+			/* The pupil. */
+			&::before {
+				content: "";
+				width: 10%;
+				height: 50px;
+				border-radius: 100%;
+				background: #000;
+			}
+		}
+	}
+</style>

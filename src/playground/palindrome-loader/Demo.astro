@@ -1,0 +1,104 @@
+<div class="palindrome-loader" role="img" aria-label="Five dots stretching into bars in a symmetrical wave">
+	<div class="dot"><i></i></div>
+	<div class="dot"><i></i></div>
+	<div class="dot"><i></i></div>
+	<div class="dot"><i></i></div>
+	<div class="dot"><i></i></div>
+</div>
+
+<style>
+	@layer content {
+		/* Each dot is two round caps and a bar, so it stretches with transforms alone. */
+		@keyframes palindrome-top {
+			from,
+			25% {
+				transform: translateY(25px);
+			}
+			to {
+				transform: none;
+			}
+		}
+
+		@keyframes palindrome-bar {
+			from,
+			25% {
+				transform: scaleY(0);
+			}
+			to {
+				transform: none;
+			}
+		}
+
+		@keyframes palindrome-bottom {
+			from,
+			25% {
+				transform: translateY(-25px);
+			}
+			to {
+				transform: none;
+			}
+		}
+
+		.palindrome-loader {
+			--rest: 0;
+			display: flex;
+			justify-content: space-between;
+			width: 180px;
+			height: 60px;
+		}
+
+		.dot {
+			position: relative;
+			width: 10px;
+			height: 60px;
+
+			&::before,
+			&::after,
+			& i {
+				content: "";
+				position: absolute;
+				inset-inline: 0;
+				background: var(--shape);
+				/* Longhands: the minifier drops an `animation` shorthand without a name. */
+				animation-duration: 0.5s;
+				animation-iteration-count: infinite;
+				animation-direction: alternate;
+			}
+
+			&::before,
+			&::after {
+				height: 10px;
+				border-radius: 50%;
+			}
+
+			&::before {
+				top: 0;
+				transform: translateY(calc(25px * (1 - var(--rest))));
+				animation-name: palindrome-top;
+			}
+
+			&::after {
+				bottom: 0;
+				transform: translateY(calc(-25px * (1 - var(--rest))));
+				animation-name: palindrome-bottom;
+			}
+
+			& i {
+				inset-block: 5px;
+				transform: scaleY(var(--rest));
+				animation-name: palindrome-bar;
+			}
+
+			&:nth-child(2),
+			&:nth-child(4) {
+				--delay: 0.25s;
+				--rest: 0.4;
+			}
+
+			&:nth-child(3) {
+				--delay: 0.5s;
+				--rest: 1;
+			}
+		}
+	}
+</style>

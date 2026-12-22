@@ -1,0 +1,79 @@
+<div class="key" role="img" aria-label="A golden key">
+	<div class="bow">
+		<div class="cutout"></div>
+	</div>
+	<div class="stem"></div>
+	<div class="collar"></div>
+	<div class="end">
+		<div class="bit"></div>
+		<div class="pin"></div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.key {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			transform: rotate(-45deg);
+		}
+
+		.bow,
+		.stem,
+		.collar,
+		.bit,
+		.pin {
+			background: #fbc02d;
+		}
+
+		.bow {
+			display: grid;
+			place-items: center;
+			width: 90px;
+			height: 60px;
+			border-radius: 50%;
+		}
+
+		.cutout {
+			width: 70px;
+			height: 40px;
+			border-radius: 50%;
+			background: var(--hole);
+		}
+
+		.stem,
+		.collar,
+		.end {
+			margin-top: -1px;
+		}
+
+		.stem {
+			width: 10px;
+			height: 90px;
+		}
+
+		.collar {
+			width: 30px;
+			height: 10px;
+			border-radius: 50%;
+		}
+
+		.end {
+			display: flex;
+			align-items: center;
+		}
+
+		.bit {
+			width: 30px;
+			height: 30px;
+			margin-right: -1px;
+		}
+
+		.pin {
+			width: 10px;
+			height: 60px;
+			margin-right: 29px;
+		}
+	}
+</style>

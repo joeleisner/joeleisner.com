@@ -1,0 +1,85 @@
+<div class="lego-head" role="img" aria-label="A smiling yellow Lego figure’s head">
+	<div class="stud"></div>
+	<div class="face">
+		<div class="eyes">
+			<div class="eye"></div>
+			<div class="eye"></div>
+		</div>
+		<div class="smile"></div>
+	</div>
+	<div class="neck"></div>
+</div>
+
+<style>
+	@layer content {
+		.lego-head {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			width: 180px;
+		}
+
+		.stud,
+		.neck,
+		.face {
+			background: #ffc107;
+		}
+
+		.stud {
+			width: 90px;
+			height: 20px;
+			border-radius: 5px 5px 0 0;
+		}
+
+		.neck {
+			width: 90px;
+			height: 10px;
+			border-radius: 0 0 2px 2px;
+		}
+
+		.face {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			width: 180px;
+			height: 180px;
+			border-radius: 45px;
+		}
+
+		.eyes {
+			display: flex;
+			justify-content: space-between;
+			width: 90px;
+			margin-top: 10px;
+		}
+
+		.eye {
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background: #000;
+		}
+
+		.smile {
+			position: relative;
+			box-sizing: border-box;
+			width: 70px;
+			height: 30px;
+			margin-top: 15px;
+			border: 8px solid #000;
+			border-radius: 100%;
+
+			/* Hides the top half of the ring. */
+			&::before {
+				content: "";
+				position: absolute;
+				top: -8px;
+				left: -8px;
+				width: 70px;
+				height: 15px;
+				background: #ffc107;
+			}
+		}
+	}
+</style>

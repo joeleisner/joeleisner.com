@@ -1,0 +1,86 @@
+<div class="composition-ii" role="img" aria-label="Piet Mondrian’s Composition II in Red, Blue, and Yellow">
+	<div class="row">
+		<div class="group">
+			<div class="rect-a"></div>
+			<div class="rect-b"></div>
+		</div>
+		<div class="rect-c"></div>
+	</div>
+	<div class="row">
+		<div class="rect-d"></div>
+		<div class="rect-e"></div>
+		<div class="group">
+			<div class="rect-f"></div>
+			<div class="rect-g"></div>
+		</div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.composition-ii {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			width: 180px;
+			height: 180px;
+			border-radius: 2px;
+			background: #000;
+			box-shadow: 0 10px 20px var(--drop);
+			overflow: hidden;
+		}
+
+		.row,
+		.group {
+			display: flex;
+			justify-content: space-between;
+			align-items: stretch;
+		}
+
+		.group {
+			flex-direction: column;
+		}
+
+		.rect-a {
+			width: 40px;
+			height: 45px;
+			background: #fff;
+		}
+
+		.rect-b {
+			width: 40px;
+			height: 65px;
+			background: #fff;
+		}
+
+		.rect-c {
+			width: 130px;
+			height: 130px;
+			background: #e53935;
+		}
+
+		.rect-d {
+			width: 40px;
+			height: 40px;
+			background: #1565c0;
+		}
+
+		.rect-e {
+			width: 105px;
+			height: 40px;
+			background: #fff;
+		}
+
+		.rect-f {
+			width: 15px;
+			height: 13px;
+			background: #fff;
+		}
+
+		.rect-g {
+			width: 15px;
+			height: 17px;
+			background: #fff176;
+		}
+	}
+</style>

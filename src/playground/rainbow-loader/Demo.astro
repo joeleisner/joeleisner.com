@@ -1,0 +1,128 @@
+<div class="rainbow-loader" role="img" aria-label="Five rainbow-colored balls bouncing in a wave">
+	<div class="ball"></div>
+	<div class="ball"></div>
+	<div class="ball"></div>
+	<div class="ball"></div>
+	<div class="ball"></div>
+</div>
+
+<style>
+	@layer content {
+		@keyframes rainbow-bounce {
+			from,
+			30%,
+			45%,
+			55%,
+			65%,
+			to {
+				animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1);
+				transform: translateY(0);
+			}
+			35%,
+			40% {
+				animation-timing-function: cubic-bezier(0.7, 0.1, 0.9, 0.1);
+				transform: translateY(-90px);
+			}
+			50% {
+				animation-timing-function: cubic-bezier(0.7, 0.1, 0.9, 0.1);
+				transform: translateY(-45px);
+			}
+			60% {
+				transform: translateY(-15px);
+			}
+		}
+
+		@keyframes rainbow-shadow {
+			from,
+			30%,
+			45%,
+			55%,
+			65%,
+			to {
+				animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1);
+				opacity: 1;
+				transform: scaleX(1);
+			}
+			35%,
+			40% {
+				animation-timing-function: cubic-bezier(0.7, 0.1, 0.9, 0.1);
+				opacity: 0.5;
+				transform: scaleX(3);
+			}
+			50% {
+				animation-timing-function: cubic-bezier(0.7, 0.1, 0.9, 0.1);
+				opacity: 0.75;
+				transform: scaleX(2);
+			}
+			60% {
+				opacity: 0.9;
+				transform: scaleX(1.5);
+			}
+		}
+
+		.rainbow-loader {
+			display: flex;
+			justify-content: space-between;
+			width: 180px;
+			/* Room for the bounce. */
+			padding-top: 90px;
+		}
+
+		/* The ball is ::before; its shadow stays on the ground. */
+		.ball {
+			width: 10px;
+
+			&::before,
+			&::after {
+				content: "";
+				display: block;
+				border-radius: 50%;
+				/* Longhands: the minifier drops an `animation` shorthand without a name. */
+				animation-duration: 3s;
+				animation-iteration-count: infinite;
+			}
+
+			&::before {
+				height: 10px;
+				background: var(--ball);
+				transform: translateY(var(--rest));
+				animation-name: rainbow-bounce;
+			}
+
+			&::after {
+				height: 2px;
+				background: light-dark(rgb(51 51 51 / 0.25), rgb(0 0 0 / 0.5));
+				animation-name: rainbow-shadow;
+			}
+
+			&:nth-child(1) {
+				--ball: #ff1744;
+				--rest: -15px;
+			}
+
+			&:nth-child(2) {
+				--ball: #ff9100;
+				--rest: -60px;
+				--delay: 0.1s;
+			}
+
+			&:nth-child(3) {
+				--ball: #ffea00;
+				--rest: -80px;
+				--delay: 0.2s;
+			}
+
+			&:nth-child(4) {
+				--ball: #00e676;
+				--rest: -80px;
+				--delay: 0.3s;
+			}
+
+			&:nth-child(5) {
+				--ball: #2979ff;
+				--rest: -70px;
+				--delay: 0.4s;
+			}
+		}
+	}
+</style>

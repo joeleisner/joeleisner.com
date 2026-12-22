@@ -1,0 +1,69 @@
+<div class="plastic-bag" role="img" aria-label="A plastic shopping bag that says thank you, have a nice day">
+	<div class="opening"></div>
+	<ul class="message">
+		<li class="hollow">Thank you</li>
+		<li class="hollow">Thank you</li>
+		<li class="hollow">Thank you</li>
+		<li>Thank you</li>
+		<li class="hollow">Thank you</li>
+		<li class="hollow">Thank you</li>
+		<li class="hollow">Thank you</li>
+		<li class="tiny">Have a nice day</li>
+	</ul>
+</div>
+
+<style>
+	@layer content {
+		.plastic-bag {
+			--bag: light-dark(#e6e6e6, #fff);
+			--text: light-dark(#c62828, #d32f2f);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			width: 180px;
+			height: 270px;
+			background: var(--bag);
+			font-family: system-ui, sans-serif;
+			font-size: 24px;
+			font-weight: 900;
+			color: var(--text);
+		}
+
+		.opening {
+			width: 120px;
+			height: 60px;
+			border-radius: 0 0 15px 15px;
+			background: var(--hole);
+		}
+
+		.message {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			box-sizing: border-box;
+			width: 100%;
+			padding: 15px;
+			list-style: none;
+		}
+
+		li {
+			line-height: 0.8;
+			text-align: center;
+			text-transform: uppercase;
+			white-space: nowrap;
+		}
+
+		.hollow {
+			-webkit-text-fill-color: var(--bag);
+			-webkit-text-stroke: 1px var(--text);
+		}
+
+		.tiny {
+			margin-top: 5px;
+			font-size: 0.5em;
+			text-align: right;
+			text-transform: none;
+		}
+	}
+</style>

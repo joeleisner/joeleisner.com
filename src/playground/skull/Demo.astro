@@ -1,0 +1,101 @@
+<div class="skull" role="img" aria-label="A skull">
+	<div class="eye left"></div>
+	<div class="eye right"></div>
+	<div class="nose"></div>
+	<div class="cheek left"></div>
+	<div class="cheek right"></div>
+	<div class="jaw"></div>
+</div>
+
+<style>
+	@layer content {
+		.skull {
+			position: relative;
+			width: 300px;
+			height: 300px;
+			/* Room for the jaw. */
+			margin-bottom: 60px;
+			border-radius: 50%;
+			background: var(--shape);
+		}
+
+		.eye {
+			position: absolute;
+			bottom: 75px;
+			width: 100px;
+			height: 85.7px;
+			border-radius: 50%;
+			background: var(--hole);
+
+			&.left {
+				left: 30px;
+				transform: rotate(-30deg);
+			}
+
+			&.right {
+				right: 30px;
+				transform: rotate(30deg);
+			}
+		}
+
+		/* An upside-down heart. */
+		.nose {
+			position: absolute;
+			z-index: 1;
+			top: 200px;
+			left: 100px;
+			width: 100px;
+			height: 90px;
+			transform: rotateZ(180deg) rotateY(45deg);
+
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				top: 0;
+				width: 50px;
+				height: 80px;
+				border-radius: 50px 50px 0 0;
+				background: var(--hole);
+			}
+
+			&::before {
+				left: 50px;
+				transform: rotate(-45deg);
+				transform-origin: 0 100%;
+			}
+
+			&::after {
+				left: 0;
+				transform: rotate(45deg);
+				transform-origin: 100% 100%;
+			}
+		}
+
+		.cheek {
+			position: absolute;
+			bottom: -30px;
+			width: 100px;
+			height: 100px;
+			border-radius: 50%;
+			background: var(--shape);
+
+			&.left {
+				left: 30px;
+			}
+
+			&.right {
+				right: 30px;
+			}
+		}
+
+		.jaw {
+			position: absolute;
+			bottom: -60px;
+			left: 75px;
+			width: 150px;
+			height: 75px;
+			background: var(--shape);
+		}
+	}
+</style>

@@ -69,8 +69,8 @@ for (const how of ["Close", "Escape"]) {
 }
 
 test("a project's write-up animates out", async ({ page }) => {
-	await page.goto(`${DRAFTS}/playground/sample-orbit/`);
-	await page.getByRole("button", { name: "About Orbit" }).click();
+	await page.goto(`${DRAFTS}/playground/gameboy-color/`);
+	await page.getByRole("button", { name: "About Gameboy Color" }).click();
 	const about = page.locator(".about");
 	await expect(about).toHaveCSS("opacity", "1");
 	const frames = await recordExit(about, about);

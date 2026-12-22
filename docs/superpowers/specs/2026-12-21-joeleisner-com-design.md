@@ -26,7 +26,7 @@ The site has two jobs:
 - Server-side features: contact form, IndieAuth login, an inbox.
 - Short-form posts (notes, likes, replies) and showing received Webmentions. These come once Backporch/Frontporch are public.
 - Choosing a host.
-- Porting the illustrative-code projects. That comes *after* the Playground works, and Joel will restyle them himself.
+- Restyling the illustrative-code projects. They were ported with their original artwork (§7.2); Joel will restyle them himself.
 - The full desktop/dock metaphor from the retro version. The layout should start simple and can grow toward it later.
 
 **Anti-goals (failure even if it "works")**
@@ -198,7 +198,7 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
 
 ### 7.2 Playground
 
-- **Index:** one mixed list of internal and external projects, **newest first**, as Playground cards. External cards show ↗ and link straight out. Middle slot: `N projects`.
+- **Index:** one mixed list of internal and external projects, **newest first**, as Playground cards. Internal cards show a still thumbnail of the demo (the demo itself, at 40% scale) and just the date. Dates read "Oct 2021", with the full date in a `<time>` for screen readers and as a tooltip. External cards show ↗ and the host, and link straight out. Middle slot: `N projects`.
 - **Internal project** (inherits the normal chrome):
   - Folder `src/playground/<slug>/` containing:
     - a **`readme.md`** whose front matter holds `title`, `description`, `date` and optional `colors: { a1, a2 }`, and whose body is the "learn more" text;
@@ -206,7 +206,12 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
 
     This mirrors the `illustrative-code` project structure.
   - The demo runs inside a **window** whose title bar shows the project name and a round Aqua **ⓘ** button. The button opens the rendered readme in a glass window built on **`popover`**, so it works without JS. There is **no** inline fallback card (Joel, 2026-12-21: "the modal should be the way to check it out").
+  - Beside ⓘ, a round **GitHub** button links to the project's folder in this repo, where its readme and code sit together.
   - Colors come from front matter, or Playground's pair as the fallback. Overrides get a **build-time contrast check** that warns or fails on AA violations.
+- **Illustrative Code:** its 21 pieces were ported here with their original artwork, dates and write-ups. They are ordinary internal projects in the mixed list; the Playground replaces that site (Joel, 2026-12-21).
+  - The demo area is a **solid** `--pane`, like every other window. Demos draw in `--shape` and "cut" holes by painting them `--hole` (see `.artwork` in `surfaces.css`).
+  - Demos only declare animations (`transform` and `opacity`); `.artwork` stops them for reduced motion and thumbnails, so each has a resting pose. They also hold on their first frame until the window's entrance is over.
+  - The Gameboy Color picker is a radio group plus `:has()`, so it works without JS. The script only remembers the choice.
 - **External project:** a content entry with `title`, `description`, `date` and `url`.
 - Model both kinds with Astro content collections and schemas.
 - **Empty state** (Playground and Blog): with nothing published there is no window, only "Nothing here yet / Check back soon." in `--ink-3` on the paper. An empty résumé is left out of Home.

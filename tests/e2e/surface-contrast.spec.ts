@@ -24,7 +24,7 @@ const targets = [
 		],
 	},
 	{
-		page: `${DRAFTS}/playground/sample-orbit/`,
+		page: `${DRAFTS}/playground/gameboy-color/`,
 		selectors: [
 			".window-title h2",
 			"j-bar .mid",
@@ -126,7 +126,7 @@ for (const scheme of ["light", "dark"] as const) {
 	for (const path of [
 		"/",
 		"/playground/",
-		"/playground/sample-orbit/",
+		"/playground/gameboy-color/",
 		"/blog/sample-starting-over/",
 	]) {
 		test(`bar label survives the worst backdrop (${scheme}): ${path}`, async ({

@@ -85,6 +85,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
   - shadows: `inset 0 1px 2px` dark, plus an `inset 0 -1px 0` highlight
   - the active well is tinted with `--a2`
 - **Quiet text on paper** (footer, empty states): `--ink-3`, no surface behind it. `--ink-3` is for paper only.
+- **Artwork** (`.artwork`): the solid stage for playground demos. Use `--shape`, `--hole` and `--drop`; declare animations freely (`transform`/`opacity`), put any stagger in `--delay` (not `animation-delay`), and give every piece a resting pose. Keyframe names are global: prefix them.
 - **Split chip:** a 14px circle, `linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%)`.
 
 ## Chrome

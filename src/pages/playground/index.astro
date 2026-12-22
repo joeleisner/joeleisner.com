@@ -6,17 +6,18 @@ import Window from "../../components/Window.astro";
 import Base from "../../layouts/Base.astro";
 import { newestFirst, published } from "../../lib/content";
 import { siteCounts } from "../../lib/counts";
-import { formatMonthYear } from "../../lib/dates";
+import { formatDate, formatMonthYear } from "../../lib/dates";
+import { demoFor } from "../../lib/demos";
 
 const internal = published(await getCollection("playground")).map((entry) => ({
 	...entry.data,
 	href: `/playground/${entry.id}/`,
-	external: false,
+	Demo: demoFor(entry.id),
 }));
 const external = published(await getCollection("external")).map((entry) => ({
 	...entry.data,
 	href: entry.data.url,
-	external: true,
+	Demo: undefined,
 }));
 const projects = newestFirst(
 	[...internal, ...external].map((data) => ({ data })),
@@ -32,21 +33,29 @@ const label = `${projects.length} ${projects.length === 1 ? "project" : "project
 		projects.length > 0 ? (
 			<Window title="Playground" id="playground" enter="load">
 				<ul class="projects" role="list">
-					{projects.map((project) => (
+					{projects.map(({ Demo, ...project }) => (
 						<li>
 							<a class="card project" href={project.href}>
+								{Demo && (
+									<div class="artwork still thumb" aria-hidden="true">
+										<div class="fit">
+											<Demo thumb />
+										</div>
+									</div>
+								)}
 								<h3>{project.title}</h3>
 								<p>{project.description}</p>
 								<span class="meta">
-									{project.external ? (
+									{!Demo && (
 										<>
 											<span aria-hidden="true">↗</span> {new URL(project.href).hostname}
-											<span class="visually-hidden">(external site)</span>
+											<span class="visually-hidden">(external site)</span> ·{" "}
 										</>
-									) : (
-										"Here"
-									)}{" "}
-									· {formatMonthYear(project.date)}
+									)}
+									<time datetime={project.date.toISOString().slice(0, 10)} title={formatDate(project.date)}>
+										<span aria-hidden="true">{formatMonthYear(project.date)}</span>
+										<span class="visually-hidden">{formatDate(project.date)}</span>
+									</time>
 								</span>
 							</a>
 						</li>
@@ -71,7 +80,8 @@ const label = `${projects.length} ${projects.length === 1 ? "project" : "project
 		}
 
 		.project {
-			display: grid;
+			display: flex;
+			flex-direction: column;
 			gap: 0.25rem;
 			block-size: 100%;
 			padding: 0.875rem 1rem;
@@ -89,6 +99,24 @@ const label = `${projects.length} ${projects.length === 1 ? "project" : "project
 			}
 		}
 
+		.thumb {
+			position: relative;
+			block-size: 11rem;
+			margin-block-end: 0.5rem;
+			overflow: hidden;
+			border: 1px solid var(--line);
+			border-radius: 6px;
+		}
+
+		/* Full-size artwork, scaled together so pieces keep their relative sizes. */
+		.fit {
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-start: 50%;
+			inline-size: max-content;
+			transform: translate(-50%, -50%) scale(0.4);
+		}
+
 		h3 {
 			margin: 0;
 			font-family: var(--font-serif);
@@ -102,7 +130,7 @@ const label = `${projects.length} ${projects.length === 1 ? "project" : "project
 		}
 
 		.meta {
-			align-self: end;
+			margin-block-start: auto;
 			font-size: var(--text-sm);
 			font-weight: 800;
 			color: var(--ink-2);

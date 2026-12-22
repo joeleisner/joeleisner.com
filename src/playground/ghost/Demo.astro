@@ -1,0 +1,55 @@
+<div class="ghost" role="img" aria-label="A blinking ghost">
+	<div class="eye left"></div>
+	<div class="eye right"></div>
+</div>
+
+<style>
+	@layer content {
+		@keyframes ghost-blink {
+			0%,
+			100% {
+				transform: scaleY(0);
+			}
+			5%,
+			95% {
+				transform: none;
+			}
+		}
+
+		.ghost {
+			position: relative;
+			width: 300px;
+			height: 400px;
+			border-radius: 150px 150px 0 0;
+			background: var(--shape);
+
+			/* The wavy hem. */
+			&::after {
+				content: "";
+				position: absolute;
+				/* 1px past the edge, so no hairline shows when scaled. */
+				inset: auto -1px -1px;
+				height: 31px;
+				background: radial-gradient(circle at 50% -2px, transparent 31px, var(--hole) 32px) 1px 0 / 60px 60px;
+			}
+		}
+
+		.eye {
+			position: absolute;
+			top: 120px;
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			background: var(--hole);
+			animation: ghost-blink 5s infinite alternate;
+
+			&.left {
+				left: 60px;
+			}
+
+			&.right {
+				right: 60px;
+			}
+		}
+	}
+</style>

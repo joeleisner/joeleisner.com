@@ -1,0 +1,94 @@
+<div class="creative-sprint-trophy" role="img" aria-label="A golden trophy engraved: 30 days, #creativesprint">
+	<div class="top">
+		<div class="handle left"></div>
+		<div class="cup"></div>
+		<div class="handle right"></div>
+	</div>
+	<div class="stem">
+		<div class="cutout left"></div>
+		<div class="cutout right"></div>
+	</div>
+	<div class="step">30 days</div>
+	<div class="step">#creativesprint</div>
+</div>
+
+<style>
+	@layer content {
+		.creative-sprint-trophy {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.top {
+			z-index: 1;
+			display: flex;
+			align-items: center;
+		}
+
+		.handle {
+			box-sizing: border-box;
+			width: 60px;
+			height: 60px;
+			border: 10px solid #fbc02d;
+
+			&.left {
+				margin-right: -30px;
+				border-radius: 0 0 0 100%;
+			}
+
+			&.right {
+				margin-left: -30px;
+				border-radius: 0 0 100% 0;
+			}
+		}
+
+		.cup {
+			width: 120px;
+			height: 120px;
+			border-radius: 0 0 100% 100%;
+			background: #fbc02d;
+		}
+
+		.stem {
+			position: relative;
+			width: 90px;
+			height: 61px;
+			margin-top: -1px;
+			background: #fbc02d;
+		}
+
+		.cutout {
+			position: absolute;
+			top: -35px;
+			width: 90px;
+			height: 90px;
+			border-radius: 50%;
+			background: var(--hole);
+
+			&.left {
+				left: -55px;
+			}
+
+			&.right {
+				right: -55px;
+			}
+		}
+
+		.step {
+			/* Above the stem's cutouts. */
+			position: relative;
+			width: 120px;
+			height: 15px;
+			background: var(--shape);
+			font: 900 10px / 15px system-ui, sans-serif;
+			text-align: center;
+			text-transform: uppercase;
+			color: var(--hole);
+
+			&:last-child {
+				width: 140px;
+			}
+		}
+	}
+</style>

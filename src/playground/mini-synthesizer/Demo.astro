@@ -1,0 +1,92 @@
+<div class="mini-synthesizer" role="img" aria-label="A small black synthesizer with a piano keyboard">
+	<div class="controls">
+		<div class="display"></div>
+		<div class="knobs">
+			<div class="knob"></div>
+			<div class="knob"></div>
+		</div>
+	</div>
+	<div class="keys">
+		<div class="key"></div>
+		<div class="key minor"></div>
+		<div class="key"></div>
+		<div class="key minor"></div>
+		<div class="key"></div>
+		<div class="key"></div>
+		<div class="key minor"></div>
+		<div class="key"></div>
+		<div class="key minor"></div>
+		<div class="key"></div>
+		<div class="key minor"></div>
+		<div class="key"></div>
+		<div class="key"></div>
+		<div class="key minor"></div>
+		<div class="key"></div>
+		<div class="key minor"></div>
+		<div class="key"></div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.mini-synthesizer {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			width: 180px;
+			height: 90px;
+			border-radius: 5px;
+			background: #000;
+		}
+
+		.controls {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			width: 160px;
+			height: 30px;
+		}
+
+		.display {
+			width: 32px;
+			height: 10px;
+			border-radius: 2px;
+			background: #333;
+		}
+
+		.knobs {
+			display: flex;
+			justify-content: space-between;
+			width: 32px;
+		}
+
+		.knob {
+			box-sizing: border-box;
+			width: 15px;
+			height: 15px;
+			border: 1px solid #f44336;
+			border-radius: 50%;
+		}
+
+		.keys {
+			display: flex;
+			justify-content: space-between;
+			width: 159px;
+			height: 60px;
+		}
+
+		.key {
+			width: 15px;
+			height: 60px;
+			background: #fff;
+		}
+
+		.minor {
+			z-index: 1;
+			width: 10px;
+			height: 45px;
+			margin-inline: -5.5px;
+			background: #000;
+		}
+	}
+</style>

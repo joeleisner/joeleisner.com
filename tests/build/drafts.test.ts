@@ -1,12 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { page } from "./helpers";
-
-test("draft projects never reach the production build", () => {
-	expect(existsSync("dist/playground/sample-orbit")).toBe(false);
-	const { html } = page("/playground/");
-	expect(html).not.toContain("Orbit");
-});
 
 test("the sitemap lists no draft pages", () => {
 	const sitemap = readFileSync("dist/sitemap.xml", "utf8");

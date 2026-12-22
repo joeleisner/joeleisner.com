@@ -1,0 +1,107 @@
+<div class="hammer-and-anvil" role="img" aria-label="A hammer striking an anvil">
+	<div class="hammer">
+		<div class="head"></div>
+		<div class="handle"></div>
+	</div>
+	<div class="anvil">
+		<div class="horn"></div>
+		<div class="body">
+			<div class="cutout right"></div>
+			<div class="cutout bottom"></div>
+			<div class="cutout left"></div>
+		</div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		@keyframes hammer-strike {
+			from {
+				transform: rotate(45deg) translateX(30px);
+			}
+			to {
+				transform: rotate(0deg) translateX(30px);
+			}
+		}
+
+		.hammer-and-anvil {
+			display: grid;
+			justify-items: center;
+		}
+
+		.hammer {
+			display: flex;
+			align-items: center;
+			width: 120px;
+			height: 60px;
+			transform: rotate(30deg) translateX(30px);
+			transform-origin: 100% 50%;
+			animation: hammer-strike 1s infinite alternate;
+		}
+
+		.head,
+		.handle,
+		.body {
+			background: var(--shape);
+		}
+
+		.head {
+			width: 30px;
+			height: 60px;
+		}
+
+		.handle {
+			flex: 1 0 auto;
+			height: 10px;
+			margin-left: -35px;
+		}
+
+		.anvil {
+			display: flex;
+			width: 180px;
+			height: 80px;
+		}
+
+		.horn {
+			width: 0;
+			height: 0;
+			margin-top: 10px;
+			border-top: 20px solid var(--shape);
+			border-left: 60px solid transparent;
+		}
+
+		.body {
+			position: relative;
+			width: 120px;
+			height: 80px;
+			overflow: hidden;
+		}
+
+		.cutout {
+			position: absolute;
+			border-radius: 100%;
+			background: var(--hole);
+		}
+
+		.right {
+			top: 10px;
+			right: -30px;
+			width: 60px;
+			height: 60px;
+		}
+
+		.bottom {
+			bottom: -15px;
+			left: 45px;
+			width: 30px;
+			height: 30px;
+		}
+
+		.left {
+			top: 30px;
+			left: -30px;
+			width: 60px;
+			height: 40px;
+		}
+	}
+</style>

@@ -65,6 +65,57 @@
 }
 
 /*
+	Artwork: a solid stage for a playground demo, live or as a thumbnail (.still).
+	Demos draw in --shape and "cut" holes by painting them --hole.
+	Demos just declare their animations, with any stagger in --delay. The motion
+	settings and .still stop them here, so each needs a resting pose that reads well.
+*/
+.artwork {
+	--shape: var(--ink);
+	--hole: var(--pane);
+	--drop: light-dark(rgb(51 51 51 / 0.5), rgb(0 0 0 / 0.5));
+	--hold: 0s;
+	display: grid;
+	place-content: center;
+	place-items: center;
+	background: var(--hole);
+}
+
+.artwork *,
+.artwork *::before,
+.artwork *::after {
+	box-sizing: content-box;
+	/* biome-ignore-start lint/complexity/noImportantStyles: demos' animation shorthands reset these */
+	animation-delay: calc(var(--hold) + var(--delay, 0s)) !important;
+	animation-fill-mode: backwards !important;
+	/* biome-ignore-end lint/complexity/noImportantStyles: as above */
+}
+
+/* Demos hold on their first frame while their window makes its entrance. */
+.enter-load .artwork {
+	--hold: calc(var(--motion) * 500ms + 150ms);
+}
+
+.artwork.still *,
+.artwork.still *::before,
+.artwork.still *::after,
+:root[data-motion="reduce"] .artwork *,
+:root[data-motion="reduce"] .artwork *::before,
+:root[data-motion="reduce"] .artwork *::after {
+	/* biome-ignore lint/complexity/noImportantStyles: must beat every demo's own animation */
+	animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion="full"]) .artwork *,
+	:root:not([data-motion="full"]) .artwork *::before,
+	:root:not([data-motion="full"]) .artwork *::after {
+		/* biome-ignore lint/complexity/noImportantStyles: as above */
+		animation: none !important;
+	}
+}
+
+/*
 	Modal: a window over a scrim (a <dialog> or a popover). Closed modals stay
 	laid out but hidden, so they can animate out; transitioning `display` instead
 	does nothing in Firefox. Opening must not transition visibility: showModal()
@@ -233,6 +284,7 @@
 	background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%);
 }
 
-.window-title > .gel-round:last-child {
+/* The first button pushes itself, and any after it, to the end. */
+.window-title > :first-child + .gel-round {
 	margin-inline-start: auto;
 }

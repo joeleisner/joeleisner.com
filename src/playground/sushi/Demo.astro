@@ -1,0 +1,75 @@
+<div class="sushi" role="img" aria-label="A sushi roll with salmon and avocado">
+	<div class="rice">
+		<div class="seaweed">
+			<div class="filling">
+				<div class="avocado">
+					<div class="slice"></div>
+					<div class="slice"></div>
+				</div>
+				<div class="salmon"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.sushi,
+		.rice,
+		.seaweed {
+			display: grid;
+			place-items: center;
+			border-radius: 50%;
+		}
+
+		.sushi {
+			width: 180px;
+			height: 180px;
+			background: #000;
+			box-shadow: 5px 5px 20px var(--drop);
+		}
+
+		.rice {
+			width: 170px;
+			height: 170px;
+			background: #fff;
+		}
+
+		.seaweed {
+			width: 100px;
+			height: 100px;
+			background: #000;
+		}
+
+		.filling {
+			width: 90px;
+			height: 90px;
+			border-radius: 50%;
+			background: #1a1a1a;
+			overflow: hidden;
+			transform: rotate(45deg);
+		}
+
+		.avocado {
+			display: flex;
+		}
+
+		.slice {
+			width: 45px;
+			height: 45px;
+			border-radius: 15px;
+			background: #8bc34a;
+
+			&:last-child {
+				transform: rotate(-30deg);
+			}
+		}
+
+		.salmon {
+			width: 90px;
+			height: 45px;
+			border-radius: 15px;
+			background: #ff5722;
+		}
+	}
+</style>

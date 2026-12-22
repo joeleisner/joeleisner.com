@@ -1,0 +1,307 @@
+---
+/*
+	The picker is a radio group and CSS :has(), so it works without JavaScript.
+	The script only remembers the choice.
+*/
+interface Props {
+	/** Leave the picker out, for thumbnails. */
+	thumb?: boolean;
+}
+
+const { thumb = false } = Astro.props;
+const colors = {
+	"atomic-purple": "Atomic Purple",
+	indigo: "Indigo",
+	berry: "Berry",
+	kiwi: "Kiwi",
+	dandelion: "Dandelion",
+	teal: "Teal",
+};
+---
+
+<j-gameboy>
+	<div class="gameboy" role="img" aria-label="A Gameboy Color">
+		<div class="bezel">
+			<div class="power"></div>
+			<div class="display"></div>
+		</div>
+		<div class="controls">
+			<div class="d-pad"></div>
+			<div class="b"></div>
+			<div class="a"></div>
+		</div>
+		<div class="buttons">
+			<div class="pill"></div>
+			<div class="pill"></div>
+		</div>
+		<div class="speaker">
+			<div class="line"></div>
+			<div class="line"></div>
+			<div class="line"></div>
+			<div class="line"></div>
+			<div class="line"></div>
+		</div>
+	</div>
+	{!thumb && <fieldset>
+		<legend>Shell color</legend>
+		{
+			Object.entries(colors).map(([value, name], index) => (
+				<label>
+					<input type="radio" name="gameboy-color" value={value} checked={index === 0} />
+					{name}
+				</label>
+			))
+		}
+	</fieldset>}
+</j-gameboy>
+
+<script>
+	import { Familiar } from "@joeleisner/coven";
+	import { $define } from "@joeleisner/coven/charms";
+	import { $on } from "@joeleisner/coven/hexes";
+
+	const KEY = "gameboy-color";
+
+	$define(
+		"j-gameboy",
+		class extends Familiar {
+			connected() {
+				const saved = localStorage.getItem(KEY);
+				for (const input of this.querySelectorAll("input")) {
+					if (input.value === saved) input.checked = true;
+				}
+
+				$on(this, {
+					type: "change",
+					callback: (event) => localStorage.setItem(KEY, (event.target as HTMLInputElement).value),
+				});
+			}
+		},
+	);
+</script>
+
+<style>
+	@layer content {
+		j-gameboy {
+			--shell: #7f00ff;
+			--highlight: rgb(255 255 255 / 0.25);
+			--shade: rgb(0 0 0 / 0.25);
+			display: grid;
+			justify-items: center;
+			gap: 2rem;
+
+			&:has([value="indigo"]:checked) {
+				--shell: #3738a2;
+			}
+
+			&:has([value="berry"]:checked) {
+				--shell: #ed1568;
+			}
+
+			&:has([value="kiwi"]:checked) {
+				--shell: #a8f803;
+			}
+
+			&:has([value="dandelion"]:checked) {
+				--shell: #e7a801;
+			}
+
+			&:has([value="teal"]:checked) {
+				--shell: #1391c4;
+			}
+		}
+
+		.gameboy {
+			position: relative;
+			width: 156px;
+			height: 267px;
+			border-block: 4px solid var(--highlight);
+			border-block-end-color: var(--shade);
+			border-radius: 4px 4px 50% 50% / 4px 4px 12px 12px;
+			background: var(--shell);
+			box-shadow: 0 10px 20px var(--drop);
+		}
+
+		.bezel {
+			position: relative;
+			width: 136px;
+			height: 120px;
+			margin: 10px auto 0;
+			border-top: 4px solid var(--shade);
+			border-radius: 2px 2px 50% 50% / 2px 2px 6px 6px;
+			background: #333;
+			/* Keeps the display's margin inside. */
+			display: flow-root;
+		}
+
+		.power {
+			position: absolute;
+			top: 25%;
+			left: 12px;
+			width: 4px;
+			height: 4px;
+			border-radius: 50%;
+			background: red;
+		}
+
+		.display {
+			width: 86px;
+			height: 79px;
+			margin: 10px auto 0;
+			border-top: 4px solid var(--shade);
+			border-radius: 2px;
+			background: #1a1a1a;
+		}
+
+		.controls {
+			display: flex;
+			margin-top: 20px;
+			padding-inline: 15px;
+		}
+
+		.d-pad {
+			position: relative;
+			width: 40px;
+			height: 40px;
+
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 12px 0;
+				border-radius: 4px;
+				background: #333;
+			}
+
+			&::after {
+				inset: 0 12px;
+			}
+		}
+
+		.a,
+		.b {
+			width: 25px;
+			height: 25px;
+			border-radius: 50%;
+			background: #333;
+		}
+
+		.b {
+			align-self: flex-end;
+			margin-left: auto;
+		}
+
+		.a {
+			margin-left: 10px;
+		}
+
+		.buttons {
+			display: flex;
+			justify-content: center;
+			gap: 10px;
+			margin-top: 20px;
+		}
+
+		.pill {
+			width: 16px;
+			height: 8px;
+			border-radius: 10px;
+			background: #333;
+		}
+
+		.speaker {
+			position: absolute;
+			right: 5px;
+			bottom: 10px;
+			display: flex;
+			justify-content: space-between;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			overflow: hidden;
+			transform: rotate(45deg);
+		}
+
+		.line {
+			width: 4px;
+			background: var(--shade);
+		}
+
+		fieldset {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 0.75rem 1rem;
+			padding: 0;
+			border: 0;
+		}
+
+		legend {
+			inline-size: 100%;
+			margin-block-end: 0.5rem;
+			padding: 0;
+			font-family: var(--font-serif);
+			font-size: var(--text-lg);
+			line-height: 1;
+			text-align: center;
+		}
+
+		label {
+			display: grid;
+			justify-items: center;
+			gap: 0.25rem;
+			font-size: var(--text-xs);
+			text-align: center;
+			cursor: pointer;
+		}
+
+		input {
+			appearance: none;
+			width: 2.5rem;
+			height: 2.5rem;
+			margin: 0;
+			border: 4px solid transparent;
+			border-radius: 50%;
+			background: var(--swatch) padding-box;
+			cursor: pointer;
+
+			&:checked {
+				border-color: var(--ink);
+			}
+
+			&:focus-visible {
+				outline: 3px solid var(--a1);
+				outline-offset: 2px;
+			}
+
+			&[value="atomic-purple"] {
+				--swatch: #7f00ff;
+			}
+
+			&[value="indigo"] {
+				--swatch: #3738a2;
+			}
+
+			&[value="berry"] {
+				--swatch: #ed1568;
+			}
+
+			&[value="kiwi"] {
+				--swatch: #a8f803;
+			}
+
+			&[value="dandelion"] {
+				--swatch: #e7a801;
+			}
+
+			&[value="teal"] {
+				--swatch: #1391c4;
+			}
+		}
+
+		@media (forced-colors: active) {
+			input {
+				appearance: auto;
+			}
+		}
+	}
+</style>

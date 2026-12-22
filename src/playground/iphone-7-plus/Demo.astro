@@ -1,0 +1,75 @@
+<div class="iphone-7-plus" role="img" aria-label="A matte-black iPhone 7 Plus with its screen off">
+	<div class="face">
+		<div class="forehead">
+			<div class="camera"></div>
+			<div class="speaker"></div>
+		</div>
+		<div class="screen"></div>
+		<div class="chin">
+			<div class="home-button"></div>
+		</div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.iphone-7-plus,
+		.face,
+		.forehead,
+		.chin {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.iphone-7-plus {
+			width: 180px;
+			height: 360px;
+			border-radius: 30px;
+			background: #1a1a1a;
+		}
+
+		.face {
+			flex-direction: column;
+			width: 170px;
+			height: 350px;
+			border-radius: 25px;
+			background: #000;
+		}
+
+		.forehead,
+		.chin {
+			width: 100%;
+			height: 45px;
+		}
+
+		.camera {
+			width: 5px;
+			height: 5px;
+			margin-right: 5px;
+			border-radius: 50%;
+			background: #262626;
+		}
+
+		.speaker {
+			width: 40px;
+			height: 5px;
+			margin-right: 10px;
+			border-radius: 2.5px;
+			background: #262626;
+		}
+
+		.home-button {
+			width: 28px;
+			height: 28px;
+			border: 2px solid #262626;
+			border-radius: 50%;
+		}
+
+		.screen {
+			flex: 1;
+			width: 160px;
+			background: #1a1a1a;
+		}
+	}
+</style>

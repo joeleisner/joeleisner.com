@@ -1,0 +1,32 @@
+<div class="pint-o-beer" role="img" aria-label="A pint of beer with a white head">
+	<div class="beer">
+		<div class="foam"></div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.pint-o-beer {
+			display: flex;
+			align-items: flex-end;
+			box-sizing: border-box;
+			width: 180px;
+			height: 280px;
+			padding: 10px;
+			background: light-dark(rgb(51 51 51 / 0.25), rgb(255 255 255 / 0.25));
+			transform: perspective(20px) rotateX(-1deg);
+		}
+
+		.beer {
+			width: 160px;
+			height: 240px;
+			background: #ffc107;
+			transform: perspective(20px) rotateX(-0.05deg);
+		}
+
+		.foam {
+			height: 40px;
+			background: #fff;
+		}
+	}
+</style>

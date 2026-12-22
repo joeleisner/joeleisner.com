@@ -1,0 +1,55 @@
+<div class="ruby" role="img" aria-label="A cut ruby">
+	<div class="crown">
+		<div class="facet"></div>
+		<div class="facet"></div>
+		<div class="facet"></div>
+	</div>
+	<div class="pavilion">
+		<div class="facet"></div>
+		<div class="facet"></div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.crown,
+		.pavilion {
+			display: flex;
+			justify-content: center;
+		}
+
+		.facet {
+			width: 0;
+			height: 0;
+		}
+
+		.crown .facet {
+			border-inline: 90px solid transparent;
+
+			&:nth-child(1) {
+				border-bottom: 90px solid #f44336;
+			}
+
+			&:nth-child(2) {
+				margin-inline: -90px;
+				border-top: 90px solid #e53935;
+			}
+
+			&:nth-child(3) {
+				border-bottom: 90px solid #d32f2f;
+			}
+		}
+
+		.pavilion .facet {
+			&:nth-child(1) {
+				border-top: 180px solid #c62828;
+				border-left: 180px solid transparent;
+			}
+
+			&:nth-child(2) {
+				border-top: 180px solid #b71c1c;
+				border-right: 180px solid transparent;
+			}
+		}
+	}
+</style>

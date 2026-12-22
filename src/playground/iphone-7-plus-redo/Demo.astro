@@ -1,0 +1,132 @@
+<div class="iphone-7-plus-redo" role="img" aria-label="An iPhone 7 Plus showing a home screen full of app icons">
+	<div class="face">
+		<div class="forehead">
+			<div class="camera"></div>
+			<div class="speaker"></div>
+		</div>
+		<div class="screen">
+			<div class="folders">
+				<div class="row">
+					<div class="icon"></div>
+					<div class="icon"></div>
+					<div class="icon"></div>
+					<div class="icon"></div>
+				</div>
+				<div class="row">
+					<div class="icon"></div>
+					<div class="icon"></div>
+					<div class="icon"></div>
+					<div class="icon"></div>
+				</div>
+				<div class="row">
+					<div class="icon"></div>
+					<div class="icon"></div>
+					<div class="icon"></div>
+					<div class="icon"></div>
+				</div>
+			</div>
+			<div class="dock row">
+				<div class="icon green"></div>
+				<div class="icon green"></div>
+				<div class="icon white"></div>
+				<div class="icon white"></div>
+			</div>
+		</div>
+		<div class="chin">
+			<div class="home-button"></div>
+		</div>
+	</div>
+</div>
+
+<style>
+	@layer content {
+		.iphone-7-plus-redo,
+		.face,
+		.forehead,
+		.chin {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.iphone-7-plus-redo {
+			width: 180px;
+			height: 360px;
+			border-radius: 30px;
+			background: #1a1a1a;
+			box-shadow: 0 5px 10px var(--drop);
+		}
+
+		.face {
+			flex-direction: column;
+			width: 170px;
+			height: 350px;
+			border-radius: 25px;
+			background: #000;
+		}
+
+		.forehead,
+		.chin {
+			width: 100%;
+			height: 45px;
+		}
+
+		.camera {
+			width: 5px;
+			height: 5px;
+			margin-right: 5px;
+			border-radius: 50%;
+			background: #262626;
+		}
+
+		.speaker {
+			width: 40px;
+			height: 5px;
+			margin-right: 10px;
+			border-radius: 2.5px;
+			background: #262626;
+		}
+
+		.home-button {
+			width: 28px;
+			height: 28px;
+			border: 2px solid #262626;
+			border-radius: 50%;
+		}
+
+		.screen {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			width: 160px;
+			background: linear-gradient(#2196f3, #3f51b5);
+		}
+
+		.row {
+			display: flex;
+			justify-content: space-around;
+			align-items: center;
+			height: 45px;
+		}
+
+		.dock {
+			background: rgb(255 255 255 / 0.4);
+		}
+
+		.icon {
+			width: 28px;
+			height: 28px;
+			border-radius: 6px;
+			background: rgb(255 255 255 / 0.4);
+		}
+
+		.green {
+			background: linear-gradient(#4cd964, #2ac845);
+		}
+
+		.white {
+			background: #fff;
+		}
+	}
+</style>

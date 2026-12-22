@@ -1,0 +1,71 @@
+<div class="speech-bubble" role="img" aria-label="A speech bubble with three bouncing dots">
+	<div class="body">
+		<div class="dot"></div>
+		<div class="dot"></div>
+		<div class="dot"></div>
+	</div>
+	<div class="pointer"></div>
+</div>
+
+<style>
+	@layer content {
+		@keyframes speech-dot {
+			from,
+			30%,
+			45%,
+			55%,
+			65%,
+			to {
+				animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1);
+				transform: translateY(0);
+			}
+			35%,
+			40% {
+				animation-timing-function: cubic-bezier(0.7, 0.1, 0.9, 0.1);
+				transform: translateY(-20px);
+			}
+			50% {
+				animation-timing-function: cubic-bezier(0.7, 0.1, 0.9, 0.1);
+				transform: translateY(-10px);
+			}
+			60% {
+				transform: translateY(-5px);
+			}
+		}
+
+		.body {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 10px;
+			width: 180px;
+			height: 120px;
+			border-radius: 30px;
+			background: var(--shape);
+		}
+
+		.dot {
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background: var(--hole);
+			animation: speech-dot 3s infinite;
+
+			&:nth-child(2) {
+				--delay: 0.1s;
+			}
+
+			&:nth-child(3) {
+				--delay: 0.2s;
+			}
+		}
+
+		.pointer {
+			width: 0;
+			height: 0;
+			margin-left: 30px;
+			border-top: 30px solid var(--shape);
+			border-right: 30px solid transparent;
+		}
+	}
+</style>

@@ -5,7 +5,9 @@ import { DRAFTS } from "./helpers";
 const pages = [
 	{ name: "home", url: `${DRAFTS}/` },
 	{ name: "playground", url: `${DRAFTS}/playground/` },
-	{ name: "project", url: `${DRAFTS}/playground/sample-orbit/` },
+	{ name: "project", url: `${DRAFTS}/playground/gameboy-color/` },
+	{ name: "trophy", url: "/playground/creative-sprint-trophy/" },
+	{ name: "plastic bag", url: "/playground/plastic-bag/" },
 	{ name: "blog", url: `${DRAFTS}/blog/` },
 	{ name: "post", url: `${DRAFTS}/blog/sample-starting-over/` },
 	{ name: "404", url: "/404.html" },
@@ -67,11 +69,13 @@ for (const scheme of ["light", "dark"] as const) {
 		});
 
 		test("open project write-up has no violations", async ({ page }) => {
-			await page.goto(`${DRAFTS}/playground/sample-orbit/`);
+			await page.goto(`${DRAFTS}/playground/gameboy-color/`);
 			await page.evaluate(() =>
 				document.querySelector("astro-dev-toolbar")?.remove(),
 			);
-			await page.getByRole("button", { name: "About Orbit" }).click();
+			await page
+				.getByRole("button", { name: "About Gameboy Color" })
+				.click();
 			expect(await audit(page)).toEqual([]);
 		});
 
