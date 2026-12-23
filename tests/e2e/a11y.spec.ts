@@ -23,13 +23,13 @@ async function settle(page: Page) {
 		);
 		window.scrollTo(0, 0);
 		await Promise.all(
-			document
-				.getAnimations()
-				.map((a) =>
-					a.effect?.getComputedTiming().iterations === Infinity
-						? null
-						: a.finished,
-				),
+			document.getAnimations().map((a) =>
+				// Loops and scroll-driven animations never finish.
+				!(a.timeline instanceof DocumentTimeline) ||
+				a.effect?.getComputedTiming().iterations === Infinity
+					? null
+					: a.finished,
+			),
 		);
 	});
 }

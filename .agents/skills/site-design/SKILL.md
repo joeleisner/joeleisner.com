@@ -91,7 +91,8 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
 ## Chrome
 
 - **Bar:**
-  - a floating glass bar, inset 8px, with a 10px radius
+  - a floating glass bar, inset 8px, with a 10px radius, 8px wider than the windows on each side
+  - docks flush to its screen edge when scrolled away from its end of the page (`--bar-dock`: 0 floating, 1 docked), squaring the corners on that edge with a 200ms `border-radius` transition (the one exception to transform/opacity only; instant under reduced motion)
   - contents: avatar (SVG in a gel ring, links home) · middle slot · Menu (gel)
   - position: top on wide screens, **bottom on phones** with `env(safe-area-inset-bottom)`
 - **Menu:**
