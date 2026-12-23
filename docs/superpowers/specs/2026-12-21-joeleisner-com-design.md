@@ -147,7 +147,8 @@ Keep the retro pattern of **named custom-element tags as layout regions**. These
 
 ### 6.2 Header bar
 
-- A floating glass bar, inset about 8px from the edges, with about 10px rounded corners.
+- A floating glass bar, inset about 8px from the edges, with about 10px rounded corners. It is one inset (8px) wider than the windows on each side, at every width.
+- **Docking:** scrolled away from its end of the page, the bar sits flush against the screen edge and the two corners on that edge go square. Wide screens: it floats at the top of the page and docks once scrolled. Phones: it is docked to the bottom and floats again at the very end of the page. Pages that don't scroll keep the floating bar. The corners ease over 200ms (instant under reduced motion), a deliberate exception to animating only `transform` and `opacity`. Squaring the corners is progressive enhancement (scroll timelines); docking itself is `position: sticky`.
 - **Left:** the avatar, an inline **SVG** in a gel ring that links home. **Middle:** the page slot. **Right:** the gel **Menu** button.
 - **Wide screens:** fixed or sticky at the top. **Phones:** at the bottom, respecting `env(safe-area-inset-bottom)`. The builder picks the breakpoint.
 

@@ -1,7 +1,8 @@
 ---
 /*
 	The site header: avatar · page-specific middle slot · Menu.
-	Top on wide screens, bottom on phones. The menu is a native popover, so it
+	Top on wide screens, bottom on phones. It floats at that end of the page and
+	docks to the screen edge once scrolled away from it. The menu is a native popover, so it
 	works without JavaScript (light dismiss and Escape included).
 */
 import type { Section } from "../layouts/Base.astro";
@@ -55,12 +56,37 @@ const pathname = Astro.url.pathname;
 	@layer ui {
 		:root {
 			--bar-height: 48px;
-			--bar-max: 64rem;
+			/* A step wider than the windows on each side, as on phones. */
+			--bar-max: calc(64rem + var(--bar-inset) * 2);
+			/* 0: floating. 1: docked flush to the screen edge. */
+			--bar-dock: 0;
+		}
+
+		/*
+			Docking. Position alone comes from `position: sticky`, so the bar meets the
+			edge in every browser. Where scroll timelines exist, this also flips
+			--bar-dock, which squares the corners on that edge and moves the pop-ups.
+			It's a one-step state change, not motion, so it isn't motion-gated. Pages
+			that don't scroll have no active timeline and keep the floating bar.
+		*/
+		@keyframes bar-dock {
+			from,
+			to {
+				--bar-dock: 1;
+			}
+		}
+
+		@supports (animation-timeline: scroll()) {
+			j-shell {
+				animation: bar-dock linear forwards;
+				animation-timeline: scroll(root);
+				animation-range: var(--bar-inset) 100%;
+			}
 		}
 
 		j-bar {
 			position: sticky;
-			inset-block-start: var(--bar-inset);
+			inset-block-start: 0;
 			z-index: 10;
 			display: flex;
 			align-items: center;
@@ -70,7 +96,10 @@ const pathname = Astro.url.pathname;
 			block-size: var(--bar-height);
 			margin: var(--bar-inset) auto 0;
 			padding: 6px 8px;
-			border-radius: var(--bar-radius);
+			--bar-edge-radius: calc(var(--bar-radius) * (1 - var(--bar-dock)));
+			border-radius: var(--bar-edge-radius) var(--bar-edge-radius) var(--bar-radius) var(--bar-radius);
+			/* The one exception to transform/opacity only: a small element, once per dock. */
+			transition: border-radius calc(var(--motion) * 200ms) ease-out;
 			/* Opaque behind the centered label, clear toward the ends: the avatar and Menu are opaque gels. */
 			--glass-backing: linear-gradient(
 				90deg,
@@ -108,7 +137,7 @@ const pathname = Astro.url.pathname;
 		.bar-pop {
 			position: fixed;
 			inset: auto;
-			inset-block-start: calc(var(--bar-inset) + var(--bar-height));
+			inset-block-start: calc(var(--bar-inset) * (1 - var(--bar-dock)) + var(--bar-height));
 			margin: 0;
 			padding: 6px 12px 24px;
 			overflow: hidden;
@@ -214,30 +243,38 @@ const pathname = Astro.url.pathname;
 
 		/* ---- phones: bar at the bottom, menu full width above it ---- */
 		@media (width < 40rem) {
+			/*
+				Last in the shell, so it docks while there is page left to scroll and
+				floats again at the very end. Docked, it grows over the home indicator
+				and gives up the same amount of margin, so the page height never changes.
+			*/
 			j-bar {
-				position: fixed;
-				inset-block: auto calc(var(--bar-inset) + env(safe-area-inset-bottom));
-				inset-inline: max(var(--bar-inset), env(safe-area-inset-left, 0px))
-					max(var(--bar-inset), env(safe-area-inset-right, 0px));
-				inline-size: auto;
-				margin: 0;
+				--bar-safe: env(safe-area-inset-bottom, 0px);
+				order: 1;
+				inset-block: auto calc(var(--bar-safe) * (1 - var(--bar-dock)));
+				block-size: calc(var(--bar-height) + var(--bar-safe) * var(--bar-dock));
+				margin-block: 0 calc(var(--bar-inset) + var(--bar-safe) * (1 - var(--bar-dock)));
+				padding-block-end: calc(6px + var(--bar-safe) * var(--bar-dock));
+				border-radius: var(--bar-radius) var(--bar-radius) var(--bar-edge-radius) var(--bar-edge-radius);
 			}
 
 			j-shell {
-				grid-template-rows: 1fr auto;
-				padding-block: var(--bar-inset)
-					calc(var(--bar-height) + var(--bar-inset) * 3 + env(safe-area-inset-bottom));
+				grid-template-rows: 1fr auto auto;
+				padding-block-start: var(--bar-inset);
+				animation-fill-mode: backwards;
+				animation-range: 0% calc(100% - var(--bar-inset));
 			}
 
 			.bar-pop,
 			#site-menu {
-				inset-block: auto calc(var(--bar-inset) + var(--bar-height) + env(safe-area-inset-bottom));
+				inset-block: auto
+					calc(var(--bar-inset) * (1 - var(--bar-dock)) + var(--bar-height) + env(safe-area-inset-bottom, 0px));
 				inset-inline: 0;
 				inline-size: auto;
 				--pop-from: 110%;
 				padding: 24px var(--bar-inset) 6px;
-				padding-inline: max(var(--bar-inset), env(safe-area-inset-left, 0px))
-					max(var(--bar-inset), env(safe-area-inset-right, 0px));
+				padding-inline: calc(var(--bar-inset) + env(safe-area-inset-left, 0px))
+					calc(var(--bar-inset) + env(safe-area-inset-right, 0px));
 			}
 		}
 	}

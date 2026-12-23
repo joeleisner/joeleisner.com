@@ -64,13 +64,13 @@ async function prep(page: Page, url: string) {
 	);
 	await page.evaluate(() =>
 		Promise.all(
-			document
-				.getAnimations()
-				.map((a) =>
-					a.effect?.getComputedTiming().iterations === Infinity
-						? null
-						: a.finished,
-				),
+			document.getAnimations().map((a) =>
+				// Loops and scroll-driven animations never finish.
+				!(a.timeline instanceof DocumentTimeline) ||
+				a.effect?.getComputedTiming().iterations === Infinity
+					? null
+					: a.finished,
+			),
 		),
 	);
 }
