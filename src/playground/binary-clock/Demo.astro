@@ -1,0 +1,262 @@
+---
+/*
+	Each layer works without the next:
+	1. HTML: a clock stopped at a sample time, which says so when scripts are off.
+	2. CSS: both hour formats are in the page; the radios and :has() pick one.
+	3. JS: sets the real time every second, and remembers the format.
+*/
+import { BITS, FORMATS, faceDigits, isLit, readout } from "./time";
+
+interface Props {
+	/** Just the dots, for thumbnails. */
+	thumb?: boolean;
+}
+
+const { thumb = false } = Astro.props;
+const sample = [22, 8, 42] as const;
+const digits = faceDigits(...sample);
+
+/** `max` is the highest digit in each column, so no dot is there that can't light. */
+const parts = [
+	{ name: "hours12", format: "12", max: [1, 9] },
+	{ name: "hours24", format: "24", max: [2, 9] },
+	{ name: "minutes", format: undefined, max: [5, 9] },
+	{ name: "seconds", format: undefined, max: [5, 9] },
+] as const;
+const shown = parts.filter(({ format }) => !thumb || format !== "24");
+
+// Thumbnails are plain elements, so the script leaves them alone.
+const Root = thumb ? "div" : "j-clock";
+---
+
+<Root class="binary-clock">
+	<div class="face" role="img" aria-label="Binary clock. Each column is one digit: the sum of its lit dots, worth 8, 4, 2 and 1 from top to bottom.">
+		{!thumb && <div class="column values">{BITS.map((bit) => <span>{bit}</span>)}</div>}
+		{shown.map(({ name, format, max }) => (
+			<div class="part" data-part={name} data-format={format}>
+				{max.map((highest, index) => (
+					<div class="column">
+						{BITS.filter((bit) => bit <= highest).map((bit) => (
+							<span class="dot well" data-bit={bit} data-on={isLit(digits[name][index], bit) ? "" : undefined}>
+								<span class="gel gel-round" />
+							</span>
+						))}
+					</div>
+				))}
+			</div>
+		))}
+	</div>
+	{!thumb && (
+		<>
+			<p class="readout">
+				{FORMATS.map((format) => <time data-format={format}>{readout(format, ...sample)}</time>)}
+			</p>
+			<noscript><p class="stopped">This clock is stopped. It needs JavaScript to tell the time.</p></noscript>
+			<fieldset>
+				<legend>Hour format</legend>
+				<div class="segments well">
+					{FORMATS.map((format) => (
+						<label>
+							<input type="radio" name="binary-clock-format" value={format} checked={format === "12"} />
+							<span>{format}-hour</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+		</>
+	)}
+</Root>
+
+<script>
+	import { Familiar } from "@joeleisner/coven";
+	import { $define } from "@joeleisner/coven/charms";
+	import { $on } from "@joeleisner/coven/hexes";
+	import { type Format, faceDigits, isLit, readout } from "./time";
+
+	const KEY = "binary-clock-format";
+
+	$define(
+		"j-clock",
+		class extends Familiar {
+			connected(signal: AbortSignal) {
+				// Show the time and format at once, without fading or sliding to them.
+				this.toggleAttribute("data-restoring", true);
+
+				let timer: number;
+				const tick = () => {
+					const now = new Date();
+					this.show(now);
+					// Aim for the next second, so ticks don't drift.
+					timer = window.setTimeout(tick, 1000 - now.getMilliseconds());
+				};
+				tick();
+				signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
+
+				const { hour12 } = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions();
+				const format = localStorage.getItem(KEY) ?? (hour12 ? "12" : "24");
+				for (const input of this.querySelectorAll("input")) {
+					if (input.value === format) input.checked = true;
+				}
+
+				this.offsetWidth; // Apply the styles while motion is still off.
+				this.removeAttribute("data-restoring");
+
+				$on(this, {
+					type: "change",
+					callback: (event) => localStorage.setItem(KEY, (event.target as HTMLInputElement).value),
+				});
+			}
+
+			show(now: Date) {
+				const time = [now.getHours(), now.getMinutes(), now.getSeconds()] as const;
+				const digits = faceDigits(...time);
+				for (const part of this.querySelectorAll<HTMLElement>("[data-part]")) {
+					const value = digits[part.dataset.part as keyof typeof digits];
+					for (const [index, column] of [...part.children].entries()) {
+						for (const dot of column.querySelectorAll<HTMLElement>("[data-bit]")) {
+							dot.toggleAttribute("data-on", isLit(value[index], Number(dot.dataset.bit)));
+						}
+					}
+				}
+				for (const el of this.querySelectorAll("time")) {
+					el.textContent = readout(el.dataset.format as Format, ...time);
+				}
+			}
+		},
+	);
+</script>
+
+<style>
+	@layer content {
+		.binary-clock {
+			--dot: clamp(1.5rem, 8vw, 2.75rem);
+			display: grid;
+			justify-items: center;
+			gap: 1.25rem;
+		}
+
+		.binary-clock:has([value="24"]:checked) [data-format="12"],
+		.binary-clock:not(:has([value="24"]:checked)) [data-format="24"] {
+			display: none;
+		}
+
+		.binary-clock[data-restoring] {
+			--motion: 0;
+		}
+
+		.face,
+		.part {
+			display: flex;
+			align-items: flex-end;
+		}
+
+		.face {
+			gap: calc(var(--dot) * 0.5);
+		}
+
+		.part {
+			gap: calc(var(--dot) * 0.2);
+		}
+
+		.column {
+			display: grid;
+			gap: calc(var(--dot) * 0.2);
+		}
+
+		.values {
+			color: var(--ink-2);
+			font-size: var(--text-sm);
+			font-weight: 800;
+
+			& span {
+				display: grid;
+				place-items: center;
+				block-size: var(--dot);
+			}
+		}
+
+		.dot {
+			position: relative;
+			inline-size: var(--dot);
+			block-size: var(--dot);
+			border-radius: 50%;
+		}
+
+		/* The site's gel, sized to its well. Unlit dots are the empty well. */
+		.dot .gel {
+			position: absolute;
+			inset: 0;
+			inline-size: auto;
+			block-size: auto;
+			cursor: inherit;
+			opacity: 0;
+			transition: opacity calc(var(--motion) * 0.2s) ease;
+
+			&::before {
+				inset: 4% 16% 50%;
+			}
+		}
+
+		.dot[data-on] .gel {
+			opacity: 1;
+		}
+
+		.readout {
+			margin: 0;
+			font-family: var(--font-serif);
+			font-size: var(--text-2xl);
+			font-variant-numeric: tabular-nums;
+			line-height: 1;
+		}
+
+		.stopped {
+			max-inline-size: 18rem;
+			margin: 0;
+			color: var(--ink-2);
+			font-size: var(--text-sm);
+			text-align: center;
+		}
+
+		/* Scripts are on but this one hasn't run: show no time, not a wrong one. */
+		@media (scripting: enabled) {
+			j-clock:not(:defined) {
+				& .dot[data-on] .gel,
+				& .readout {
+					opacity: 0;
+				}
+			}
+		}
+
+		fieldset {
+			inline-size: 12rem;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+
+		legend {
+			inline-size: 100%;
+			margin-block-end: 0.5rem;
+			padding: 0;
+			font-family: var(--font-serif);
+			font-size: var(--text-lg);
+			line-height: 1;
+			text-align: center;
+		}
+
+		.segments {
+			--segments: 2;
+		}
+
+		@media (forced-colors: active) {
+			.dot {
+				outline: 1px solid CanvasText;
+			}
+
+			.dot .gel {
+				forced-color-adjust: none;
+				background: CanvasText;
+			}
+		}
+	}
+</style>

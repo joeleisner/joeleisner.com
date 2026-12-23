@@ -146,7 +146,7 @@ const label = (value: string) => value[0].toUpperCase() + value.slice(1);
 				z-index: -1;
 				inset-block: 2px;
 				inset-inline-start: 2px;
-				inline-size: calc((100% - 4px) / 3);
+				inline-size: calc((100% - 4px) / var(--segments, 3));
 				border-radius: 999px;
 				background: linear-gradient(
 					color-mix(in oklab, var(--a2-face), white 55%),

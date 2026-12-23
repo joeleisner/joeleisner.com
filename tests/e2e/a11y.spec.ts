@@ -7,6 +7,7 @@ const pages = [
 	{ name: "playground", url: `${DRAFTS}/playground/` },
 	{ name: "project", url: `${DRAFTS}/playground/gameboy-color/` },
 	{ name: "trophy", url: "/playground/creative-sprint-trophy/" },
+	{ name: "binary clock", url: "/playground/binary-clock/" },
 	{ name: "plastic bag", url: "/playground/plastic-bag/" },
 	{ name: "blog", url: `${DRAFTS}/blog/` },
 	{ name: "post", url: `${DRAFTS}/blog/sample-starting-over/` },
