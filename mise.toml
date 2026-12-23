@@ -1,0 +1,97 @@
+# Pinned tools and shared tasks. `mise tasks` lists them, `mise run <task>` runs one.
+# Tasks wrap the package.json scripts, after a quick lockfile install (a no-op when current).
+# Extra arguments pass through, e.g. `mise run test:e2e tests/e2e/menu.spec.ts`.
+
+[tools]
+node = "26.15.0"
+pnpm = "12.18.0"
+
+# --- Dependencies --------------------------------------------------------------
+
+[tasks.deps]
+description = "Install JavaScript dependencies from the lockfile (no-op when current)"
+run = "pnpm install --frozen-lockfile"
+
+[tasks."deps:browsers"]
+description = "Install the Chromium build Playwright needs (no-op when present)"
+depends = ["deps"]
+run = "pnpm exec playwright install chromium"
+
+# --- Dev server ----------------------------------------------------------------
+
+[tasks.dev]
+description = "Start the dev server at http://localhost:4321 (agents: add --background)"
+depends = ["deps"]
+interactive = true
+run = "pnpm astro dev"
+
+[tasks."dev:stop"]
+description = "Stop the background dev server"
+run = "pnpm astro dev stop"
+
+[tasks."dev:status"]
+description = "Check whether a dev server is running"
+run = "pnpm astro dev status"
+
+[tasks."dev:logs"]
+description = "Print background dev server logs (args: --follow)"
+run = "pnpm astro dev logs"
+
+# --- Build ---------------------------------------------------------------------
+
+[tasks.build]
+description = "Build the static site into dist/"
+depends = ["deps"]
+run = "pnpm build"
+
+[tasks.preview]
+description = "Build, then serve dist/ at http://localhost:4321"
+depends = ["build"]
+interactive = true
+run = "pnpm preview"
+
+[tasks.avatar]
+description = "Regenerate public/avatar.webp from src/assets/avatar.svg"
+depends = ["deps"]
+run = "pnpm avatar"
+
+# --- Quality -------------------------------------------------------------------
+
+[tasks.lint]
+description = "Lint and check formatting with Biome"
+depends = ["deps"]
+run = "pnpm lint"
+
+[tasks.fmt]
+description = "Format and apply safe lint fixes with Biome"
+depends = ["deps"]
+run = "pnpm format"
+
+[tasks.check]
+description = "Type check with astro check"
+depends = ["deps"]
+run = "pnpm check"
+
+[tasks.test]
+description = "Run the unit tests"
+depends = ["deps"]
+run = "pnpm test"
+
+[tasks."test:build"]
+description = "Build, then test the output in dist/ (markup, drafts, sitemap)"
+depends = ["deps"]
+run = "pnpm test:build"
+
+[tasks."test:e2e"]
+description = "Run the browser tests: a11y, no-JS, motion (args: spec paths, Playwright flags)"
+depends = ["deps:browsers"]
+run = "pnpm test:e2e"
+
+[tasks.verify]
+description = "Run lint, check, test and test:build, in that order (browser tests are separate)"
+run = [
+  { task = "lint" },
+  { task = "check" },
+  { task = "test" },
+  { task = "test:build" },
+]

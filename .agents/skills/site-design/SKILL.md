@@ -117,7 +117,7 @@ The mockups are fragments made for a preview frame: ignore their outer `.option`
 
 1. Build or run dev, then screenshot the page at 1280px and 390px, in both themes.
 2. Open the matching mockup and compare: spacing, radii, gradients and color roles.
-3. Run axe (`pnpm test:e2e`) for contrast.
+3. Run axe (`mise run test:e2e`) for contrast.
 4. If you couldn't look at the result, say so. Don't claim it matches.
 
 ## Text on glass and gel (contrast)
@@ -128,4 +128,4 @@ axe can't measure text on gradients, so the chrome follows fixed rules, and `tes
 - **Gels carry dark ink** (`--a2-ink`) on `--a2-face`, as Aqua's buttons did. Never put white text on a gel: the gloss sits behind the letters.
 - The shades are computed at build time by `src/lib/contrast.ts` (`accentStyle`) and set inline on `<body>`. Don't hand-pick replacements; change the planner if a surface changes.
 - Glass that content scrolls under (the bar) sets `--glass-backing` to a horizontal gradient: `--paper-2` behind the centered label (±9rem), transparent toward the ends. Keep bar labels inside that band.
-- After touching any glass or gel recipe, run `pnpm test:e2e tests/e2e/surface-contrast.spec.ts`.
+- After touching any glass or gel recipe, run `mise run test:e2e tests/e2e/surface-contrast.spec.ts`.

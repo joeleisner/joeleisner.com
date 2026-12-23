@@ -53,10 +53,10 @@ Also include:
 
 ## Verify
 
-1. `pnpm build`.
-2. Parse `dist/index.html`, `dist/blog/index.html` and a post with the mf2 parser tests (`pnpm test`). Assert:
+1. `mise run build`.
+2. Parse `dist/index.html`, `dist/blog/index.html` and a post with the mf2 parser tests (`mise run test:build`). Assert:
    - h-card `name`, `url` and a `photo` ending in `.webp`
    - h-feed children are h-entries
    - each post has `name`, `published`, `url`, `content` and `author`
 3. Check the two Porch `<link>`s are present in every built HTML file.
-4. **Production check (Joel, after deploy):** add or refresh the site in Backporch. Confirm it verifies, the profile shows the name and photo, and the avatar imports. Optionally point a local dev Porch (its `devnet` build allows `*.localhost`) at `pnpm preview` first.
+4. **Production check (Joel, after deploy):** add or refresh the site in Backporch. Confirm it verifies, the profile shows the name and photo, and the avatar imports. Optionally point a local dev Porch (its `devnet` build allows `*.localhost`) at `mise run preview` first.

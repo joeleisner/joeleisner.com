@@ -14,23 +14,29 @@ When the code and the spec disagree, the spec wins. When a mockup and the spec d
 
 ## Stack
 
-- Astro 7.5, TypeScript (strict), **pnpm** (never npm), Node ≥ 22.
+- Astro 7.5, TypeScript (strict), **pnpm** (never npm). `mise.toml` pins the Node and pnpm versions.
 - **Fully static output.** No adapter and no deploy config until Joel picks a host.
 - Web components via **Coven** (`@joeleisner/coven`, from JSR).
 - Biome for linting and formatting (tabs).
 
 ## Commands
 
-When starting the dev server, use background mode: `pnpm astro dev --background`. Manage it with `astro dev stop`, `astro dev status` and `astro dev logs`.
+Tools and tasks are managed by [mise](https://mise.jdx.dev). `mise install && mise run dev` is the whole onboarding. Run `mise tasks` for the full list. Prefer these over calling `pnpm` directly: they use the pinned versions and install stale dependencies first. Extra arguments pass through to the underlying command.
+
+When starting the dev server, use background mode: `mise run dev --background`. Manage it with `mise run dev:stop`, `dev:status` and `dev:logs`.
 
 | Task | Command |
 |---|---|
-| Build | `pnpm build` |
-| Preview build | `pnpm preview` |
-| Lint and format check | `pnpm lint` (`pnpm format` to fix) |
-| Type check | `pnpm check` |
-| Unit tests | `pnpm test` |
-| Browser tests (a11y, no-JS, motion, screenshots) | `pnpm test:e2e` |
+| Build | `mise run build` |
+| Build and preview | `mise run preview` |
+| Lint and format check | `mise run lint` (`mise run fmt` to fix) |
+| Type check | `mise run check` |
+| Unit tests | `mise run test` |
+| Tests against the production build | `mise run test:build` |
+| Browser tests (a11y, no-JS, motion, screenshots) | `mise run test:e2e` |
+| Everything except browser tests | `mise run verify` |
+
+`mise fmt` is mise's own formatter for `mise.toml`, not ours.
 
 ## Rules
 
