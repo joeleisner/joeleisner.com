@@ -1,0 +1,180 @@
+---
+/*
+	Each layer works without the next:
+	1. HTML: a clock stopped at a sample time, which says so when scripts are off.
+	2. CSS: both hour formats are in the page; the radios and :has() pick one.
+	3. JS: sets the real time every second, and remembers the format.
+*/
+import { FORMATS } from "../binary-clock/time";
+import { timeColor } from "./color";
+
+interface Props {
+	/** Just the color, for thumbnails. */
+	thumb?: boolean;
+}
+
+const { thumb = false } = Astro.props;
+const sample = [22, 34, 56] as const;
+const shown = FORMATS.filter((format) => !thumb || format === "12");
+const colors = shown
+	.map((format) => `--color-${format}: ${timeColor(format, ...sample)}`)
+	.join("; ");
+
+// Thumbnails are plain elements, so the script leaves them alone.
+const Root = thumb ? "div" : "j-color-clock";
+---
+
+<Root class="color-clock" style={colors}>
+	<p class="hex">
+		{shown.map((format) => <span data-format={format}>{timeColor(format, ...sample)}</span>)}
+	</p>
+	{!thumb && (
+		<>
+			<noscript><p class="stopped">This clock is stopped. It needs JavaScript to tell the time.</p></noscript>
+			<fieldset>
+				<legend>Hour format</legend>
+				<div class="segments well">
+					{FORMATS.map((format) => (
+						<label>
+							<input type="radio" name="color-clock-format" value={format} checked={format === "12"} />
+							<span>{format}-hour</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+		</>
+	)}
+</Root>
+
+<script>
+	import { Familiar } from "@joeleisner/coven";
+	import { $define } from "@joeleisner/coven/charms";
+	import { $on } from "@joeleisner/coven/hexes";
+	import type { Format } from "../binary-clock/time";
+	import { timeColor } from "./color";
+
+	const KEY = "color-clock-format";
+
+	$define(
+		"j-color-clock",
+		class extends Familiar {
+			connected(signal: AbortSignal) {
+				// Show the format at once, without sliding to it.
+				this.toggleAttribute("data-restoring", true);
+
+				let timer: number;
+				const tick = () => {
+					const now = new Date();
+					this.show(now);
+					// Aim for the next second, so ticks don't drift.
+					timer = window.setTimeout(tick, 1000 - now.getMilliseconds());
+				};
+				tick();
+				signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
+
+				const { hour12 } = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions();
+				const format = localStorage.getItem(KEY) ?? (hour12 ? "12" : "24");
+				for (const input of this.querySelectorAll("input")) {
+					if (input.value === format) input.checked = true;
+				}
+
+				this.offsetWidth; // Apply the styles while motion is still off.
+				this.removeAttribute("data-restoring");
+
+				$on(this, {
+					type: "change",
+					callback: (event) => localStorage.setItem(KEY, (event.target as HTMLInputElement).value),
+				});
+			}
+
+			show(now: Date) {
+				for (const el of this.querySelectorAll<HTMLElement>("[data-format]")) {
+					const format = el.dataset.format as Format;
+					const color = timeColor(format, now.getHours(), now.getMinutes(), now.getSeconds());
+					el.textContent = color;
+					this.style.setProperty(`--color-${format}`, color);
+				}
+			}
+		},
+	);
+</script>
+
+<style>
+	@layer content {
+		.color-clock {
+			--color: var(--color-12);
+			/* Every color the time can make is dark, so the controls are always Cocoa. */
+			color-scheme: dark;
+			display: grid;
+			justify-items: center;
+			gap: 1.25rem;
+			background: var(--color);
+			/* Paints past the clock's own box, to fill the window. The pane clips it. */
+			border-image: linear-gradient(var(--color), var(--color)) fill 0 / 0 / 100vmax;
+			color: #fff;
+			/* The color is the content, so forced colors keep it. */
+			forced-color-adjust: none;
+		}
+
+		.color-clock:has([value="24"]:checked) {
+			--color: var(--color-24);
+		}
+
+		.color-clock:has([value="24"]:checked) [data-format="12"],
+		.color-clock:not(:has([value="24"]:checked)) [data-format="24"] {
+			display: none;
+		}
+
+		.color-clock[data-restoring] {
+			--motion: 0;
+		}
+
+		.hex {
+			margin: 0;
+			font-family: var(--font-serif);
+			font-size: var(--text-4xl);
+			font-variant-numeric: tabular-nums;
+			line-height: 1;
+		}
+
+		.stopped {
+			max-inline-size: 18rem;
+			margin: 0;
+			color: var(--ink-2);
+			font-size: var(--text-sm);
+			text-align: center;
+		}
+
+		/* Scripts are on but this one hasn't run: show no time, not a wrong one. */
+		@media (scripting: enabled) {
+			j-color-clock:not(:defined) {
+				--color: #000;
+
+				& .hex {
+					opacity: 0;
+				}
+			}
+		}
+
+		fieldset {
+			inline-size: 12rem;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+
+		legend {
+			inline-size: 100%;
+			margin-block-end: 0.5rem;
+			padding: 0;
+			font-family: var(--font-serif);
+			font-size: var(--text-lg);
+			line-height: 1;
+			text-align: center;
+		}
+
+		.segments {
+			--segments: 2;
+		}
+	}
+</style>
