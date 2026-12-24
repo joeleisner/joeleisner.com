@@ -138,7 +138,10 @@ test.describe("projects that live here", () => {
 			await page.goto(`/playground/${slug}/`);
 			const found = await page.evaluate(() => {
 				const stage = document.querySelector(".artwork")!;
-				const art = stage.querySelector("[role='img']")!;
+				// Demos made of real text have no image, so measure their root.
+				const art =
+					stage.querySelector("[role='img']") ??
+					stage.firstElementChild!;
 				const animations = document
 					.getAnimations()
 					.filter(
