@@ -58,6 +58,21 @@ test("on phones the bar is docked to the bottom, then floats at the end", async 
 	await expect.poll(() => bar(page)).toMatchObject(floating);
 });
 
+// The tests above use the dev server; minifying the CSS once broke this in production only.
+test("the docked corners go square in the production build", async ({
+	page,
+}, info) => {
+	await page.goto("/playground/");
+	await scrollTo(page, 200);
+	await expect
+		.poll(() => bar(page))
+		.toMatchObject(
+			info.project.name === "phone"
+				? { bottom: 0, topRadius: "10px", bottomRadius: "0px" }
+				: { top: 0, topRadius: "0px", bottomRadius: "10px" },
+		);
+});
+
 test("the bar floats on pages that don't scroll", async ({ page }) => {
 	const width = page.viewportSize()!.width;
 	await page.setViewportSize({ width, height: 1800 });

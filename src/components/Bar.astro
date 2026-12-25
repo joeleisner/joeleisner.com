@@ -78,7 +78,13 @@ const pathname = Astro.url.pathname;
 
 		@supports (animation-timeline: scroll()) {
 			j-shell {
-				animation: bar-dock linear forwards;
+				/*
+					Longhands on purpose: the minifier folds the timeline into an
+					`animation` shorthand, which browsers reject.
+				*/
+				animation-name: bar-dock;
+				animation-timing-function: linear;
+				animation-fill-mode: forwards;
 				animation-timeline: scroll(root);
 				animation-range: var(--bar-inset) 100%;
 			}
