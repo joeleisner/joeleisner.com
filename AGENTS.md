@@ -14,8 +14,8 @@ When the code and the spec disagree, the spec wins. When a mockup and the spec d
 
 ## Stack
 
-- Astro 7.5, TypeScript (strict), **pnpm** (never npm). `mise.toml` pins the Node and pnpm versions.
-- **Fully static output.** No adapter and no deploy config until Joel picks a host.
+- Astro 7.5, TypeScript (strict), **pnpm** (never npm). `mise.toml` pins the Node and pnpm versions. Cloudflare reads pnpm's version from `packageManager` in `package.json` instead, so change both together, then run `pnpm install` to update the lockfile.
+- **Fully static output.** No adapter. Hosted on Cloudflare Workers static assets as the `www` Worker, configured in `wrangler.jsonc`.
 - Web components via **Coven** (`@joeleisner/coven`, from JSR).
 - Biome for linting and formatting (tabs).
 

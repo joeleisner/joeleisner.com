@@ -53,7 +53,9 @@ The site has two jobs:
 | B | Astro Node adapter in a container on the NAS behind a Cloudflare Tunnel (the Porch setup) | Server routes from day one, but the ops burden and uptime cost buy features that don't exist yet. |
 | C | Static site, with server features (e.g. a contact inbox) handled by Backporch | Natural home for an inbox; adds to Porch's roadmap. A likely *future* path. |
 
-**Picked: A.** Joel: "fully static for now… not worried about that (or its hosting) right now." Keep the output host-agnostic. Don't add a deploy config or adapter.
+**Picked: A.** Joel: "fully static for now… not worried about that (or its hosting) right now." Keep the output host-agnostic. Don't add an adapter.
+
+**Update, 2026-12-29:** Joel picked Cloudflare Workers static assets. `wrangler.jsonc` is the only deploy config: it serves `dist/` as the `www` Worker, with no Worker script.
 
 ## 5. Visual system
 

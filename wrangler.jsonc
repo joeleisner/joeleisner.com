@@ -1,0 +1,10 @@
+{
+	// Static assets only: no Worker script, no Astro adapter.
+	// `name` must match the Worker's name in the Cloudflare dashboard.
+	"name": "www",
+	"compatibility_date": "2026-12-29",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}
